@@ -1,0 +1,11 @@
+{
+    "timezone": "Africa/Ouagadougou",
+    "forceCreationOpen": true,
+    "limits": {
+        "maxImageMB": 4,
+        "maxImageDimension": 4096,
+        "mainText": 350,
+        "personalMessage": 250,
+        "signature": 60
+    }
+}

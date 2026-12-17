@@ -1,0 +1,74 @@
+[
+    {
+        "id": "msg-001",
+        "event": "noel",
+        "category": "famille",
+        "text": "Joyeux Noël à toute la famille ! Que cette fête nous rassemble autour de l'essentiel : l'amour, le partage et la joie d'être ensemble."
+    },
+    {
+        "id": "msg-002",
+        "event": "noel",
+        "category": "amis",
+        "text": "Un grand merci pour ton amitié. Je te souhaite un Noël rempli de rires, de lumière et de moments simples qui font du bien."
+    },
+    {
+        "id": "msg-003",
+        "event": "noel",
+        "category": "amour",
+        "text": "Avec toi, chaque jour est une fête. Joyeux Noël, mon cœur : tu es mon plus beau cadeau."
+    },
+    {
+        "id": "msg-004",
+        "event": "noel",
+        "category": "professionnel",
+        "text": "Je vous souhaite un Noël paisible et de belles fêtes auprès de vos proches. Merci pour cette collaboration."
+    },
+    {
+        "id": "msg-005",
+        "event": "noel",
+        "category": "humour",
+        "text": "Je te souhaite un Noël sans guirlande emmêlée, sans cadeau en double et avec beaucoup de chocolat !"
+    },
+    {
+        "id": "msg-006",
+        "event": "noel",
+        "category": "religieux",
+        "text": "Que la lumière de Noël éclaire ton chemin et que la paix du Seigneur remplisse ton cœur et ta maison."
+    },
+    {
+        "id": "msg-007",
+        "event": "noel",
+        "category": "enfants",
+        "text": "Joyeux Noël, petit champion ! Que le Père Noël t'apporte des surprises, des rires et beaucoup de câlins."
+    },
+    {
+        "id": "msg-008",
+        "event": "nouvel-an",
+        "category": "motivation",
+        "text": "Cette année, vois grand, agis avec courage et crois en toi : tout est possible. Bonne année !"
+    },
+    {
+        "id": "msg-009",
+        "event": "nouvel-an",
+        "category": "famille",
+        "text": "Que la nouvelle année nous garde unis, en bonne santé et pleins de projets à partager. Bonne année, ma famille !"
+    },
+    {
+        "id": "msg-010",
+        "event": "nouvel-an",
+        "category": "amis",
+        "text": "Merci d'avoir fait de l'année qui s'achève un joli souvenir. Que la prochaine soit encore plus belle. Bonne année !"
+    },
+    {
+        "id": "msg-011",
+        "event": "nouvel-an",
+        "category": "professionnel",
+        "text": "Que cette nouvelle année soit synonyme de réussite, de belles opportunités et de projets accomplis. Meilleurs vœux !"
+    },
+    {
+        "id": "msg-012",
+        "event": "nouvel-an",
+        "category": "humour",
+        "text": "Bonne année ! Que tes bonnes résolutions durent au moins jusqu'au 2 janvier."
+    }
+]

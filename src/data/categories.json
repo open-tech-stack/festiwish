@@ -1,0 +1,79 @@
+[
+    {
+        "id": "amour",
+        "label": "Amour",
+        "emoji": "💖",
+        "events": [
+            "noel",
+            "nouvel-an"
+        ]
+    },
+    {
+        "id": "famille",
+        "label": "Famille",
+        "emoji": "👨‍👩‍👧",
+        "events": [
+            "noel",
+            "nouvel-an"
+        ]
+    },
+    {
+        "id": "amis",
+        "label": "Amitié",
+        "emoji": "🤝",
+        "events": [
+            "noel",
+            "nouvel-an"
+        ]
+    },
+    {
+        "id": "enfants",
+        "label": "Enfants",
+        "emoji": "🧸",
+        "events": [
+            "noel"
+        ]
+    },
+    {
+        "id": "religieux",
+        "label": "Religieux",
+        "emoji": "🕊️",
+        "events": [
+            "noel"
+        ]
+    },
+    {
+        "id": "humour",
+        "label": "Humour",
+        "emoji": "😄",
+        "events": [
+            "noel",
+            "nouvel-an"
+        ]
+    },
+    {
+        "id": "motivation",
+        "label": "Motivation",
+        "emoji": "🚀",
+        "events": [
+            "nouvel-an"
+        ]
+    },
+    {
+        "id": "elegant",
+        "label": "Élégant",
+        "emoji": "🥂",
+        "events": [
+            "nouvel-an"
+        ]
+    },
+    {
+        "id": "professionnel",
+        "label": "Professionnel",
+        "emoji": "💼",
+        "events": [
+            "noel",
+            "nouvel-an"
+        ]
+    }
+]

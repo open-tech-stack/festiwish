@@ -1,0 +1,28 @@
+[
+    {
+        "id": "noel",
+        "label": "Noël",
+        "start": {
+            "month": 12,
+            "day": 25
+        },
+        "end": {
+            "month": 12,
+            "day": 26
+        },
+        "tagline": "La magie de Noël"
+    },
+    {
+        "id": "nouvel-an",
+        "label": "Nouvel An",
+        "start": {
+            "month": 12,
+            "day": 31
+        },
+        "end": {
+            "month": 1,
+            "day": 2
+        },
+        "tagline": "Un nouveau départ"
+    }
+]

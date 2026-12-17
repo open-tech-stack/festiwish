@@ -1,0 +1,30 @@
+[
+    {
+        "id": "pm-001",
+        "event": "noel",
+        "category": "famille",
+        "title": "Autour du sapin",
+        "text": "Autour du sapin qui scintille,\nLes rires s'envolent en famille.\nQue ce Noël, doux et joyeux,\nRéchauffe nos cœurs et nos vœux."
+    },
+    {
+        "id": "pm-002",
+        "event": "noel",
+        "category": "amour",
+        "title": "Étoile de Noël",
+        "text": "Sous la neige et les lumières,\nMon cœur te cherche et te retrouve.\nJoyeux Noël, ma lumière,\nTu es mon étoile, ma plus belle preuve."
+    },
+    {
+        "id": "pm-003",
+        "event": "nouvel-an",
+        "category": "motivation",
+        "title": "Page blanche",
+        "text": "Une année neuve, une page blanche,\nÀ toi d'écrire chaque dimanche.\nOse, avance, sème tes rêves :\nCette année, c'est toi qui te lèves."
+    },
+    {
+        "id": "pm-004",
+        "event": "nouvel-an",
+        "category": "amis",
+        "title": "Mille et un vœux",
+        "text": "Que l'an nouveau t'offre en partage\nDes jours dorés, des cœurs sages,\nDes amis vrais, des rires francs,\nEt le bonheur à chaque instant."
+    }
+]

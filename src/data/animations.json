@@ -1,0 +1,60 @@
+[
+    {
+        "id": "none",
+        "label": "Aucune",
+        "description": "Carte sobre, sans effet.",
+        "kind": "canvas",
+        "events": [
+            "noel",
+            "nouvel-an"
+        ]
+    },
+    {
+        "id": "snow-fall",
+        "label": "Neige",
+        "description": "Des flocons tombent doucement.",
+        "kind": "canvas",
+        "events": [
+            "noel",
+            "nouvel-an"
+        ]
+    },
+    {
+        "id": "lights",
+        "label": "Guirlande lumineuse",
+        "description": "Une guirlande scintillante en haut de la carte.",
+        "kind": "canvas",
+        "events": [
+            "noel"
+        ]
+    },
+    {
+        "id": "sparkles",
+        "label": "Étincelles",
+        "description": "Des étoiles dorées qui scintillent.",
+        "kind": "canvas",
+        "events": [
+            "noel",
+            "nouvel-an"
+        ]
+    },
+    {
+        "id": "confetti",
+        "label": "Confettis",
+        "description": "Une pluie de confettis colorés.",
+        "kind": "canvas",
+        "events": [
+            "noel",
+            "nouvel-an"
+        ]
+    },
+    {
+        "id": "fireworks",
+        "label": "Feux d'artifice",
+        "description": "Des gerbes de lumière dans la nuit.",
+        "kind": "canvas",
+        "events": [
+            "nouvel-an"
+        ]
+    }
+]

@@ -1,0 +1,1 @@
+export const GOLD_BTN = "bg-gold-500 text-night-950 hover:bg-gold-400";
