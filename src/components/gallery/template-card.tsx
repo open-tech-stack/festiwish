@@ -22,8 +22,8 @@ export function TemplateCard({ template: t }: { template: Template }) {
                     {/* Overlay dégradé subtil au hover */}
                     <div className="absolute inset-0 bg-linear-to-t from-night-950/60 via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
                     {/* Icône "voir" */}
-                    <div className="absolute bottom-3 right-3 grid size-8 place-items-center rounded-full bg-gold-500/90 text-night-950 opacity-0 transition-all duration-300 group-hover:opacity-100">
-                        <ArrowUpRight className="size-4" />
+                    <div className="absolute bottom-3 right-3 grid size-11 place-items-center rounded-full bg-gold-500/90 text-night-950 opacity-0 transition-all duration-300 group-hover:opacity-100">
+                        <ArrowUpRight className="size-5" />
                     </div>
                 </div>
 
@@ -38,10 +38,10 @@ export function TemplateCard({ template: t }: { template: Template }) {
                             </Badge>
                         )}
                     </div>
-                    <h3 className="font-display text-lg leading-snug text-white transition-colors group-hover:text-gold-200">
+                    <h3 className="font-display text-xl leading-snug text-white transition-colors group-hover:text-gold-200">
                         {t.title}
                     </h3>
-                    <p className="line-clamp-2 text-sm text-slate-400">{t.description}</p>
+                    <p className="line-clamp-2 text-base text-slate-300">{t.description}</p>
                 </div>
             </Link>
             <FavoriteButton id={t.id} />

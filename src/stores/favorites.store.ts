@@ -38,8 +38,9 @@ const useStore = create<State>((set, get) => ({
 
 export function useFavorites() {
     const s = useStore();
+    const { hydrated, hydrate } = s;
     useEffect(() => {
-        if (!s.hydrated) void s.hydrate();
-    }, [s.hydrated, s.hydrate]);
+        if (!hydrated) void hydrate();
+    }, [hydrated, hydrate]);
     return s;
 }

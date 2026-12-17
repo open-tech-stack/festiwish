@@ -34,9 +34,9 @@ export function StepText() {
                 <Textarea id="main" rows={5} maxLength={textLimits.main} value={d.mainText} onChange={(e) => d.patch({ mainText: e.target.value })} className="bg-night-900/60" />
                 <Counter value={d.mainText} max={textLimits.main} />
                 <div className="flex flex-wrap gap-2">
-                    <Button type="button" variant="outline" size="sm" onClick={() => setOpen(true)}><BookOpen className="mr-1 size-3.5" /> Bibliothèque de textes</Button>
+                    <Button type="button" variant="outline" size="sm" onClick={() => setOpen(true)}><BookOpen className="size-4" /> Bibliothèque de textes</Button>
                     {original && d.mainText !== original && (
-                        <Button type="button" variant="ghost" size="sm" onClick={() => d.patch({ mainText: original })}><Undo2 className="mr-1 size-3.5" /> Texte original</Button>
+                        <Button type="button" variant="ghost" size="sm" onClick={() => d.patch({ mainText: original })}><Undo2 className="size-4" /> Texte original</Button>
                     )}
                 </div>
             </div>
@@ -51,7 +51,7 @@ export function StepText() {
                 <DialogContent className="glass max-h-[85dvh] overflow-y-auto border-gold-400/20 text-white">
                     <DialogHeader>
                         <DialogTitle className="font-display text-2xl text-gold">Bibliothèque de textes</DialogTitle>
-                        <DialogDescription>Clique sur un texte pour l'utiliser comme texte principal.</DialogDescription>
+                        <DialogDescription>Clique sur un texte pour l&apos;utiliser comme texte principal.</DialogDescription>
                     </DialogHeader>
                     <ul className="space-y-3">
                         {texts.map((t) => (

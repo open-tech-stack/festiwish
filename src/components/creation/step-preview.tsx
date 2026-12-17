@@ -30,7 +30,7 @@ export function StepPreview() {
             </header>
             <CardView creation={card} replayKey={key} />
             <div className="flex flex-wrap justify-center gap-2">
-                <Button variant="outline" size="sm" onClick={() => setKey((k) => k + 1)}><RotateCcw className="mr-1 size-3.5" /> Rejouer l'animation</Button>
+                <Button variant="outline" size="sm" onClick={() => setKey((k) => k + 1)}><RotateCcw className="size-4" /> Rejouer l&apos;animation</Button>
                 {edit.map((e) => (
                     <Button key={e.step} variant="ghost" size="sm" onClick={() => d.setStep(e.step)}>Modifier : {e.label}</Button>
                 ))}

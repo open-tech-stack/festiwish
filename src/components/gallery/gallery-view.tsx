@@ -40,7 +40,7 @@ export function GalleryView({ event }: { event?: EventId }) {
 
             <div className="glass-strong space-y-4 rounded-2xl p-5">
                 <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-gold-300">
-                    <SlidersHorizontal className="size-3.5" />
+                    <SlidersHorizontal className="size-4" />
                     Affiner la sélection
                 </div>
 
@@ -89,7 +89,7 @@ export function GalleryView({ event }: { event?: EventId }) {
             </div>
 
             <div className="flex items-center gap-2 text-sm text-slate-400" aria-live="polite">
-                <Sparkles className="size-4 text-gold-400" />
+                <Sparkles className="size-5 text-gold-400" />
                 <span>
                     <strong className="text-gold-300">{list.length}</strong> modèle
                     {list.length > 1 ? "s" : ""}

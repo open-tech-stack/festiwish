@@ -22,7 +22,7 @@ export function StepImage() {
     const original = d.templateId ? getTemplate(d.templateId)?.image : undefined;
     const library = useMemo(() => Array.from(new Set(templates.filter((t) => t.event === d.event).map((t) => t.image))), [d.event]);
 
-    const useLibrary = async (ref: string) => {
+    const pickLibrary = async (ref: string) => {
         const old = d.image;
         d.patch({ image: { kind: "library", ref } });
         await releaseImage(old);
@@ -56,8 +56,8 @@ export function StepImage() {
     return (
         <div className="space-y-6">
             <header>
-                <h2 className="font-display text-2xl text-gold">L'image de ta carte</h2>
-                <p className="text-sm text-slate-400">Garde l'original, choisis dans la bibliothèque ou importe une photo de ton appareil.</p>
+                <h2 className="font-display text-2xl text-gold">L&apos;image de ta carte</h2>
+                <p className="text-sm text-slate-400">Garde l&apos;original, choisis dans la bibliothèque ou importe une photo de ton appareil.</p>
             </header>
 
             <CardImage image={d.image} event={d.event} alt="Image sélectionnée" className="aspect-[4/3] w-full max-w-md rounded-2xl border border-gold-400/30" />
@@ -71,14 +71,14 @@ export function StepImage() {
 
                 {original && (
                     <TabsContent value="original" className="mt-4">
-                        <Button variant="outline" onClick={() => useLibrary(original)}>Utiliser l'image originale du modèle</Button>
+                        <Button variant="outline" onClick={() => pickLibrary(original)}>Utiliser l&apos;image originale du modèle</Button>
                     </TabsContent>
                 )}
 
                 <TabsContent value="library" className="mt-4">
                     <div className="grid grid-cols-3 gap-3 sm:grid-cols-4">
                         {library.map((ref) => (
-                            <button key={ref} type="button" onClick={() => useLibrary(ref)} aria-label="Choisir cette image"
+                            <button key={ref} type="button" onClick={() => pickLibrary(ref)} aria-label="Choisir cette image"
                                 className={cn("overflow-hidden rounded-xl", d.image?.ref === ref && "ring-2 ring-gold-400")}>
                                 <CardImage image={{ kind: "library", ref }} event={d.event!} alt="" className="aspect-square w-full" />
                             </button>
@@ -89,9 +89,9 @@ export function StepImage() {
                 <TabsContent value="upload" className="mt-4 space-y-3">
                     <input ref={inputRef} type="file" accept="image/jpeg,image/png,image/webp,image/gif" className="hidden" onChange={(e) => onFile(e.target.files?.[0])} />
                     <Button variant="outline" disabled={busy} onClick={() => inputRef.current?.click()}>
-                        <Upload className="mr-2 size-4" /> {busy ? "Vérification…" : "Choisir une image"}
+                        <Upload className="size-5" /> {busy ? "Vérification…" : "Choisir une image"}
                     </Button>
-                    <p className="text-xs text-slate-400">JPEG, PNG, WebP ou GIF · {config.limits.maxImageMB} Mo maximum · {config.limits.maxImageDimension} px maximum. L'image reste sur ton appareil.</p>
+                    <p className="text-xs text-slate-400">JPEG, PNG, WebP ou GIF · {config.limits.maxImageMB} Mo maximum · {config.limits.maxImageDimension} px maximum. L&apos;image reste sur ton appareil.</p>
                 </TabsContent>
             </Tabs>
         </div>

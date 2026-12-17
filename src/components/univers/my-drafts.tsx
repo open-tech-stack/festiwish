@@ -24,9 +24,9 @@ export function MyDrafts() {
         <div className="grid gap-4 lg:grid-cols-2">
             {list.map((c) => (
                 <CreationTile key={c.id} creation={c} title={c.recipient.firstName ? `Pour ${c.recipient.nickname || c.recipient.firstName}` : "Brouillon sans destinataire"} subtitle={`${getEvent(c.event).label} · commencé le ${fmtDate(c.createdAt)}`}>
-                    <Link href={`/creation?draft=${c.id}`} className={cn(buttonVariants({ size: "sm", variant: "outline" }))}><Pencil className="mr-1 size-3.5" /> Reprendre</Link>
+                    <Link href={`/creation?draft=${c.id}`} className={cn(buttonVariants({ size: "sm", variant: "outline" }))}><Pencil className="size-4" /> Reprendre</Link>
                     <ConfirmButton
-                        label="Supprimer" icon={<Trash2 className="mr-1 size-3.5" />} title="Supprimer ce brouillon ?" description="Cette action est définitive."
+                        label="Supprimer" icon={<Trash2 className="size-4" />} title="Supprimer ce brouillon ?" description="Cette action est définitive."
                         onConfirm={async () => { await deleteCreation(c); toast.success("Brouillon supprimé"); reload(); }}
                     />
                 </CreationTile>

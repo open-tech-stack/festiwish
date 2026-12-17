@@ -42,12 +42,12 @@ export function MyCreations() {
             <div className="grid gap-4 lg:grid-cols-2">
                 {list.map((c) => (
                     <CreationTile key={c.id} creation={c} title={`Pour ${recipientLabel(c.recipient)}`} subtitle={`${getEvent(c.event).label} · ${fmtDate(c.createdAt)} · Finalisée`}>
-                        <Button size="sm" variant="outline" onClick={() => setPreview(c)}><Eye className="mr-1 size-3.5" /> Prévisualiser</Button>
-                        <Link href={`/reception?creation=${c.id}`} className={cn(buttonVariants({ size: "sm", variant: "outline" }))}><Play className="mr-1 size-3.5" /> Revoir</Link>
-                        <Button size="sm" variant="outline" onClick={() => setExp({ c, mode: "export" })}><Download className="mr-1 size-3.5" /> Exporter</Button>
-                        <Button size="sm" variant="outline" onClick={() => setExp({ c, mode: "share" })}><Share2 className="mr-1 size-3.5" /> Repartager</Button>
+                        <Button size="sm" variant="outline" onClick={() => setPreview(c)}><Eye className="size-4" /> Prévisualiser</Button>
+                        <Link href={`/reception?creation=${c.id}`} className={cn(buttonVariants({ size: "sm", variant: "outline" }))}><Play className="size-4" /> Revoir</Link>
+                        <Button size="sm" variant="outline" onClick={() => setExp({ c, mode: "export" })}><Download className="size-4" /> Exporter</Button>
+                        <Button size="sm" variant="outline" onClick={() => setExp({ c, mode: "share" })}><Share2 className="size-4" /> Repartager</Button>
                         <ConfirmButton
-                            label="Supprimer" icon={<Trash2 className="mr-1 size-3.5" />} title="Supprimer cette carte ?"
+                            label="Supprimer" icon={<Trash2 className="size-4" />} title="Supprimer cette carte ?"
                             description="Elle sera retirée de ce navigateur. Cette action est définitive." onConfirm={() => remove(c)}
                         />
                     </CreationTile>

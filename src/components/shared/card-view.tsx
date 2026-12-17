@@ -44,7 +44,7 @@ export function CardView({
             {/* Contenu */}
             <div className="space-y-5 p-6 text-center">
                 {/* Destinataire */}
-                <div className="inline-flex items-center gap-2 rounded-full border border-gold-400/20 bg-gold-500/10 px-3 py-1 text-[10px] font-medium uppercase tracking-[0.25em] text-gold-300">
+                <div className="inline-flex items-center gap-2 rounded-full border border-gold-400/20 bg-gold-500/10 px-3 py-1 text-xs font-medium uppercase tracking-[0.25em] text-gold-300">
                     <User className="size-3" />
                     Pour {recipient || "toi"}
                 </div>
@@ -52,10 +52,10 @@ export function CardView({
                 {/* Message principal */}
                 <div className="relative">
                     <Quote
-                        className="absolute -left-1 -top-2 size-5 text-gold-400/20"
+                        className="absolute -left-1 -top-2 size-6 text-gold-400/20"
                         aria-hidden
                     />
-                    <p className="whitespace-pre-line font-display text-xl leading-relaxed text-white">
+                    <p className="whitespace-pre-line font-display text-2xl leading-relaxed text-white">
                         {creation.mainText}
                     </p>
                 </div>
@@ -63,7 +63,7 @@ export function CardView({
                 {/* Message personnel */}
                 {creation.personalMessage && (
                     <div className="relative border-t border-white/10 pt-4">
-                        <p className="whitespace-pre-line text-sm italic text-slate-300">
+                        <p className="whitespace-pre-line text-base italic text-slate-200">
                             {creation.personalMessage}
                         </p>
                     </div>
@@ -72,7 +72,7 @@ export function CardView({
                 {/* Signature */}
                 <div className="flex items-center justify-center gap-2 pt-2">
                     <span className="h-px w-8 bg-linear-to-r from-transparent to-gold-400/50" />
-                    <p className="font-display text-lg text-gold-soft">
+                    <p className="font-display text-xl text-gold-soft">
                         {creation.sender.signature}
                     </p>
                     <span className="h-px w-8 bg-linear-to-l from-transparent to-gold-400/50" />

@@ -47,8 +47,8 @@ export function BackupPanel() {
             </p>
             <input ref={fileRef} type="file" accept="application/json,.json" className="hidden" onChange={(e) => doImport(e.target.files?.[0])} />
             <div className="flex flex-wrap gap-2">
-                <Button variant="outline" disabled={busy} onClick={doExport}><DatabaseBackup className="mr-2 size-4" /> Exporter mes données</Button>
-                <Button variant="outline" disabled={busy} onClick={() => fileRef.current?.click()}><Upload className="mr-2 size-4" /> Importer une sauvegarde</Button>
+                <Button variant="outline" disabled={busy} onClick={doExport}><DatabaseBackup className="size-5" /> Exporter mes données</Button>
+                <Button variant="outline" disabled={busy} onClick={() => fileRef.current?.click()}><Upload className="size-5" /> Importer une sauvegarde</Button>
             </div>
         </section>
     );

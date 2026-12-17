@@ -34,7 +34,7 @@ export function ImportPanel({ onLoaded }: { onLoaded: (c: Creation) => void }) {
     return (
         <div className="glass mx-auto max-w-lg space-y-6 rounded-2xl p-6 text-left">
             <div className="space-y-2">
-                <p className="font-medium text-white">J'ai reçu un fichier carte</p>
+                <p className="font-medium text-white">J&apos;ai reçu un fichier carte</p>
                 <input
                     ref={fileRef}
                     type="file"
@@ -43,12 +43,12 @@ export function ImportPanel({ onLoaded }: { onLoaded: (c: Creation) => void }) {
                     onChange={(e) => onFile(e.target.files?.[0])}
                 />
                 <Button variant="outline" onClick={() => fileRef.current?.click()}>
-                    <FileUp className="mr-2 size-4" /> Choisir le fichier (.festiwish)
+                    <FileUp className="size-5" /> Choisir le fichier (.festiwish)
                 </Button>
             </div>
 
             <div className="space-y-2">
-                <p className="font-medium text-white">J'ai reçu un lien</p>
+                <p className="font-medium text-white">J&apos;ai reçu un lien</p>
                 <div className="flex gap-2">
                     <Input
                         value={link}

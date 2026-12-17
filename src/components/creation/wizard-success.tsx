@@ -20,7 +20,7 @@ export function WizardSuccess({ creation, onRestart }: { creation: Creation; onR
             </div>
             <CardView creation={creation} />
             <div className="flex flex-wrap justify-center gap-3">
-                <Button className={GOLD_BTN} onClick={() => setExp(true)}><Share2 className="mr-2 size-4" /> Exporter / partager</Button>
+                <Button className={GOLD_BTN} onClick={() => setExp(true)}><Share2 className="size-5" /> Exporter / partager</Button>
                 <Link href={`/reception?creation=${creation.id}`} className={cn(buttonVariants({ variant: "outline" }))}>Revoir la surprise</Link>
                 <Link href="/univers?tab=creations" className={cn(buttonVariants({ variant: "outline" }))}>Mes créations</Link>
                 <Button variant="ghost" onClick={onRestart}>Créer une autre carte</Button>

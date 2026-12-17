@@ -8,8 +8,8 @@ export default function NotFound() {
         <div className="mx-auto max-w-lg space-y-4 px-4 py-24 text-center">
             <p className="text-6xl" aria-hidden>🎁</p>
             <h1 className="font-display text-3xl text-gold">Page introuvable</h1>
-            <p className="text-slate-300">Cette page s'est envolée avec le traîneau.</p>
-            <Link href="/" className={cn(buttonVariants(), GOLD_BTN)}>Retour à l'accueil</Link>
+            <p className="text-slate-300">Cette page s&apos;est envolée avec le traîneau.</p>
+            <Link href="/" className={cn(buttonVariants(), GOLD_BTN)}>Retour à l&apos;accueil</Link>
         </div>
     );
 }

@@ -16,7 +16,7 @@ export function CardPreviewDialog({ creation, onClose }: { creation: Creation | 
                     <div className="space-y-4">
                         <CardView creation={creation} replayKey={key} />
                         <Button variant="outline" className="w-full" onClick={() => setKey((k) => k + 1)}>
-                            <RotateCcw className="mr-2 size-4" /> Rejouer l'animation
+                            <RotateCcw className="size-5" /> Rejouer l&apos;animation
                         </Button>
                     </div>
                 )}

@@ -1,38 +1,56 @@
 "use client";
 import Link from "next/link";
 import { motion } from "motion/react";
-import { ArrowRight, Sparkles, Gift, Heart } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { Sparkles, Gift, Heart, Wand2, ArrowRight } from "lucide-react";
+import { buttonVariants } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
+
+const floaters = [
+    { emoji: "❄️", className: "-left-6 top-[12%] text-5xl", delay: 0 },
+    { emoji: "🎁", className: "-right-6 top-[18%] text-6xl", delay: 1.2 },
+    { emoji: "✨", className: "-left-4 bottom-[26%] text-5xl", delay: 2.4 },
+    { emoji: "🎆", className: "-right-4 bottom-[22%] text-6xl", delay: 0.6 },
+];
 
 export function Hero() {
     return (
-        <section className="relative mx-auto max-w-4xl px-4 py-24 text-center sm:py-32">
-            {/* Badge d'accroche */}
+        <section className="relative mx-auto max-w-5xl px-4 py-24 text-center sm:py-32">
+            {/* Emoji flottants (décoratifs) */}
+            {floaters.map((f) => (
+                <span
+                    key={f.emoji}
+                    aria-hidden
+                    className={cn("animate-float pointer-events-none absolute hidden select-none opacity-80 xl:block drop-shadow-[0_0_18px_rgba(242,207,102,0.45)] ", f.className)}
+                    style={{ animationDelay: `${f.delay}s` }}
+                >
+                    {f.emoji}
+                </span>
+            ))}
+
             <motion.div
                 initial={{ opacity: 0, y: -12 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6 }}
-                className="mb-6 inline-flex items-center gap-2 rounded-full border border-gold-400/30 bg-gold-500/10 px-4 py-1.5 text-xs font-medium uppercase tracking-wider text-gold-300"
+                className="mb-7 inline-flex items-center gap-2.5 rounded-full border border-gold-400/30 bg-gold-500/10 px-5 py-2 text-sm font-medium uppercase tracking-wider text-gold-300"
             >
-                <Sparkles className="size-3.5" />
-                Nouvelle saison de magie
+                <Sparkles className="size-5" />
+                Noël &amp; Nouvel An
             </motion.div>
 
             <motion.h1
                 initial={{ opacity: 0, y: 24 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.8, ease: "easeOut" }}
-                className="font-display text-4xl leading-tight sm:text-6xl"
+                className="font-display text-5xl leading-[1.1] sm:text-7xl"
             >
-                Les plus beaux souvenirs commencent par{" "}
-                <span className="text-gold-soft">une attention.</span>
+                Les plus beaux souvenirs commencent par <span className="text-shimmer">une attention.</span>
             </motion.h1>
 
             <motion.p
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 transition={{ delay: 0.4, duration: 0.8 }}
-                className="mx-auto mt-6 max-w-2xl text-lg text-slate-300"
+                className="mx-auto mt-7 max-w-2xl text-xl text-slate-200 sm:text-2xl"
             >
                 Crée une surprise, personnalise tes vœux et répands la magie de Noël et du Nouvel An.
             </motion.p>
@@ -41,38 +59,47 @@ export function Hero() {
                 initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.7, duration: 0.6 }}
-                className="mt-10 flex flex-wrap items-center justify-center gap-3"
+                className="mt-11 flex flex-wrap items-center justify-center gap-4"
             >
-                <Button size="lg" className="bg-linear-to-br from-gold-300 to-gold-500 text-night-950 hover:opacity-95">
-                    <Gift className="mr-2 size-4" />
-                    <Link href="/noel">Commencer une surprise</Link>
-                </Button>
-                <Button size="lg" variant="outline" className="border-gold-400/30 hover:border-gold-400/60">
-                    <Heart className="mr-2 size-4" />
-                    <Link href="/univers">Mon univers</Link>
-                </Button>
+                <Link
+                    href="/explorer"
+                    className={cn(
+                        buttonVariants({ size: "lg" }),
+                        "animate-glow bg-linear-to-br from-gold-300 to-gold-500 text-night-950 hover:scale-105 hover:opacity-95",
+                    )}
+                >
+                    <Wand2 />
+                    À ton tour de répandre la magie
+                    <ArrowRight />
+                </Link>
+                <Link
+                    href="/univers"
+                    className={cn(buttonVariants({ size: "lg", variant: "outline" }), "border-gold-400/40 hover:border-gold-400/70")}
+                >
+                    <Heart />
+                    Mon univers
+                </Link>
             </motion.div>
 
-            {/* Preuve sociale / trust */}
-            <motion.div
+            <motion.ul
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 transition={{ delay: 1, duration: 0.8 }}
-                className="mt-12 flex flex-wrap items-center justify-center gap-x-8 gap-y-3 text-sm text-slate-400"
+                className="mt-14 flex flex-wrap items-center justify-center gap-x-9 gap-y-4 text-base text-slate-300"
             >
-                <span className="flex items-center gap-2">
-                    <Sparkles className="size-4 text-gold-400" />
-                    +40 modèles prêts à personnaliser
-                </span>
-                <span className="flex items-center gap-2">
-                    <Gift className="size-4 text-gold-400" />
-                    Création en 2 minutes
-                </span>
-                <span className="flex items-center gap-2">
-                    <Heart className="size-4 text-gold-400" />
-                    100% gratuit
-                </span>
-            </motion.div>
+                <li className="flex items-center gap-2.5">
+                    <Sparkles className="size-6 text-gold-400" />
+                    Modèles prêts à personnaliser
+                </li>
+                <li className="flex items-center gap-2.5">
+                    <Gift className="size-6 text-gold-400" />
+                    Création en quelques minutes
+                </li>
+                <li className="flex items-center gap-2.5">
+                    <Heart className="size-6 text-gold-400" />
+                    100 % gratuit
+                </li>
+            </motion.ul>
         </section>
     );
 }

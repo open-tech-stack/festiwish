@@ -1,10 +1,16 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
 
 @theme inline {
+  /* Palette FestiWish */
   --color-night-950: #050a1a;
   --color-night-900: #0a1230;
   --color-night-800: #101c47;
   --color-night-700: #1a2a63;
+  --color-gold-200: #fbefc4;
   --color-gold-300: #f7e3a1;
   --color-gold-400: #f2cf66;
   --color-gold-500: #e6b422;
@@ -12,52 +18,151 @@
   --color-noel-green: #3fb27f;
   --font-sans: var(--font-inter);
   --font-display: var(--font-playfair);
+
+  /* Jetons shadcn (mappés sur la palette bleu nuit) */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
 }
 
-:root {
+:root,
+.dark {
   color-scheme: dark;
+  --radius: 0.85rem;
+  --background: #0a1230;
+  --foreground: #e8ecff;
+  --card: #101c47;
+  --card-foreground: #e8ecff;
+  --popover: #0d1740;
+  --popover-foreground: #e8ecff;
+  --primary: #e6b422;
+  --primary-foreground: #050a1a;
+  --secondary: #1a2a63;
+  --secondary-foreground: #e8ecff;
+  --muted: #16245a;
+  --muted-foreground: #a9b4dd;
+  --accent: #1f3175;
+  --accent-foreground: #f7e3a1;
+  --destructive: #ff6369;
+  --border: rgba(247, 227, 161, 0.16);
+  --input: rgba(247, 227, 161, 0.2);
+  --ring: #f2cf66;
 }
 
-body {
-  min-height: 100dvh;
-  color: #e8ecff;
-  background:
-    radial-gradient(ellipse 80% 50% at 50% -10%, #1a2a63 0%, transparent 60%),
-    radial-gradient(ellipse 60% 40% at 90% 100%, #10224f 0%, transparent 60%),
-    #050a1a;
-  background-attachment: fixed;
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+
+  /* Typographie un peu plus grande : tout est en rem, donc tout suit (texte, icônes, boutons) */
+  html {
+    font-size: 106.25%; /* 17px */
+  }
+
+  @media (min-width: 768px) {
+    html {
+      font-size: 112.5%; /* 18px */
+    }
+  }
+
+  body {
+    min-height: 100dvh;
+    color: #e8ecff;
+    line-height: 1.6;
+    background:
+      radial-gradient(ellipse 80% 50% at 50% -10%, #1a2a63 0%, transparent 60%),
+      radial-gradient(ellipse 60% 40% at 90% 100%, #10224f 0%, transparent 60%),
+      #050a1a;
+    background-attachment: fixed;
+  }
+
+  :focus-visible {
+    outline: 2px solid #f2cf66;
+    outline-offset: 2px;
+  }
 }
 
-.glass {
-  background: rgba(16, 28, 71, 0.45);
-  border: 1px solid rgba(247, 227, 161, 0.12);
-  backdrop-filter: blur(14px);
+/* Dans une couche : les utilitaires Tailwind (bg-linear-*, border-x-0…) peuvent les surcharger */
+@layer components {
+  .glass {
+    background: rgba(16, 28, 71, 0.5);
+    border: 1px solid rgba(247, 227, 161, 0.14);
+    backdrop-filter: blur(14px);
+  }
+
+  .glass-strong {
+    background: rgba(10, 18, 48, 0.78);
+    border: 1px solid rgba(247, 227, 161, 0.2);
+    backdrop-filter: blur(20px);
+  }
 }
 
-.glass-strong {
-  background: rgba(10, 18, 48, 0.72);
-  border: 1px solid rgba(247, 227, 161, 0.18);
-  backdrop-filter: blur(20px);
-}
+@layer utilities {
+  .text-gold {
+    background: linear-gradient(135deg, #f7e3a1, #e6b422);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
 
-.text-gold {
-  background: linear-gradient(135deg, #f7e3a1, #e6b422);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
+  .text-gold-soft {
+    background: linear-gradient(135deg, #fff4d4, #f2cf66 60%, #e6b422);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
 
-.text-gold-soft {
-  background: linear-gradient(135deg, #fff4d4, #f2cf66 60%, #e6b422);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
+  /* Reflet doré qui glisse lentement sur les grands titres */
+  .text-shimmer {
+    background: linear-gradient(110deg, #f7e3a1 20%, #fff8dc 40%, #e6b422 60%, #f7e3a1 80%);
+    background-size: 220% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: shimmer 6s linear infinite;
+  }
 
-/* Halo lumineux réutilisable */
-.halo-gold {
-  box-shadow: 0 0 0 1px rgba(242, 207, 102, 0.18),
-    0 20px 60px -20px rgba(230, 180, 34, 0.35);
+  .halo-gold {
+    box-shadow:
+      0 0 0 1px rgba(242, 207, 102, 0.18),
+      0 20px 60px -20px rgba(230, 180, 34, 0.35);
+  }
+
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  .animate-float-slow {
+    animation: float 9s ease-in-out infinite;
+  }
+
+  .animate-glow {
+    animation: glow 3.2s ease-in-out infinite;
+  }
+
+  .animate-shooting-star {
+    animation: shooting-star 2.8s ease-in infinite;
+  }
 }
 
 /* Scrollbar discrète */
@@ -83,35 +188,69 @@ body {
 }
 
 @keyframes twinkle {
-
   0%,
   100% {
     opacity: 0.25;
-    transform: scale(0.85);
+    transform: scale(0.8);
   }
 
   50% {
     opacity: 1;
-    transform: scale(1.15);
+    transform: scale(1.35);
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-2deg);
+  }
+
+  50% {
+    transform: translateY(-14px) rotate(2deg);
+  }
+}
+
+@keyframes glow {
+  0%,
+  100% {
+    box-shadow: 0 0 18px -4px rgba(242, 207, 102, 0.45);
+  }
+
+  50% {
+    box-shadow: 0 0 34px 2px rgba(242, 207, 102, 0.75);
+  }
+}
+
+@keyframes shimmer {
+  to {
+    background-position: -220% center;
   }
 }
 
 @keyframes shooting-star {
   0% {
-    transform: translateX(0) rotate(-45deg);
+    transform: translateX(0) translateY(0) rotate(-45deg);
     opacity: 0;
   }
 
   10% {
-    opacity: 0.7;
+    opacity: 0.85;
   }
 
   100% {
-    transform: translateX(260px) translateY(260px) rotate(-45deg);
+    transform: translateX(320px) translateY(320px) rotate(-45deg);
     opacity: 0;
   }
 }
 
-.animate-shooting-star {
-  animation: shooting-star 2.4s ease-in infinite;
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

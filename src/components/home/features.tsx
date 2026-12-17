@@ -10,8 +10,8 @@ const items = [
     },
     {
         icon: Heart,
-        title: "Favoris synchronisés",
-        desc: "Retrouve tes coups de cœur à chaque visite.",
+        title: "Favoris et brouillons",
+        desc: "Tes coups de cœur et tes cartes en cours restent sur cet appareil.",
     },
     {
         icon: ShieldCheck,
@@ -36,13 +36,13 @@ export function Features() {
                         whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true }}
                         transition={{ delay: i * 0.08, duration: 0.5 }}
-                        className="glass rounded-2xl p-6 transition hover:border-gold-400/30"
+                        className="glass rounded-2xl p-6 transition duration-300 hover:-translate-y-1 hover:border-gold-400/40"
                     >
-                        <div className="mb-4 inline-flex size-10 items-center justify-center rounded-lg bg-gold-500/15 text-gold-300">
-                            <it.icon className="size-5" />
+                        <div className="animate-float-slow mb-5 inline-flex size-14 items-center justify-center rounded-xl bg-gold-500/15 text-gold-300">
+                            <it.icon className="size-7" />
                         </div>
-                        <h3 className="font-display text-lg text-white">{it.title}</h3>
-                        <p className="mt-1.5 text-sm text-slate-400">{it.desc}</p>
+                        <h3 className="font-display text-xl text-white">{it.title}</h3>
+                        <p className="mt-2 text-base text-slate-300">{it.desc}</p>
                     </motion.div>
                 ))}
             </div>

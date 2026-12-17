@@ -54,13 +54,13 @@ export function TemplateDetail({ template: t }: { template: Template }) {
                     >
                         {preview ? (
                             <>
-                                <ImageIcon className="mr-2 size-4" />
-                                Voir l'image seule
+                                <ImageIcon className="size-5" />
+                                Voir l&apos;image seule
                             </>
                         ) : (
                             <>
-                                <Eye className="mr-2 size-4" />
-                                Voir l'animation « {anim.label} »
+                                <Eye className="size-5" />
+                                Voir l&apos;animation « {anim.label} »
                             </>
                         )}
                     </Button>
@@ -71,7 +71,7 @@ export function TemplateDetail({ template: t }: { template: Template }) {
             <div className="space-y-6">
                 <div className="flex flex-wrap gap-2">
                     <Badge variant="outline" className="border-gold-400/30 text-gold-300">
-                        <CalendarClock className="mr-1.5 size-3.5" />
+                        <CalendarClock className="mr-1.5 size-4" />
                         {getEvent(t.event).label}
                     </Badge>
                     {cat && (
@@ -90,7 +90,7 @@ export function TemplateDetail({ template: t }: { template: Template }) {
 
                 {anim && (
                     <div className="flex items-center gap-2 text-sm text-slate-400">
-                        <Sparkles className="size-4 text-gold-400" />
+                        <Sparkles className="size-5 text-gold-400" />
                         Animation associée : <span className="text-gold-300">{anim.label}</span>
                     </div>
                 )}
@@ -101,12 +101,12 @@ export function TemplateDetail({ template: t }: { template: Template }) {
                             href={`/creation?template=${t.id}`}
                             className={cn(buttonVariants({ size: "lg" }), GOLD_BTN)}
                         >
-                            <Wand2 className="mr-2 size-4" />
+                            <Wand2 className="size-5" />
                             Personnaliser cette carte
                         </Link>
                     ) : (
                         <Button size="lg" disabled>
-                            <Lock className="mr-2 size-4" />
+                            <Lock className="size-5" />
                             Personnaliser cette carte
                         </Button>
                     )}
@@ -115,7 +115,7 @@ export function TemplateDetail({ template: t }: { template: Template }) {
 
                 {open === false && (
                     <p className="flex items-start gap-2 text-sm text-slate-400">
-                        <BadgeCheck className="mt-0.5 size-4 shrink-0 text-gold-400" />
+                        <BadgeCheck className="mt-0.5 size-5 shrink-0 text-gold-400" />
                         <span>
                             La création est fermée pour le moment. Elle ouvre {periodLabel(t.event)}.
                             Tu peux déjà explorer et mettre cette carte en favori.

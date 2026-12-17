@@ -81,7 +81,7 @@ export function StepTemplate() {
         <div className="space-y-6">
             <header>
                 <h2 className="font-display text-2xl text-gold">Choisis ton point de départ</h2>
-                <p className="text-sm text-slate-400">Changer de modèle remplace le texte et l'image actuels.</p>
+                <p className="text-sm text-slate-400">Changer de modèle remplace le texte et l&apos;image actuels.</p>
             </header>
 
             {open.length > 1 && (
@@ -112,8 +112,8 @@ export function StepTemplate() {
 
                 <TabsContent value="blank" className="mt-4">
                     <div className="glass space-y-4 rounded-2xl p-6">
-                        <p className="text-slate-300">Pars d'une page blanche : tu choisiras l'image, le texte et l'animation aux étapes suivantes.</p>
-                        <Button onClick={chooseBlank}>Partir d'une carte vierge — {getEvent(event).label}</Button>
+                        <p className="text-slate-300">Pars d&apos;une page blanche : tu choisiras l&apos;image, le texte et l&apos;animation aux étapes suivantes.</p>
+                        <Button onClick={chooseBlank}>Partir d&apos;une carte vierge — {getEvent(event).label}</Button>
                     </div>
                 </TabsContent>
 

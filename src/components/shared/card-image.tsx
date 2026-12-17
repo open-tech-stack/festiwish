@@ -57,11 +57,11 @@ export function CardImage({
                 >
                     {/* Fallback emoji + icône discrète */}
                     <div className="flex flex-col items-center gap-2 text-center">
-                        <span className="text-5xl drop-shadow-[0_0_16px_rgba(242,207,102,0.35)]">
+                        <span className="animate-float text-7xl drop-shadow-[0_0_20px_rgba(242,207,102,0.5)]">
                             {event === "noel" ? "🎄" : "🎆"}
                         </span>
-                        <span className="inline-flex items-center gap-1 text-[10px] uppercase tracking-wider text-slate-400">
-                            <ImageOff className="size-3" />
+                        <span className="inline-flex items-center gap-1 text-xs uppercase tracking-wider text-slate-400">
+                            <ImageOff className="size-4" />
                             Image indisponible
                         </span>
                     </div>

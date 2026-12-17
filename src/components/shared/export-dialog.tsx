@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useMemo, useRef, useState , useSyncExternalStore } from "react";
 import { toast } from "sonner";
 import { Copy, FileDown, ImageDown, Link2, Share2 } from "lucide-react";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
@@ -28,8 +28,12 @@ export function ExportDialog({
 }) {
     const cardRef = useRef<HTMLDivElement>(null);
     const [busy, setBusy] = useState(false);
-    const [nativeShare, setNativeShare] = useState(false);
-    useEffect(() => setNativeShare(typeof navigator.share === "function"), []);
+    const nativeShare = useSyncExternalStore(
+        () => () => {},
+        () => typeof navigator.share === "function",
+        () => false,
+    );
+    
 
     const link = useMemo(() => (open ? buildShareLink(creation) : null), [open, creation]);
     const log = async (a: ShareAction) => {
@@ -91,7 +95,7 @@ export function ExportDialog({
                         {mode === "share" ? "Repartager ta carte" : "Exporter ta carte"}
                     </DialogTitle>
                     <DialogDescription>
-                        FestiWish n'a pas de serveur : tu envoies toi-même l'image, le lien ou le fichier à la personne de ton choix.
+                        FestiWish n&apos;a pas de serveur : tu envoies toi-même l&apos;image, le lien ou le fichier à la personne de ton choix.
                     </DialogDescription>
                 </DialogHeader>
 
@@ -99,15 +103,15 @@ export function ExportDialog({
                     <CardView ref={cardRef} creation={creation} animate={false} />
                     <div className="flex flex-col gap-2">
                         {nativeShare && (
-                            <Button disabled={busy} onClick={share} className="justify-start"><Share2 className="mr-2 size-4" /> Partager l'image</Button>
+                            <Button disabled={busy} onClick={share} className="justify-start"><Share2 className="size-5" /> Partager l&apos;image</Button>
                         )}
-                        <Button variant="outline" disabled={busy} onClick={downloadImage} className="justify-start"><ImageDown className="mr-2 size-4" /> Télécharger l'image (PNG)</Button>
-                        <Button variant="outline" disabled={busy} onClick={copyWishes} className="justify-start"><Copy className="mr-2 size-4" /> Copier le texte des vœux</Button>
-                        <Button variant="outline" disabled={busy} onClick={downloadFile} className="justify-start"><FileDown className="mr-2 size-4" /> Télécharger le fichier carte</Button>
-                        <Button variant="outline" disabled={busy || !link} onClick={copyLink} className="justify-start"><Link2 className="mr-2 size-4" /> Copier le lien</Button>
+                        <Button variant="outline" disabled={busy} onClick={downloadImage} className="justify-start"><ImageDown className="size-5" /> Télécharger l&apos;image (PNG)</Button>
+                        <Button variant="outline" disabled={busy} onClick={copyWishes} className="justify-start"><Copy className="size-5" /> Copier le texte des vœux</Button>
+                        <Button variant="outline" disabled={busy} onClick={downloadFile} className="justify-start"><FileDown className="size-5" /> Télécharger le fichier carte</Button>
+                        <Button variant="outline" disabled={busy || !link} onClick={copyLink} className="justify-start"><Link2 className="size-5" /> Copier le lien</Button>
                         {!link && (
                             <p className="text-xs text-slate-400">
-                                Le lien n'est pas disponible pour les images personnelles ou les textes très longs : utilise l'image ou le fichier carte.
+                                Le lien n&apos;est pas disponible pour les images personnelles ou les textes très longs : utilise l&apos;image ou le fichier carte.
                             </p>
                         )}
                     </div>

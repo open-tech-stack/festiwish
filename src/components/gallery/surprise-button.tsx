@@ -24,7 +24,7 @@ export function SurpriseButton({ event }: { event?: EventId }) {
                 "shrink-0 transition-transform active:scale-95",
             )}
         >
-            <Dices className="mr-2 size-4" /> Surprends-moi !
+            <Dices className="size-5" /> Surprends-moi !
         </Button>
     );
 }

@@ -26,7 +26,7 @@ export function PassItOnDialog({ card, open, onOpenChange }: { card: Creation; o
                 <div className="grid gap-3">
                     {options.map((o) => (
                         <button key={o.title} type="button" onClick={o.go} className="glass flex items-start gap-3 rounded-xl p-4 text-left transition hover:border-gold-400/40">
-                            <o.icon className="mt-0.5 size-5 shrink-0 text-gold-400" />
+                            <o.icon className="mt-0.5 size-6 shrink-0 text-gold-400" />
                             <span><span className="block font-medium text-white">{o.title}</span><span className="text-sm text-slate-300">{o.text}</span></span>
                         </button>
                     ))}

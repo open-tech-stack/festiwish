@@ -12,7 +12,7 @@ const rnd = (a: number, b: number) => a + Math.random() * (b - a);
 const pick = <T,>(arr: T[]) => arr[Math.floor(Math.random() * arr.length)];
 
 const snow: Effect = (ctx, size) => {
-    const flakes = Array.from({ length: 70 }, () => ({ x: Math.random(), y: Math.random(), r: rnd(1, 3), v: rnd(0.04, 0.1), p: rnd(0, TAU) }));
+    const flakes = Array.from({ length: 80 }, () => ({ x: Math.random(), y: Math.random(), r: rnd(2, 5.5), v: rnd(0.05, 0.12), p: rnd(0, TAU) }));
     return (dt) => {
         const { w, h } = size();
         ctx.clearRect(0, 0, w, h);
@@ -33,8 +33,8 @@ const snow: Effect = (ctx, size) => {
 };
 
 const confetti: Effect = (ctx, size) => {
-    const pieces = Array.from({ length: 90 }, () => ({
-        x: Math.random(), y: Math.random(), w: rnd(5, 9), h: rnd(8, 14), v: rnd(0.12, 0.28),
+    const pieces = Array.from({ length: 80 }, () => ({
+        x: Math.random(), y: Math.random(), w: rnd(8, 14), h: rnd(12, 20), v: rnd(0.12, 0.28),
         a: rnd(0, TAU), va: rnd(-4, 4), c: pick(FESTIVE), p: rnd(0, TAU),
     }));
     return (dt) => {
@@ -96,7 +96,7 @@ const fireworks: Effect = (ctx, size) => {
             ctx.globalAlpha = Math.max(p.life, 0);
             ctx.fillStyle = p.c;
             ctx.beginPath();
-            ctx.arc(p.x, p.y, 2, 0, TAU);
+            ctx.arc(p.x, p.y, 3.2, 0, TAU);
             ctx.fill();
         }
         ctx.globalAlpha = 1;
@@ -104,7 +104,7 @@ const fireworks: Effect = (ctx, size) => {
 };
 
 const sparkles: Effect = (ctx, size) => {
-    const stars = Array.from({ length: 36 }, () => ({ x: Math.random(), y: Math.random(), r: rnd(1, 3.2), p: rnd(0, TAU), s: rnd(1, 3) }));
+    const stars = Array.from({ length: 42 }, () => ({ x: Math.random(), y: Math.random(), r: rnd(2, 5), p: rnd(0, TAU), s: rnd(1, 3) }));
     return (dt) => {
         const { w, h } = size();
         ctx.clearRect(0, 0, w, h);
@@ -144,15 +144,15 @@ const lights: Effect = (ctx, size) => {
             else ctx.lineTo(u * w, curve(u));
         }
         ctx.stroke();
-        const n = Math.max(8, Math.round(w / 36));
+        const n = Math.max(7, Math.round(w / 46));
         for (let i = 0; i < n; i++) {
             const u = (i + 0.5) / n;
             ctx.globalAlpha = 0.55 + 0.45 * Math.sin(t * 3 + i);
             ctx.fillStyle = colors[i % colors.length];
             ctx.shadowColor = colors[i % colors.length];
-            ctx.shadowBlur = 14;
+            ctx.shadowBlur = 20;
             ctx.beginPath();
-            ctx.arc(u * w, curve(u) + 6, 5, 0, TAU);
+            ctx.arc(u * w, curve(u) + 8, 8, 0, TAU);
             ctx.fill();
         }
         ctx.globalAlpha = 1;

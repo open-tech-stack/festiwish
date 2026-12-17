@@ -109,7 +109,7 @@ export function CreationWizard({ init }: { init: WizardInit }) {
         }
     };
 
-    if (!hydrated || !identity || booting || openEvents === null) return <p className="py-20 text-center text-slate-400">Chargement…</p>;
+    if (!hydrated || !identity || booting || openEvents === null) return <p className="py-20 text-center text-lg text-slate-400">Chargement…</p>;
     if (openEvents.length === 0) return <ClosedNotice />;
     if (done) return <WizardSuccess creation={done} onRestart={restart} />;
 
@@ -127,12 +127,12 @@ export function CreationWizard({ init }: { init: WizardInit }) {
                             onClick={() => d.setStep(i)}
                             aria-label={s.label}
                             aria-current={i === d.step ? "step" : undefined}
-                            className={cn("h-1.5 w-full rounded-full transition", i < d.step ? "bg-gold-400" : i === d.step ? "bg-gold-300" : "bg-white/15")}
+                            className={cn("h-2.5 w-full rounded-full transition", i < d.step ? "bg-gold-400" : i === d.step ? "bg-gold-300" : "bg-white/15")}
                         />
                     </li>
                 ))}
             </ol>
-            <p className="mb-5 text-sm text-slate-400">Étape {d.step + 1}/9 · <span className="text-gold-300">{STEPS[d.step].label}</span></p>
+            <p className="mb-5 text-base text-slate-300">Étape {d.step + 1}/9 · <span className="text-gold-300">{STEPS[d.step].label}</span></p>
 
             <div className="glass rounded-3xl p-5 sm:p-8">
                 <AnimatePresence mode="wait">
@@ -150,7 +150,7 @@ export function CreationWizard({ init }: { init: WizardInit }) {
                     ) : (
                         <Button disabled={saving} onClick={finalize} className={GOLD_BTN}>{saving ? "Enregistrement…" : "Créer ma carte ✨"}</Button>
                     )}
-                    {err && <p className="text-xs text-noel-red" role="alert">{err}</p>}
+                    {err && <p className="text-sm text-noel-red" role="alert">{err}</p>}
                 </div>
             </div>
         </div>

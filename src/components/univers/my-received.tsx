@@ -29,11 +29,11 @@ export function MyReceived() {
             <div className="grid gap-4 lg:grid-cols-2">
                 {list.map((r) => (
                     <CreationTile key={r.id} creation={r.creation} title={`De ${r.creation.sender.name || r.creation.sender.signature}`} subtitle={`${getEvent(r.creation.event).label} · reçue le ${fmtDate(r.receivedAt)}`}>
-                        <Link href={`/reception?received=${r.id}`} className={cn(buttonVariants({ size: "sm", variant: "outline" }))}><Play className="mr-1 size-3.5" /> Revoir</Link>
-                        <Link href={`/creation?from=received:${r.id}`} className={cn(buttonVariants({ size: "sm", variant: "outline" }))}><Lightbulb className="mr-1 size-3.5" /> S'inspirer</Link>
-                        <Button size="sm" variant="outline" onClick={() => setExp(r)}><Download className="mr-1 size-3.5" /> Exporter</Button>
+                        <Link href={`/reception?received=${r.id}`} className={cn(buttonVariants({ size: "sm", variant: "outline" }))}><Play className="size-4" /> Revoir</Link>
+                        <Link href={`/creation?from=received:${r.id}`} className={cn(buttonVariants({ size: "sm", variant: "outline" }))}><Lightbulb className="size-4" /> S&apos;inspirer</Link>
+                        <Button size="sm" variant="outline" onClick={() => setExp(r)}><Download className="size-4" /> Exporter</Button>
                         <ConfirmButton
-                            label="Supprimer" icon={<Trash2 className="mr-1 size-3.5" />} title="Supprimer cette carte reçue ?" description="Elle sera retirée de ce navigateur."
+                            label="Supprimer" icon={<Trash2 className="size-4" />} title="Supprimer cette carte reçue ?" description="Elle sera retirée de ce navigateur."
                             onConfirm={async () => { await deleteReception(r); toast.success("Carte supprimée"); reload(); }}
                         />
                     </CreationTile>

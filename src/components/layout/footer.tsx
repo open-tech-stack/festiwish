@@ -26,34 +26,34 @@ export function Footer() {
             <div className="mx-auto grid max-w-6xl gap-8 px-4 py-12 sm:grid-cols-3">
                 {/* Marque */}
                 <div className="space-y-3">
-                    <div className="flex items-center gap-2 font-display text-lg text-gold-soft">
-                        <span className="grid size-7 place-items-center rounded-lg bg-linear-to-br from-gold-300 to-gold-500 text-night-950">
-                            <Sparkles className="size-3.5" />
+                    <div className="flex items-center gap-2 font-display text-xl text-gold-soft">
+                        <span className="grid size-9 place-items-center rounded-lg bg-linear-to-br from-gold-300 to-gold-500 text-night-950">
+                            <Sparkles className="size-5" />
                         </span>
                         FestiWish
                     </div>
-                    <p className="max-w-xs text-sm text-slate-400">
+                    <p className="max-w-xs text-base text-slate-300">
                         Des attentions qui restent. Crée, personnalise et partage tes vœux
                         pour Noël et le Nouvel An.
                     </p>
-                    <p className="flex items-center gap-1.5 text-xs text-slate-500">
-                        <Snowflake className="size-3.5" />
-                        Fait avec amour en France
+                    <p className="flex items-center gap-1.5 text-sm text-slate-400">
+                        <Snowflake className="size-5" />
+                        Fait avec amour pour les fêtes
                     </p>
                 </div>
 
                 {/* Colonnes */}
                 {columns.map((col) => (
                     <div key={col.title}>
-                        <h3 className="mb-3 text-xs font-semibold uppercase tracking-wider text-gold-300">
+                        <h3 className="mb-3 text-sm font-semibold uppercase tracking-wider text-gold-300">
                             {col.title}
                         </h3>
-                        <ul className="space-y-2 text-sm">
+                        <ul className="space-y-2.5 text-base">
                             {col.links.map((l) => (
                                 <li key={l.href}>
                                     <Link
                                         href={l.href}
-                                        className="text-slate-400 transition-colors hover:text-gold-200"
+                                        className="text-slate-300 transition-colors hover:text-gold-200"
                                     >
                                         {l.label}
                                     </Link>
@@ -64,9 +64,9 @@ export function Footer() {
                 ))}
             </div>
 
-            <div className="border-t border-white/5 py-4 text-center text-xs text-slate-500">
-                © {new Date().getFullYear()} FestiWish · Fait avec{" "}
-                <Heart className="inline size-3.5 text-noel-red" /> pour les fêtes
+            <div className="border-t border-white/5 py-5 text-center text-sm text-slate-400">
+                © FestiWish · Fait avec{" "}
+                <Heart className="inline size-4 fill-noel-red text-noel-red" /> pour les fêtes
             </div>
         </footer>
     );

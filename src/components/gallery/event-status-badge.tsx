@@ -10,12 +10,12 @@ export function EventStatusBadge({ event }: { event: EventId }) {
 
     return open ? (
         <Badge className="border-noel-green/30 bg-noel-green/15 text-noel-green">
-            <CheckCircle2 className="mr-1.5 size-3.5" />
+            <CheckCircle2 className="mr-1.5 size-4" />
             Création ouverte
         </Badge>
     ) : (
         <Badge variant="outline" className="border-slate-500/30 text-slate-300">
-            <Lock className="mr-1.5 size-3.5" />
+            <Lock className="mr-1.5 size-4" />
             Exploration seulement
         </Badge>
     );
