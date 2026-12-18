@@ -1,0 +1,3571 @@
+From 6d70e8bf371c221fbdf59e1a97e5a17a0a84e647 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Fri, 18 Dec 2026 07:15:14 +0000
+Subject: [PATCH] =?UTF-8?q?Ic=C3=B4nes,=20liens=20courts=20Vercel=20Blob,?=
+ =?UTF-8?q?=20vue=20cadeau=20et=20nouvelle=20accueil?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+- Icônes lucide à la place des emoji, images Unsplash (à remplacer)
+- Vue cadeau plein écran sans header/footer, déroulé automatique sans « Passer »
+- Identité demandée à la demande (création / garder une carte), plus au chargement
+- Liens courts /c/<id>, aperçu Open Graph, upload d'images vers Vercel Blob avec nettoyage
+- Feux d'artifice améliorés, nouveaux composants d'accueil, responsive
+
+Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XNbFQMxCrhpPfcsFbyaDcz
+---
+ README.md                                     |  10 +
+ package-lock.json                             | 386 ++++++++++++------
+ package.json                                  |   1 +
+ src/app/(gift)/c/[id]/opengraph-image.tsx     |  40 ++
+ src/app/(gift)/c/[id]/page.tsx                |  38 ++
+ src/app/(gift)/layout.tsx                     |   4 +
+ src/app/{ => (gift)}/reception/page.tsx       |   2 +-
+ src/app/{ => (site)}/creation/page.tsx        |   0
+ src/app/{ => (site)}/explorer/[id]/page.tsx   |   0
+ src/app/{ => (site)}/explorer/page.tsx        |   0
+ src/app/(site)/layout.tsx                     |  12 +
+ src/app/{ => (site)}/noel/page.tsx            |   0
+ src/app/{ => (site)}/nouvel-an/page.tsx       |   0
+ src/app/(site)/page.tsx                       |  25 ++
+ src/app/{ => (site)}/univers/page.tsx         |   0
+ src/app/api/cards/route.ts                    |  28 ++
+ src/app/api/uploads/route.ts                  |  39 ++
+ src/app/layout.tsx                            |  37 +-
+ src/app/not-found.tsx                         |  19 +-
+ src/app/opengraph-image.tsx                   |  17 +
+ src/app/page.tsx                              |  13 -
+ src/components/animations/animation-layer.tsx |  73 +++-
+ src/components/creation/creation-wizard.tsx   |  22 +-
+ src/components/creation/step-finish.tsx       |   3 +-
+ src/components/creation/step-template.tsx     |   6 +-
+ src/components/gallery/event-page.tsx         |  10 +-
+ src/components/gallery/filter-chips.tsx       |   3 +-
+ src/components/gallery/gallery-view.tsx       |   3 +-
+ src/components/gallery/template-card.tsx      |   3 +-
+ src/components/gallery/template-detail.tsx    |   3 +-
+ src/components/home/categories-strip.tsx      |  23 ++
+ src/components/home/event-countdown.tsx       |  41 ++
+ src/components/home/faq.tsx                   |  22 +
+ src/components/home/featured-templates.tsx    |  30 ++
+ src/components/home/final-cta.tsx             |  18 +
+ src/components/home/hero.tsx                  |  28 +-
+ src/components/home/how-it-works.tsx          |  34 ++
+ src/components/home/universes.tsx             |   8 +-
+ src/components/layout/footer.tsx              |   2 +-
+ src/components/reception/gift-box.tsx         |  69 ++++
+ .../reception/pass-it-on-dialog.tsx           |   4 +-
+ src/components/reception/reception-player.tsx | 169 +++++---
+ src/components/reception/reception-screen.tsx |  13 +-
+ src/components/shared/card-image.tsx          |  12 +-
+ src/components/shared/category-icon.tsx       |  32 ++
+ src/components/shared/export-dialog.tsx       |  51 ++-
+ src/data/categories.json                      | 156 +++----
+ src/data/templates.json                       | 340 +++++++--------
+ src/features/events/period.ts                 |  12 +-
+ src/features/identity/identity-gate.tsx       |  42 --
+ src/features/identity/identity-prompt.tsx     |  70 ++++
+ src/features/sharing/export-image.ts          |   7 +-
+ src/features/sharing/share-link.ts            |  39 +-
+ src/features/sharing/short-link.ts            |  39 ++
+ src/lib/data.ts                               |   4 +-
+ src/lib/server/blob-store.ts                  |  92 +++++
+ src/lib/server/rate-limit.ts                  |  18 +
+ src/lib/share/payload.ts                      |  56 +++
+ src/lib/validations/schemas.ts                |  17 +-
+ src/stores/identity.store.ts                  |  37 +-
+ 60 files changed, 1659 insertions(+), 623 deletions(-)
+ create mode 100644 src/app/(gift)/c/[id]/opengraph-image.tsx
+ create mode 100644 src/app/(gift)/c/[id]/page.tsx
+ create mode 100644 src/app/(gift)/layout.tsx
+ rename src/app/{ => (gift)}/reception/page.tsx (91%)
+ rename src/app/{ => (site)}/creation/page.tsx (100%)
+ rename src/app/{ => (site)}/explorer/[id]/page.tsx (100%)
+ rename src/app/{ => (site)}/explorer/page.tsx (100%)
+ create mode 100644 src/app/(site)/layout.tsx
+ rename src/app/{ => (site)}/noel/page.tsx (100%)
+ rename src/app/{ => (site)}/nouvel-an/page.tsx (100%)
+ create mode 100644 src/app/(site)/page.tsx
+ rename src/app/{ => (site)}/univers/page.tsx (100%)
+ create mode 100644 src/app/api/cards/route.ts
+ create mode 100644 src/app/api/uploads/route.ts
+ create mode 100644 src/app/opengraph-image.tsx
+ delete mode 100644 src/app/page.tsx
+ create mode 100644 src/components/home/categories-strip.tsx
+ create mode 100644 src/components/home/event-countdown.tsx
+ create mode 100644 src/components/home/faq.tsx
+ create mode 100644 src/components/home/featured-templates.tsx
+ create mode 100644 src/components/home/final-cta.tsx
+ create mode 100644 src/components/home/how-it-works.tsx
+ create mode 100644 src/components/reception/gift-box.tsx
+ create mode 100644 src/components/shared/category-icon.tsx
+ delete mode 100644 src/features/identity/identity-gate.tsx
+ create mode 100644 src/features/identity/identity-prompt.tsx
+ create mode 100644 src/features/sharing/short-link.ts
+ create mode 100644 src/lib/server/blob-store.ts
+ create mode 100644 src/lib/server/rate-limit.ts
+ create mode 100644 src/lib/share/payload.ts
+
+diff --git a/README.md b/README.md
+index a9d2b21..f7dc268 100644
+--- a/README.md
++++ b/README.md
+@@ -40,3 +40,13 @@ src/data         JSON de la bibliothèque
+ ```
+ 
+ Notes : le projet utilise `cacheComponents` ; toute lecture de `searchParams` ou de la date doit rester sous `<Suspense>` ou dans un composant client.
++
++## Liens courts, images partagées (Vercel Blob)
++
++Les cartes partagées par lien court (`/c/<id>`) et les images personnelles envoyées sont stockées dans **Vercel Blob** (store public, variable `BLOB_READ_WRITE_TOKEN`, ajoutée automatiquement quand le store est connecté au projet).
++
++- Sans token, l'app reste fonctionnelle : le bouton « Créer un lien court » indique que c'est indisponible et le lien long (`/reception#d=…`) reste proposé.
++- **Nettoyage automatique** : quand le stockage dépasse `BLOB_MAX_MB` (700 par défaut), les plus anciens fichiers sont supprimés jusqu'à 70 % du seuil. Les fichiers de moins d'une heure ne sont jamais touchés.
++- Les envois sont limités (30 liens / 12 images par 10 min et par IP, en mémoire) : pour une vraie protection, ajoute une règle de rate limit dans le Vercel Firewall.
++- Aperçu WhatsApp : `/c/<id>` expose des balises Open Graph (« Une surprise t'attend, {prénom} ») sans révéler le message.
++- Pense à passer `forceCreationOpen` à `false` dans `src/data/configuration.json` avant la mise en production.
+diff --git a/package-lock.json b/package-lock.json
+index cc12a2a..14c7ad1 100644
+--- a/package-lock.json
++++ b/package-lock.json
+@@ -10,6 +10,7 @@
+       "dependencies": {
+         "@base-ui/react": "^1.9.0",
+         "@hookform/resolvers": "^7.0.20",
++        "@vercel/blob": "^2.9.0",
+         "class-variance-authority": "^0.7.1",
+         "cn": "^0.5.2",
+         "html-to-image": "^1.11.13",
+@@ -1220,9 +1221,6 @@
+       "cpu": [
+         "arm"
+       ],
+-      "libc": [
+-        "glibc"
+-      ],
+       "license": "LGPL-3.0-or-later",
+       "optional": true,
+       "os": [
+@@ -1239,9 +1237,6 @@
+       "cpu": [
+         "arm64"
+       ],
+-      "libc": [
+-        "glibc"
+-      ],
+       "license": "LGPL-3.0-or-later",
+       "optional": true,
+       "os": [
+@@ -1258,9 +1253,6 @@
+       "cpu": [
+         "ppc64"
+       ],
+-      "libc": [
+-        "glibc"
+-      ],
+       "license": "LGPL-3.0-or-later",
+       "optional": true,
+       "os": [
+@@ -1277,9 +1269,6 @@
+       "cpu": [
+         "riscv64"
+       ],
+-      "libc": [
+-        "glibc"
+-      ],
+       "license": "LGPL-3.0-or-later",
+       "optional": true,
+       "os": [
+@@ -1296,9 +1285,6 @@
+       "cpu": [
+         "s390x"
+       ],
+-      "libc": [
+-        "glibc"
+-      ],
+       "license": "LGPL-3.0-or-later",
+       "optional": true,
+       "os": [
+@@ -1315,9 +1301,6 @@
+       "cpu": [
+         "x64"
+       ],
+-      "libc": [
+-        "glibc"
+-      ],
+       "license": "LGPL-3.0-or-later",
+       "optional": true,
+       "os": [
+@@ -1334,9 +1317,6 @@
+       "cpu": [
+         "arm64"
+       ],
+-      "libc": [
+-        "musl"
+-      ],
+       "license": "LGPL-3.0-or-later",
+       "optional": true,
+       "os": [
+@@ -1353,9 +1333,6 @@
+       "cpu": [
+         "x64"
+       ],
+-      "libc": [
+-        "musl"
+-      ],
+       "license": "LGPL-3.0-or-later",
+       "optional": true,
+       "os": [
+@@ -1372,9 +1349,6 @@
+       "cpu": [
+         "arm"
+       ],
+-      "libc": [
+-        "glibc"
+-      ],
+       "license": "Apache-2.0",
+       "optional": true,
+       "os": [
+@@ -1397,9 +1371,6 @@
+       "cpu": [
+         "arm64"
+       ],
+-      "libc": [
+-        "glibc"
+-      ],
+       "license": "Apache-2.0",
+       "optional": true,
+       "os": [
+@@ -1422,9 +1393,6 @@
+       "cpu": [
+         "ppc64"
+       ],
+-      "libc": [
+-        "glibc"
+-      ],
+       "license": "Apache-2.0",
+       "optional": true,
+       "os": [
+@@ -1447,9 +1415,6 @@
+       "cpu": [
+         "riscv64"
+       ],
+-      "libc": [
+-        "glibc"
+-      ],
+       "license": "Apache-2.0",
+       "optional": true,
+       "os": [
+@@ -1472,9 +1437,6 @@
+       "cpu": [
+         "s390x"
+       ],
+-      "libc": [
+-        "glibc"
+-      ],
+       "license": "Apache-2.0",
+       "optional": true,
+       "os": [
+@@ -1497,9 +1459,6 @@
+       "cpu": [
+         "x64"
+       ],
+-      "libc": [
+-        "glibc"
+-      ],
+       "license": "Apache-2.0",
+       "optional": true,
+       "os": [
+@@ -1522,9 +1481,6 @@
+       "cpu": [
+         "arm64"
+       ],
+-      "libc": [
+-        "musl"
+-      ],
+       "license": "Apache-2.0",
+       "optional": true,
+       "os": [
+@@ -1547,9 +1503,6 @@
+       "cpu": [
+         "x64"
+       ],
+-      "libc": [
+-        "musl"
+-      ],
+       "license": "Apache-2.0",
+       "optional": true,
+       "os": [
+@@ -1880,9 +1833,6 @@
+       "cpu": [
+         "arm64"
+       ],
+-      "libc": [
+-        "glibc"
+-      ],
+       "license": "MIT",
+       "optional": true,
+       "os": [
+@@ -1896,9 +1846,6 @@
+       "cpu": [
+         "arm64"
+       ],
+-      "libc": [
+-        "musl"
+-      ],
+       "license": "MIT",
+       "optional": true,
+       "os": [
+@@ -1912,9 +1859,6 @@
+       "cpu": [
+         "riscv64"
+       ],
+-      "libc": [
+-        "glibc"
+-      ],
+       "license": "MIT",
+       "optional": true,
+       "os": [
+@@ -1928,9 +1872,6 @@
+       "cpu": [
+         "x64"
+       ],
+-      "libc": [
+-        "glibc"
+-      ],
+       "license": "MIT",
+       "optional": true,
+       "os": [
+@@ -1944,9 +1885,6 @@
+       "cpu": [
+         "x64"
+       ],
+-      "libc": [
+-        "musl"
+-      ],
+       "license": "MIT",
+       "optional": true,
+       "os": [
+@@ -2028,9 +1966,6 @@
+       "cpu": [
+         "arm64"
+       ],
+-      "libc": [
+-        "glibc"
+-      ],
+       "license": "MIT",
+       "optional": true,
+       "os": [
+@@ -2047,9 +1982,6 @@
+       "cpu": [
+         "arm64"
+       ],
+-      "libc": [
+-        "musl"
+-      ],
+       "license": "MIT",
+       "optional": true,
+       "os": [
+@@ -2066,9 +1998,6 @@
+       "cpu": [
+         "x64"
+       ],
+-      "libc": [
+-        "glibc"
+-      ],
+       "license": "MIT",
+       "optional": true,
+       "os": [
+@@ -2085,9 +2014,6 @@
+       "cpu": [
+         "x64"
+       ],
+-      "libc": [
+-        "musl"
+-      ],
+       "license": "MIT",
+       "optional": true,
+       "os": [
+@@ -2441,9 +2367,6 @@
+         "arm64"
+       ],
+       "dev": true,
+-      "libc": [
+-        "glibc"
+-      ],
+       "license": "MIT",
+       "optional": true,
+       "os": [
+@@ -2461,9 +2384,6 @@
+         "arm64"
+       ],
+       "dev": true,
+-      "libc": [
+-        "musl"
+-      ],
+       "license": "MIT",
+       "optional": true,
+       "os": [
+@@ -2481,9 +2401,6 @@
+         "x64"
+       ],
+       "dev": true,
+-      "libc": [
+-        "glibc"
+-      ],
+       "license": "MIT",
+       "optional": true,
+       "os": [
+@@ -2501,9 +2418,6 @@
+         "x64"
+       ],
+       "dev": true,
+-      "libc": [
+-        "musl"
+-      ],
+       "license": "MIT",
+       "optional": true,
+       "os": [
+@@ -3017,9 +2931,6 @@
+         "arm64"
+       ],
+       "dev": true,
+-      "libc": [
+-        "glibc"
+-      ],
+       "license": "MIT",
+       "optional": true,
+       "os": [
+@@ -3034,9 +2945,6 @@
+         "arm64"
+       ],
+       "dev": true,
+-      "libc": [
+-        "musl"
+-      ],
+       "license": "MIT",
+       "optional": true,
+       "os": [
+@@ -3051,9 +2959,6 @@
+         "loong64"
+       ],
+       "dev": true,
+-      "libc": [
+-        "glibc"
+-      ],
+       "license": "MIT",
+       "optional": true,
+       "os": [
+@@ -3068,9 +2973,6 @@
+         "loong64"
+       ],
+       "dev": true,
+-      "libc": [
+-        "musl"
+-      ],
+       "license": "MIT",
+       "optional": true,
+       "os": [
+@@ -3085,9 +2987,6 @@
+         "ppc64"
+       ],
+       "dev": true,
+-      "libc": [
+-        "glibc"
+-      ],
+       "license": "MIT",
+       "optional": true,
+       "os": [
+@@ -3102,9 +3001,6 @@
+         "riscv64"
+       ],
+       "dev": true,
+-      "libc": [
+-        "glibc"
+-      ],
+       "license": "MIT",
+       "optional": true,
+       "os": [
+@@ -3119,9 +3015,6 @@
+         "riscv64"
+       ],
+       "dev": true,
+-      "libc": [
+-        "musl"
+-      ],
+       "license": "MIT",
+       "optional": true,
+       "os": [
+@@ -3136,9 +3029,6 @@
+         "s390x"
+       ],
+       "dev": true,
+-      "libc": [
+-        "glibc"
+-      ],
+       "license": "MIT",
+       "optional": true,
+       "os": [
+@@ -3153,9 +3043,6 @@
+         "x64"
+       ],
+       "dev": true,
+-      "libc": [
+-        "glibc"
+-      ],
+       "license": "MIT",
+       "optional": true,
+       "os": [
+@@ -3170,9 +3057,6 @@
+         "x64"
+       ],
+       "dev": true,
+-      "libc": [
+-        "musl"
+-      ],
+       "license": "MIT",
+       "optional": true,
+       "os": [
+@@ -3235,6 +3119,160 @@
+         "win32"
+       ]
+     },
++    "node_modules/@vercel/blob": {
++      "version": "2.9.0",
++      "resolved": "https://registry.npmjs.org/@vercel/blob/-/blob-2.9.0.tgz",
++      "integrity": "sha512-o+1CMRlT8/RvGo1aGkFv40F7v3MLdSOaVaIccepBXWrXgonKId3hHKSKGQ+iBDPoSe03crmHfhpHtTs0CCXiig==",
++      "license": "Apache-2.0",
++      "dependencies": {
++        "@vercel/oidc": "^3.6.1",
++        "async-retry": "^1.3.3",
++        "is-buffer": "^2.0.5",
++        "is-node-process": "^1.2.0",
++        "throttleit": "^2.1.0",
++        "undici": "^6.23.0"
++      },
++      "engines": {
++        "node": ">=20.0.0"
++      }
++    },
++    "node_modules/@vercel/blob/node_modules/undici": {
++      "version": "6.29.2",
++      "resolved": "https://registry.npmjs.org/undici/-/undici-6.29.2.tgz",
++      "integrity": "sha512-C+UmjyhIX6k9Mtr3VtxoPU6FmxV44MSEX/y/TSJG67OkAAYdrCUyBf9V9WGGejinKm/x3vj9CYCTmF5NV0cq2w==",
++      "license": "MIT",
++      "engines": {
++        "node": ">=18.17"
++      }
++    },
++    "node_modules/@vercel/cli-config": {
++      "version": "0.3.1",
++      "resolved": "https://registry.npmjs.org/@vercel/cli-config/-/cli-config-0.3.1.tgz",
++      "integrity": "sha512-sISbygqlFXYb8qfPu/+2Cf/A8IjrlAuZePdag3EDQr2PRA455s7UZtl9Ro674CWsB/saBRmz3jEkw0YsQs8OoQ==",
++      "license": "Apache-2.0",
++      "dependencies": {
++        "xdg-app-paths": "5",
++        "zod": "4.1.11"
++      }
++    },
++    "node_modules/@vercel/cli-config/node_modules/zod": {
++      "version": "4.1.11",
++      "resolved": "https://registry.npmjs.org/zod/-/zod-4.1.11.tgz",
++      "integrity": "sha512-WPsqwxITS2tzx1bzhIKsEs19ABD5vmCVa4xBo2tq/SrV4RNZtfws1EnCWQXM6yh8bD08a1idvkB5MZSBiZsjwg==",
++      "license": "MIT",
++      "funding": {
++        "url": "https://github.com/sponsors/colinhacks"
++      }
++    },
++    "node_modules/@vercel/cli-exec": {
++      "version": "1.0.1",
++      "resolved": "https://registry.npmjs.org/@vercel/cli-exec/-/cli-exec-1.0.1.tgz",
++      "integrity": "sha512-g9XerViJ/paZujufXYcu5XYI2vU2rtB4sgdpjUHde5RnOkdmpu0ngH46LCFGHoPXO/C+qDPSczIHIRN+8Q2YKQ==",
++      "license": "Apache-2.0",
++      "dependencies": {
++        "execa": "5.1.1"
++      },
++      "engines": {
++        "node": ">= 18"
++      }
++    },
++    "node_modules/@vercel/cli-exec/node_modules/execa": {
++      "version": "5.1.1",
++      "resolved": "https://registry.npmjs.org/execa/-/execa-5.1.1.tgz",
++      "integrity": "sha512-8uSpZZocAZRBAPIEINJj3Lo9HyGitllczc27Eh5YYojjMFMn8yHMDMaUHE2Jqfq05D/wucwI4JGURyXt1vchyg==",
++      "license": "MIT",
++      "dependencies": {
++        "cross-spawn": "^7.0.3",
++        "get-stream": "^6.0.0",
++        "human-signals": "^2.1.0",
++        "is-stream": "^2.0.0",
++        "merge-stream": "^2.0.0",
++        "npm-run-path": "^4.0.1",
++        "onetime": "^5.1.2",
++        "signal-exit": "^3.0.3",
++        "strip-final-newline": "^2.0.0"
++      },
++      "engines": {
++        "node": ">=10"
++      },
++      "funding": {
++        "url": "https://github.com/sindresorhus/execa?sponsor=1"
++      }
++    },
++    "node_modules/@vercel/cli-exec/node_modules/get-stream": {
++      "version": "6.0.1",
++      "resolved": "https://registry.npmjs.org/get-stream/-/get-stream-6.0.1.tgz",
++      "integrity": "sha512-ts6Wi+2j3jQjqi70w5AlN8DFnkSwC+MqmxEzdEALB2qXZYV3X/b1CTfgPLGJNMeAWxdPfU8FO1ms3NUfaHCPYg==",
++      "license": "MIT",
++      "engines": {
++        "node": ">=10"
++      },
++      "funding": {
++        "url": "https://github.com/sponsors/sindresorhus"
++      }
++    },
++    "node_modules/@vercel/cli-exec/node_modules/human-signals": {
++      "version": "2.1.0",
++      "resolved": "https://registry.npmjs.org/human-signals/-/human-signals-2.1.0.tgz",
++      "integrity": "sha512-B4FFZ6q/T2jhhksgkbEW3HBvWIfDW85snkQgawt07S7J5QXTk6BkNV+0yAeZrM5QpMAdYlocGoljn0sJ/WQkFw==",
++      "license": "Apache-2.0",
++      "engines": {
++        "node": ">=10.17.0"
++      }
++    },
++    "node_modules/@vercel/cli-exec/node_modules/is-stream": {
++      "version": "2.0.1",
++      "resolved": "https://registry.npmjs.org/is-stream/-/is-stream-2.0.1.tgz",
++      "integrity": "sha512-hFoiJiTl63nn+kstHGBtewWSKnQLpyb155KHheA1l39uvtO9nWIop1p3udqPcUd/xbF1VLMO4n7OI6p7RbngDg==",
++      "license": "MIT",
++      "engines": {
++        "node": ">=8"
++      },
++      "funding": {
++        "url": "https://github.com/sponsors/sindresorhus"
++      }
++    },
++    "node_modules/@vercel/cli-exec/node_modules/npm-run-path": {
++      "version": "4.0.1",
++      "resolved": "https://registry.npmjs.org/npm-run-path/-/npm-run-path-4.0.1.tgz",
++      "integrity": "sha512-S48WzZW777zhNIrn7gxOlISNAqi9ZC/uQFnRdbeIHhZhCA6UqpkOT8T1G7BvfdgP4Er8gF4sUbaS0i7QvIfCWw==",
++      "license": "MIT",
++      "dependencies": {
++        "path-key": "^3.0.0"
++      },
++      "engines": {
++        "node": ">=8"
++      }
++    },
++    "node_modules/@vercel/cli-exec/node_modules/signal-exit": {
++      "version": "3.0.7",
++      "resolved": "https://registry.npmjs.org/signal-exit/-/signal-exit-3.0.7.tgz",
++      "integrity": "sha512-wnD2ZE+l+SPC/uoS0vXeE9L1+0wuaMqKlfz9AMUo38JsyLSBWSFcHR1Rri62LZc12vLr1gb3jl7iwQhgwpAbGQ==",
++      "license": "ISC"
++    },
++    "node_modules/@vercel/cli-exec/node_modules/strip-final-newline": {
++      "version": "2.0.0",
++      "resolved": "https://registry.npmjs.org/strip-final-newline/-/strip-final-newline-2.0.0.tgz",
++      "integrity": "sha512-BrpvfNAE3dcvq7ll3xVumzjKjZQ5tI1sEUIKr3Uoks0XUl45St3FlatVqef9prk4jRDzhW6WZg+3bk93y6pLjA==",
++      "license": "MIT",
++      "engines": {
++        "node": ">=6"
++      }
++    },
++    "node_modules/@vercel/oidc": {
++      "version": "3.8.10",
++      "resolved": "https://registry.npmjs.org/@vercel/oidc/-/oidc-3.8.10.tgz",
++      "integrity": "sha512-sPw1kIfQEA6/2dB+zlAJHnhhNBRJ8t/t4HfFvKO+g0EPBA7NbCKyGovuhgAV6Mnl865ka7HqCEguIy596czdAw==",
++      "license": "Apache-2.0",
++      "dependencies": {
++        "@vercel/cli-config": "0.3.1",
++        "@vercel/cli-exec": "1.0.1",
++        "jose": "^5.9.6"
++      },
++      "engines": {
++        "node": ">= 20"
++      }
++    },
+     "node_modules/acorn": {
+       "version": "8.19.2",
+       "resolved": "https://registry.npmjs.org/acorn/-/acorn-8.19.2.tgz",
+@@ -3508,6 +3546,15 @@
+         "node": ">= 0.4"
+       }
+     },
++    "node_modules/async-retry": {
++      "version": "1.3.3",
++      "resolved": "https://registry.npmjs.org/async-retry/-/async-retry-1.3.3.tgz",
++      "integrity": "sha512-wfr/jstw9xNi/0teMHrRW7dsz3Lt5ARhYNZ2ewpadnhaIp5mbALhOAP+EAdsC7t4Z6wqsDVv9+W6gm1Dk9mEyw==",
++      "license": "MIT",
++      "dependencies": {
++        "retry": "0.13.1"
++      }
++    },
+     "node_modules/atomically": {
+       "version": "1.7.0",
+       "resolved": "https://registry.npmjs.org/atomically/-/atomically-1.7.0.tgz",
+@@ -5610,6 +5657,29 @@
+         "url": "https://github.com/sponsors/ljharb"
+       }
+     },
++    "node_modules/is-buffer": {
++      "version": "2.0.5",
++      "resolved": "https://registry.npmjs.org/is-buffer/-/is-buffer-2.0.5.tgz",
++      "integrity": "sha512-i2R6zNFDwgEHJyQUtJEk0XFi1i0dPFn/oqjK3/vPCcDeJvW5NQ83V8QbicfF1SupOaB0h8ntgBC2YiE7dfyctQ==",
++      "funding": [
++        {
++          "type": "github",
++          "url": "https://github.com/sponsors/feross"
++        },
++        {
++          "type": "patreon",
++          "url": "https://www.patreon.com/feross"
++        },
++        {
++          "type": "consulting",
++          "url": "https://feross.org/support"
++        }
++      ],
++      "license": "MIT",
++      "engines": {
++        "node": ">=4"
++      }
++    },
+     "node_modules/is-bun-module": {
+       "version": "2.0.0",
+       "resolved": "https://registry.npmjs.org/is-bun-module/-/is-bun-module-2.0.0.tgz",
+@@ -5853,6 +5923,12 @@
+         "url": "https://github.com/sponsors/ljharb"
+       }
+     },
++    "node_modules/is-node-process": {
++      "version": "1.2.0",
++      "resolved": "https://registry.npmjs.org/is-node-process/-/is-node-process-1.2.0.tgz",
++      "integrity": "sha512-Vg4o6/fqPxIjtxgUH5QLJhwZ7gW5diGCVlXpuUfELC62CuxM1iHcRe51f2W1FDy04Ai4KJkagKjx3XaqyfRKXw==",
++      "license": "MIT"
++    },
+     "node_modules/is-number": {
+       "version": "7.0.0",
+       "resolved": "https://registry.npmjs.org/is-number/-/is-number-7.0.0.tgz",
+@@ -6137,6 +6213,15 @@
+         "jiti": "lib/jiti-cli.mjs"
+       }
+     },
++    "node_modules/jose": {
++      "version": "5.10.0",
++      "resolved": "https://registry.npmjs.org/jose/-/jose-5.10.0.tgz",
++      "integrity": "sha512-s+3Al/p9g32Iq+oqXxkW//7jk2Vig6FF1CFqzVXoTUXt2qz89YWbL+OwS17NFYEvxC35n0FKeGO2LGYSxeM2Gg==",
++      "license": "MIT",
++      "funding": {
++        "url": "https://github.com/sponsors/panva"
++      }
++    },
+     "node_modules/js-tokens": {
+       "version": "4.0.0",
+       "resolved": "https://registry.npmjs.org/js-tokens/-/js-tokens-4.0.0.tgz",
+@@ -6410,9 +6495,6 @@
+         "arm64"
+       ],
+       "dev": true,
+-      "libc": [
+-        "glibc"
+-      ],
+       "license": "MPL-2.0",
+       "optional": true,
+       "os": [
+@@ -6434,9 +6516,6 @@
+         "arm64"
+       ],
+       "dev": true,
+-      "libc": [
+-        "musl"
+-      ],
+       "license": "MPL-2.0",
+       "optional": true,
+       "os": [
+@@ -6458,9 +6537,6 @@
+         "x64"
+       ],
+       "dev": true,
+-      "libc": [
+-        "glibc"
+-      ],
+       "license": "MPL-2.0",
+       "optional": true,
+       "os": [
+@@ -6482,9 +6558,6 @@
+         "x64"
+       ],
+       "dev": true,
+-      "libc": [
+-        "musl"
+-      ],
+       "license": "MPL-2.0",
+       "optional": true,
+       "os": [
+@@ -7167,6 +7240,15 @@
+         "url": "https://github.com/chalk/strip-ansi?sponsor=1"
+       }
+     },
++    "node_modules/os-paths": {
++      "version": "4.4.0",
++      "resolved": "https://registry.npmjs.org/os-paths/-/os-paths-4.4.0.tgz",
++      "integrity": "sha512-wrAwOeXp1RRMFfQY8Sy7VaGVmPocaLwSFOYCGKSyo8qmJ+/yaafCl5BCA1IQZWqFSRBrKDYFeR9d/VyQzfH/jg==",
++      "license": "MIT",
++      "engines": {
++        "node": ">= 6.0"
++      }
++    },
+     "node_modules/own-keys": {
+       "version": "1.0.2",
+       "resolved": "https://registry.npmjs.org/own-keys/-/own-keys-1.0.2.tgz",
+@@ -7723,6 +7805,15 @@
+         "url": "https://github.com/sponsors/sindresorhus"
+       }
+     },
++    "node_modules/retry": {
++      "version": "0.13.1",
++      "resolved": "https://registry.npmjs.org/retry/-/retry-0.13.1.tgz",
++      "integrity": "sha512-XQBQ3I8W1Cge0Seh+6gjj03LbmRFWuoszgK9ooCpwYIrhhoO80pfq4cUkU5DkknwfOfFteRwlZ56PYOGYyFWdg==",
++      "license": "MIT",
++      "engines": {
++        "node": ">= 4"
++      }
++    },
+     "node_modules/reusify": {
+       "version": "1.1.0",
+       "resolved": "https://registry.npmjs.org/reusify/-/reusify-1.1.0.tgz",
+@@ -8565,6 +8656,18 @@
+         "url": "https://opencollective.com/webpack"
+       }
+     },
++    "node_modules/throttleit": {
++      "version": "2.1.0",
++      "resolved": "https://registry.npmjs.org/throttleit/-/throttleit-2.1.0.tgz",
++      "integrity": "sha512-nt6AMGKW1p/70DF/hGBdJB57B8Tspmbp5gfJ8ilhLnt7kkr2ye7hzD6NVG8GGErk2HWF34igrL2CXmNIkzKqKw==",
++      "license": "MIT",
++      "engines": {
++        "node": ">=18"
++      },
++      "funding": {
++        "url": "https://github.com/sponsors/sindresorhus"
++      }
++    },
+     "node_modules/tiny-invariant": {
+       "version": "1.3.3",
+       "resolved": "https://registry.npmjs.org/tiny-invariant/-/tiny-invariant-1.3.3.tgz",
+@@ -9118,6 +9221,31 @@
+         "url": "https://github.com/sponsors/sindresorhus"
+       }
+     },
++    "node_modules/xdg-app-paths": {
++      "version": "5.5.1",
++      "resolved": "https://registry.npmjs.org/xdg-app-paths/-/xdg-app-paths-5.5.1.tgz",
++      "integrity": "sha512-hI3flOB4PLZIy5prbtTpirobtPE2ZtZ52szO+2mM9Efp6ErM398La+C1lIpNWDfNoQk+6Lsi6nMcCwVB7pxeMQ==",
++      "license": "MIT",
++      "dependencies": {
++        "os-paths": "^4.0.1",
++        "xdg-portable": "^7.2.0"
++      },
++      "engines": {
++        "node": ">= 6.0"
++      }
++    },
++    "node_modules/xdg-portable": {
++      "version": "7.3.0",
++      "resolved": "https://registry.npmjs.org/xdg-portable/-/xdg-portable-7.3.0.tgz",
++      "integrity": "sha512-sqMMuL1rc0FmMBOzCpd0yuy9trqF2yTTVe+E9ogwCSWQCdDEtQUwrZPT6AxqtsFGRNxycgncbP/xmOOSPw5ZUw==",
++      "license": "MIT",
++      "dependencies": {
++        "os-paths": "^4.0.1"
++      },
++      "engines": {
++        "node": ">= 6.0"
++      }
++    },
+     "node_modules/yallist": {
+       "version": "3.1.1",
+       "resolved": "https://registry.npmjs.org/yallist/-/yallist-3.1.1.tgz",
+diff --git a/package.json b/package.json
+index 77a3fb1..51a74d9 100644
+--- a/package.json
++++ b/package.json
+@@ -11,6 +11,7 @@
+   "dependencies": {
+     "@base-ui/react": "^1.9.0",
+     "@hookform/resolvers": "^7.0.20",
++    "@vercel/blob": "^2.9.0",
+     "class-variance-authority": "^0.7.1",
+     "cn": "^0.5.2",
+     "html-to-image": "^1.11.13",
+diff --git a/src/app/(gift)/c/[id]/opengraph-image.tsx b/src/app/(gift)/c/[id]/opengraph-image.tsx
+new file mode 100644
+index 0000000..a02749a
+--- /dev/null
++++ b/src/app/(gift)/c/[id]/opengraph-image.tsx
+@@ -0,0 +1,40 @@
++import { ImageResponse } from "next/og";
++import { ID_RE, readCard } from "@/lib/server/blob-store";
++
++export const alt = "Une surprise FestiWish t'attend";
++export const size = { width: 1200, height: 630 };
++export const contentType = "image/png";
++
++export default async function Image({ params }: { params: Promise<{ id: string }> }) {
++    const { id } = await params;
++    const card = ID_RE.test(id) ? await readCard(id) : null;
++    const noel = card?.e !== "nouvel-an";
++    const accent = noel ? "#e5484d" : "#6ea8ff";
++    return new ImageResponse(
++        (
++            <div
++                style={{
++                    width: "100%", height: "100%", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center",
++                    background: "radial-gradient(circle at 50% 35%, #16265e 0%, #0a1230 55%, #050a1a 100%)", color: "white", fontFamily: "serif",
++                }}
++            >
++                <div style={{ display: "flex", fontSize: 150, width: 260, height: 220, alignItems: "center", justifyContent: "center", borderRadius: 40, background: `linear-gradient(160deg, ${accent}, #1a1a3a)`, boxShadow: "0 0 120px rgba(242,207,102,0.5)" }}>
++                    <svg width="150" height="150" viewBox="0 0 24 24" fill="none" stroke="#f7e3a1" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
++                        <rect x="3" y="8" width="18" height="4" rx="1" />
++                        <path d="M12 8v13" />
++                        <path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7" />
++                        <path d="M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5" />
++                    </svg>
++                </div>
++                <div style={{ display: "flex", marginTop: 36, fontSize: 70, color: "#f7e3a1" }}>
++                    {card ? `Une surprise t'attend, ${card.f}` : "Une surprise t'attend"}
++                </div>
++                <div style={{ display: "flex", marginTop: 16, fontSize: 34, color: "#cbd5e1" }}>
++                    {card ? `${card.s} t'a préparé une carte de vœux animée` : "Une carte de vœux animée"}
++                </div>
++                <div style={{ display: "flex", position: "absolute", bottom: 36, fontSize: 30, letterSpacing: 8, color: "#e6b422" }}>FESTIWISH</div>
++            </div>
++        ),
++        size,
++    );
++}
+diff --git a/src/app/(gift)/c/[id]/page.tsx b/src/app/(gift)/c/[id]/page.tsx
+new file mode 100644
+index 0000000..1ce67bd
+--- /dev/null
++++ b/src/app/(gift)/c/[id]/page.tsx
+@@ -0,0 +1,38 @@
++import type { Metadata } from "next";
++import { Suspense } from "react";
++import { notFound } from "next/navigation";
++import { ReceptionScreen } from "@/components/reception/reception-screen";
++import { ID_RE, readCard } from "@/lib/server/blob-store";
++
++type Params = Promise<{ id: string }>;
++
++/** Aperçu WhatsApp / réseaux : on annonce une surprise sans en révéler le contenu. */
++export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
++    const { id } = await params;
++    const card = ID_RE.test(id) ? await readCard(id) : null;
++    if (!card) return { title: "Une surprise t'attend", robots: { index: false } };
++    const title = `Une surprise t'attend, ${card.f}`;
++    const description = `${card.s} t'a préparé une carte de vœux animée. Touche le cadeau pour la découvrir.`;
++    return {
++        title: { absolute: title },
++        description,
++        robots: { index: false, follow: false },
++        openGraph: { title, description, type: "website", url: `/c/${id}` },
++        twitter: { card: "summary_large_image", title, description },
++    };
++}
++
++async function Shared({ params }: { params: Params }) {
++    const { id } = await params;
++    const card = ID_RE.test(id) ? await readCard(id) : null;
++    if (!card) notFound();
++    return <ReceptionScreen shared={card} />;
++}
++
++export default function SharedCardPage({ params }: { params: Params }) {
++    return (
++        <Suspense fallback={<p className="py-20 text-center text-lg text-slate-400">Chargement…</p>}>
++            <Shared params={params} />
++        </Suspense>
++    );
++}
+diff --git a/src/app/(gift)/layout.tsx b/src/app/(gift)/layout.tsx
+new file mode 100644
+index 0000000..8de7d4f
+--- /dev/null
++++ b/src/app/(gift)/layout.tsx
+@@ -0,0 +1,4 @@
++/** Vue « cadeau » : aucun header, aucun footer — uniquement la surprise. */
++export default function GiftLayout({ children }: { children: React.ReactNode }) {
++  return <main className="relative z-10 min-h-dvh">{children}</main>;
++}
+diff --git a/src/app/reception/page.tsx b/src/app/(gift)/reception/page.tsx
+similarity index 91%
+rename from src/app/reception/page.tsx
+rename to src/app/(gift)/reception/page.tsx
+index 9173cf7..390e64a 100644
+--- a/src/app/reception/page.tsx
++++ b/src/app/(gift)/reception/page.tsx
+@@ -1,7 +1,7 @@
+ import { Suspense } from "react";
+ import { ReceptionScreen } from "@/components/reception/reception-screen";
+ 
+-export const metadata = { title: "Ta surprise — FestiWish" };
++export const metadata = { title: "Ta surprise" };
+ 
+ type SP = Promise<{ creation?: string; received?: string }>;
+ 
+diff --git a/src/app/creation/page.tsx b/src/app/(site)/creation/page.tsx
+similarity index 100%
+rename from src/app/creation/page.tsx
+rename to src/app/(site)/creation/page.tsx
+diff --git a/src/app/explorer/[id]/page.tsx b/src/app/(site)/explorer/[id]/page.tsx
+similarity index 100%
+rename from src/app/explorer/[id]/page.tsx
+rename to src/app/(site)/explorer/[id]/page.tsx
+diff --git a/src/app/explorer/page.tsx b/src/app/(site)/explorer/page.tsx
+similarity index 100%
+rename from src/app/explorer/page.tsx
+rename to src/app/(site)/explorer/page.tsx
+diff --git a/src/app/(site)/layout.tsx b/src/app/(site)/layout.tsx
+new file mode 100644
+index 0000000..2266cfb
+--- /dev/null
++++ b/src/app/(site)/layout.tsx
+@@ -0,0 +1,12 @@
++import { Footer } from "@/components/layout/footer";
++import { Header } from "@/components/layout/header";
++
++export default function SiteLayout({ children }: { children: React.ReactNode }) {
++  return (
++    <div className="relative z-10 flex min-h-dvh flex-col">
++      <Header />
++      <main className="flex-1">{children}</main>
++      <Footer />
++    </div>
++  );
++}
+diff --git a/src/app/noel/page.tsx b/src/app/(site)/noel/page.tsx
+similarity index 100%
+rename from src/app/noel/page.tsx
+rename to src/app/(site)/noel/page.tsx
+diff --git a/src/app/nouvel-an/page.tsx b/src/app/(site)/nouvel-an/page.tsx
+similarity index 100%
+rename from src/app/nouvel-an/page.tsx
+rename to src/app/(site)/nouvel-an/page.tsx
+diff --git a/src/app/(site)/page.tsx b/src/app/(site)/page.tsx
+new file mode 100644
+index 0000000..61478b1
+--- /dev/null
++++ b/src/app/(site)/page.tsx
+@@ -0,0 +1,25 @@
++import { Hero } from "@/components/home/hero";
++import { EventCountdown } from "@/components/home/event-countdown";
++import { Universes } from "@/components/home/universes";
++import { HowItWorks } from "@/components/home/how-it-works";
++import { FeaturedTemplates } from "@/components/home/featured-templates";
++import { CategoriesStrip } from "@/components/home/categories-strip";
++import { Features } from "@/components/home/features";
++import { Faq } from "@/components/home/faq";
++import { FinalCta } from "@/components/home/final-cta";
++
++export default function Home() {
++  return (
++    <>
++      <Hero />
++      <EventCountdown />
++      <Universes />
++      <HowItWorks />
++      <FeaturedTemplates />
++      <CategoriesStrip />
++      <Features />
++      <Faq />
++      <FinalCta />
++    </>
++  );
++}
+diff --git a/src/app/univers/page.tsx b/src/app/(site)/univers/page.tsx
+similarity index 100%
+rename from src/app/univers/page.tsx
+rename to src/app/(site)/univers/page.tsx
+diff --git a/src/app/api/cards/route.ts b/src/app/api/cards/route.ts
+new file mode 100644
+index 0000000..92ad377
+--- /dev/null
++++ b/src/app/api/cards/route.ts
+@@ -0,0 +1,28 @@
++import { after, NextResponse } from "next/server";
++import { payloadSchema } from "@/lib/share/payload";
++import { blobConfigured, cleanupIfNeeded, saveCard } from "@/lib/server/blob-store";
++import { clientIp, rateLimited } from "@/lib/server/rate-limit";
++
++export async function POST(req: Request) {
++  if (!blobConfigured()) return NextResponse.json({ error: "storage_unavailable" }, { status: 503 });
++  if (rateLimited(`card:${clientIp(req)}`, 30, 10 * 60_000)) return NextResponse.json({ error: "rate_limited" }, { status: 429 });
++  if (Number(req.headers.get("content-length") ?? 0) > 20_000) return NextResponse.json({ error: "too_large" }, { status: 413 });
++
++  let body: unknown;
++  try {
++    body = await req.json();
++  } catch {
++    return NextResponse.json({ error: "invalid_json" }, { status: 400 });
++  }
++  const parsed = payloadSchema.safeParse(body);
++  if (!parsed.success) return NextResponse.json({ error: "invalid_card" }, { status: 422 });
++
++  try {
++    const id = await saveCard(parsed.data);
++    after(() => cleanupIfNeeded().catch((e) => console.error("[blob] cleanup", e)));
++    return NextResponse.json({ id, url: `${new URL(req.url).origin}/c/${id}` });
++  } catch (e) {
++    console.error("[blob] saveCard", e);
++    return NextResponse.json({ error: "storage_error" }, { status: 502 });
++  }
++}
+diff --git a/src/app/api/uploads/route.ts b/src/app/api/uploads/route.ts
+new file mode 100644
+index 0000000..c02ff65
+--- /dev/null
++++ b/src/app/api/uploads/route.ts
+@@ -0,0 +1,39 @@
++import { after, NextResponse } from "next/server";
++import config from "@/data/configuration.json";
++import { blobConfigured, cleanupIfNeeded, saveUpload } from "@/lib/server/blob-store";
++import { clientIp, rateLimited } from "@/lib/server/rate-limit";
++
++const MAX_BYTES = config.limits.maxImageMB * 1024 * 1024;
++
++/** Vérifie le vrai type du fichier (octets magiques) : on ne fait pas confiance au nom ni au Content-Type. */
++function sniff(b: Uint8Array): { type: string; ext: string } | null {
++  const ascii = (s: number, e: number) => String.fromCharCode(...Array.from(b.slice(s, e)));
++  if (b[0] === 0xff && b[1] === 0xd8 && b[2] === 0xff) return { type: "image/jpeg", ext: "jpg" };
++  if (b[0] === 0x89 && ascii(1, 4) === "PNG") return { type: "image/png", ext: "png" };
++  if (ascii(0, 4) === "GIF8") return { type: "image/gif", ext: "gif" };
++  if (ascii(0, 4) === "RIFF" && ascii(8, 12) === "WEBP") return { type: "image/webp", ext: "webp" };
++  return null;
++}
++
++export async function POST(req: Request) {
++  if (!blobConfigured()) return NextResponse.json({ error: "storage_unavailable" }, { status: 503 });
++  if (rateLimited(`upload:${clientIp(req)}`, 12, 10 * 60_000)) return NextResponse.json({ error: "rate_limited" }, { status: 429 });
++  if (Number(req.headers.get("content-length") ?? 0) > MAX_BYTES + 100_000) return NextResponse.json({ error: "too_large" }, { status: 413 });
++
++  const form = await req.formData().catch(() => null);
++  const file = form?.get("file");
++  if (!(file instanceof File)) return NextResponse.json({ error: "missing_file" }, { status: 400 });
++  if (file.size === 0 || file.size > MAX_BYTES) return NextResponse.json({ error: "too_large" }, { status: 413 });
++
++  const kind = sniff(new Uint8Array(await file.slice(0, 12).arrayBuffer()));
++  if (!kind) return NextResponse.json({ error: "unsupported_type" }, { status: 415 });
++
++  try {
++    const url = await saveUpload(file, kind.ext, kind.type);
++    after(() => cleanupIfNeeded().catch((e) => console.error("[blob] cleanup", e)));
++    return NextResponse.json({ url });
++  } catch (e) {
++    console.error("[blob] upload", e);
++    return NextResponse.json({ error: "storage_error" }, { status: 502 });
++  }
++}
+diff --git a/src/app/layout.tsx b/src/app/layout.tsx
+index cc5a5cf..34964ca 100644
+--- a/src/app/layout.tsx
++++ b/src/app/layout.tsx
+@@ -1,22 +1,41 @@
+-import type { Metadata } from "next";
++import type { Metadata, Viewport } from "next";
+ import { Inter, Playfair_Display } from "next/font/google";
+ import "./globals.css";
+ import { Toaster } from "@/components/ui/sonner";
+ import { Starfield } from "@/components/animations/starfield";
+-import { Footer } from "@/components/layout/footer";
+-import { Header } from "@/components/layout/header";
+-import { IdentityGate } from "@/features/identity/identity-gate";
++import { IdentityPrompt } from "@/features/identity/identity-prompt";
+ 
+ const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
+ const playfair = Playfair_Display({ subsets: ["latin"], variable: "--font-playfair" });
+ 
++function siteUrl() {
++  const host = process.env.VERCEL_PROJECT_PRODUCTION_URL ?? process.env.VERCEL_URL;
++  return host ? `https://${host}` : "http://localhost:3000";
++}
++
+ export const metadata: Metadata = {
++  metadataBase: new URL(siteUrl()),
+   title: {
+     default: "FestiWish — Cartes de vœux Noël & Nouvel An",
+     template: "%s · FestiWish",
+   },
+   description: "Crée une surprise, personnalise tes vœux et répands la magie des fêtes.",
+   icons: { icon: "/favicon.ico" },
++  openGraph: {
++    type: "website",
++    siteName: "FestiWish",
++    locale: "fr_FR",
++    title: "FestiWish — Cartes de vœux Noël & Nouvel An",
++    description: "Crée une surprise, personnalise tes vœux et répands la magie des fêtes.",
++  },
++  twitter: { card: "summary_large_image" },
++};
++
++export const viewport: Viewport = {
++  themeColor: "#050b1f",
++  viewportFit: "cover",
++  width: "device-width",
++  initialScale: 1,
+ };
+ 
+ export default function RootLayout({ children }: { children: React.ReactNode }) {
+@@ -24,14 +43,10 @@ export default function RootLayout({ children }: { children: React.ReactNode })
+     <html lang="fr" className={`${inter.variable} ${playfair.variable} dark`}>
+       <body className="font-sans antialiased">
+         <Starfield />
+-        <div className="relative z-10 flex min-h-dvh flex-col">
+-          <Header />
+-          <main className="flex-1">{children}</main>
+-          <Footer />
+-        </div>
+-        <IdentityGate />
++        {children}
++        <IdentityPrompt />
+         <Toaster />
+       </body>
+     </html>
+   );
+-}
+\ No newline at end of file
++}
+diff --git a/src/app/not-found.tsx b/src/app/not-found.tsx
+index 3f6e742..7972efb 100644
+--- a/src/app/not-found.tsx
++++ b/src/app/not-found.tsx
+@@ -1,15 +1,22 @@
+ import Link from "next/link";
++import { Gift } from "lucide-react";
+ import { buttonVariants } from "@/components/ui/button";
++import { Footer } from "@/components/layout/footer";
++import { Header } from "@/components/layout/header";
+ import { GOLD_BTN } from "@/lib/constants/ui";
+ import { cn } from "@/lib/utils";
+ 
+ export default function NotFound() {
+     return (
+-        <div className="mx-auto max-w-lg space-y-4 px-4 py-24 text-center">
+-            <p className="text-6xl" aria-hidden>🎁</p>
+-            <h1 className="font-display text-3xl text-gold">Page introuvable</h1>
+-            <p className="text-slate-300">Cette page s&apos;est envolée avec le traîneau.</p>
+-            <Link href="/" className={cn(buttonVariants(), GOLD_BTN)}>Retour à l&apos;accueil</Link>
++        <div className="relative z-10 flex min-h-dvh flex-col">
++            <Header />
++            <main className="mx-auto max-w-lg flex-1 space-y-4 px-4 py-24 text-center">
++                <Gift aria-hidden className="animate-float mx-auto size-20 text-gold-400" />
++                <h1 className="font-display text-3xl text-gold">Page introuvable</h1>
++                <p className="text-slate-300">Cette page s&apos;est envolée avec le traîneau.</p>
++                <Link href="/" className={cn(buttonVariants(), GOLD_BTN)}>Retour à l&apos;accueil</Link>
++            </main>
++            <Footer />
+         </div>
+     );
+-}
+\ No newline at end of file
++}
+diff --git a/src/app/opengraph-image.tsx b/src/app/opengraph-image.tsx
+new file mode 100644
+index 0000000..e7af690
+--- /dev/null
++++ b/src/app/opengraph-image.tsx
+@@ -0,0 +1,17 @@
++import { ImageResponse } from "next/og";
++
++export const alt = "FestiWish — Cartes de vœux Noël & Nouvel An";
++export const size = { width: 1200, height: 630 };
++export const contentType = "image/png";
++
++export default function Image() {
++    return new ImageResponse(
++        (
++            <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", background: "radial-gradient(circle at 50% 35%, #16265e 0%, #0a1230 55%, #050a1a 100%)", color: "#f7e3a1", fontFamily: "serif" }}>
++                <div style={{ display: "flex", fontSize: 130 }}>FestiWish</div>
++                <div style={{ display: "flex", marginTop: 20, fontSize: 40, color: "#cbd5e1" }}>Cartes de vœux animées · Noël & Nouvel An</div>
++            </div>
++        ),
++        size,
++    );
++}
+diff --git a/src/app/page.tsx b/src/app/page.tsx
+deleted file mode 100644
+index 1fa0dc1..0000000
+--- a/src/app/page.tsx
++++ /dev/null
+@@ -1,13 +0,0 @@
+-import { Hero } from "@/components/home/hero";
+-import { Universes } from "@/components/home/universes";
+-import { Features } from "@/components/home/features";
+-
+-export default function Home() {
+-  return (
+-    <>
+-      <Hero />
+-      <Universes />
+-      <Features />
+-    </>
+-  );
+-}
+\ No newline at end of file
+diff --git a/src/components/animations/animation-layer.tsx b/src/components/animations/animation-layer.tsx
+index dabc76b..21c34cc 100644
+--- a/src/components/animations/animation-layer.tsx
++++ b/src/components/animations/animation-layer.tsx
+@@ -61,45 +61,74 @@ const confetti: Effect = (ctx, size) => {
+ };
+ 
+ const fireworks: Effect = (ctx, size) => {
+-    type Spark = { x: number; y: number; vx: number; vy: number; life: number; c: string };
++    type Spark = { x: number; y: number; px: number; py: number; vx: number; vy: number; life: number; c: string };
++    type Rocket = { x: number; y: number; vy: number; ty: number; c: string };
+     let sparks: Spark[] = [];
+-    let timer = 0;
+-    const burst = () => {
++    let rockets: Rocket[] = [];
++    let timer = 900;
++    const launch = () => {
+         const { w, h } = size();
+-        const k = Math.min(w, h) / 320;
+-        const x = rnd(0.2, 0.8) * w;
+-        const y = rnd(0.12, 0.5) * h;
+-        const c = pick(FESTIVE);
+-        for (let i = 0; i < 48; i++) {
+-            const a = (i / 48) * TAU + rnd(-0.05, 0.05);
+-            const s = rnd(40, 120) * k;
+-            sparks.push({ x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s, life: 1, c });
++        rockets.push({ x: rnd(0.15, 0.85) * w, y: h, vy: -rnd(0.7, 0.95) * h, ty: rnd(0.14, 0.45) * h, c: pick(FESTIVE) });
++    };
++    const explode = (r: Rocket, k: number) => {
++        const n = 60;
++        const ring = Math.random() > 0.5;
++        for (let i = 0; i < n; i++) {
++            const a = (i / n) * TAU + rnd(-0.04, 0.04);
++            const s = (ring ? 110 : rnd(40, 140)) * k;
++            sparks.push({ x: r.x, y: r.y, px: r.x, py: r.y, vx: Math.cos(a) * s, vy: Math.sin(a) * s, life: 1, c: r.c });
+         }
+     };
+-    burst();
+     return (dt) => {
+         const { w, h } = size();
+-        const k = Math.min(w, h) / 320;
+-        ctx.clearRect(0, 0, w, h);
++        const k = Math.max(0.8, Math.min(w, h) / 320);
++        const s = dt / 1000;
++        // fondu progressif : laisse des traînées lumineuses
++        ctx.globalCompositeOperation = "destination-out";
++        ctx.fillStyle = "rgba(0,0,0,0.22)";
++        ctx.fillRect(0, 0, w, h);
++        ctx.globalCompositeOperation = "lighter";
+         timer += dt;
+-        if (timer > 1100) {
++        if (timer > 1300) {
+             timer = 0;
+-            burst();
++            launch();
++            if (Math.random() > 0.55) launch();
+         }
+-        const s = dt / 1000;
++        rockets = rockets.filter((r) => {
++            const py = r.y;
++            r.y += r.vy * s;
++            ctx.strokeStyle = r.c;
++            ctx.lineWidth = 2.5;
++            ctx.beginPath();
++            ctx.moveTo(r.x, py);
++            ctx.lineTo(r.x, r.y);
++            ctx.stroke();
++            if (r.y <= r.ty) {
++                explode(r, k);
++                return false;
++            }
++            return true;
++        });
+         sparks = sparks.filter((p) => p.life > 0);
+         for (const p of sparks) {
+-            p.vy += 60 * k * s;
++            p.px = p.x;
++            p.py = p.y;
++            p.vx *= 0.985;
++            p.vy = p.vy * 0.985 + 70 * k * s;
+             p.x += p.vx * s;
+             p.y += p.vy * s;
+-            p.life -= s * 0.7;
++            p.life -= s * 0.6;
+             ctx.globalAlpha = Math.max(p.life, 0);
+-            ctx.fillStyle = p.c;
++            ctx.strokeStyle = p.c;
++            ctx.lineWidth = 2.6;
++            ctx.lineCap = "round";
+             ctx.beginPath();
+-            ctx.arc(p.x, p.y, 3.2, 0, TAU);
+-            ctx.fill();
++            ctx.moveTo(p.px, p.py);
++            ctx.lineTo(p.x, p.y);
++            ctx.stroke();
+         }
+         ctx.globalAlpha = 1;
++        ctx.globalCompositeOperation = "source-over";
+     };
+ };
+ 
+diff --git a/src/components/creation/creation-wizard.tsx b/src/components/creation/creation-wizard.tsx
+index faf39dc..1a80618 100644
+--- a/src/components/creation/creation-wizard.tsx
++++ b/src/components/creation/creation-wizard.tsx
+@@ -1,4 +1,5 @@
+ "use client";
++import { Sparkles } from "lucide-react";
+ import { useEffect, useRef, useState } from "react";
+ import { AnimatePresence, motion } from "motion/react";
+ import { toast } from "sonner";
+@@ -39,7 +40,8 @@ const STEPS = [
+ ] as const;
+ 
+ export function CreationWizard({ init }: { init: WizardInit }) {
+-    const { identity, hydrated } = useIdentity();
++    const { identity, hydrated, hydrate, requestIdentity } = useIdentity();
++    const [declined, setDeclined] = useState(false);
+     const openEvents = useOpenEvents();
+     const d = useDraft();
+     const [booting, setBooting] = useState(true);
+@@ -48,6 +50,15 @@ export function CreationWizard({ init }: { init: WizardInit }) {
+     const finalized = useRef(false);
+     const initKey = JSON.stringify(init);
+ 
++    // 0) L'identité n'est demandée qu'ici, quand l'utilisateur veut vraiment créer une carte
++    useEffect(() => {
++        hydrate();
++    }, [hydrate]);
++    useEffect(() => {
++        if (!hydrated || identity) return;
++        void requestIdentity("Dis-nous qui tu es : ton nom servira de signature à ta carte.").then((i) => setDeclined(!i));
++    }, [hydrated, identity, requestIdentity]);
++
+     // 1) Initialisation (nouveau, modèle, brouillon, inspiration…)
+     useEffect(() => {
+         if (!identity) return;
+@@ -109,6 +120,13 @@ export function CreationWizard({ init }: { init: WizardInit }) {
+         }
+     };
+ 
++    if (hydrated && !identity && declined)
++        return (
++            <div className="mx-auto max-w-md space-y-4 py-20 text-center">
++                <p className="text-lg text-slate-300">Pour créer ta carte, présente-toi d&apos;abord : ton nom sert de signature.</p>
++                <Button className={GOLD_BTN} onClick={() => { setDeclined(false); void requestIdentity("Dis-nous qui tu es pour signer ta carte.").then((i) => setDeclined(!i)); }}>Me présenter</Button>
++            </div>
++        );
+     if (!hydrated || !identity || booting || openEvents === null) return <p className="py-20 text-center text-lg text-slate-400">Chargement…</p>;
+     if (openEvents.length === 0) return <ClosedNotice />;
+     if (done) return <WizardSuccess creation={done} onRestart={restart} />;
+@@ -148,7 +166,7 @@ export function CreationWizard({ init }: { init: WizardInit }) {
+                     {d.step < 8 ? (
+                         <Button disabled={!!err} onClick={() => d.setStep(d.step + 1)} className={GOLD_BTN}>Continuer</Button>
+                     ) : (
+-                        <Button disabled={saving} onClick={finalize} className={GOLD_BTN}>{saving ? "Enregistrement…" : "Créer ma carte ✨"}</Button>
++                        <Button disabled={saving} onClick={finalize} className={GOLD_BTN}>{saving ? "Enregistrement…" : (<><Sparkles />Créer ma carte</>)}</Button>
+                     )}
+                     {err && <p className="text-sm text-noel-red" role="alert">{err}</p>}
+                 </div>
+diff --git a/src/components/creation/step-finish.tsx b/src/components/creation/step-finish.tsx
+index d746714..0688a3d 100644
+--- a/src/components/creation/step-finish.tsx
++++ b/src/components/creation/step-finish.tsx
+@@ -1,4 +1,5 @@
+ "use client";
++import { Sparkles } from "lucide-react";
+ import { getAnimation, getEvent } from "@/lib/data";
+ import { useDraft } from "@/stores/creation-draft.store";
+ 
+@@ -14,7 +15,7 @@ export function StepFinish() {
+     return (
+         <div className="space-y-6">
+             <header>
+-                <h2 className="font-display text-2xl text-gold">Tout est prêt ✨</h2>
++                <h2 className="inline-flex items-center gap-2 font-display text-2xl text-gold"><Sparkles className="size-7 text-gold-400" />Tout est prêt</h2>
+                 <p className="text-sm text-slate-400">
+                     Ta carte sera enregistrée dans « Mes créations ». Une fois finalisée, elle ne se modifie plus : une nouvelle personnalisation crée une nouvelle carte indépendante.
+                 </p>
+diff --git a/src/components/creation/step-template.tsx b/src/components/creation/step-template.tsx
+index db463f5..745969a 100644
+--- a/src/components/creation/step-template.tsx
++++ b/src/components/creation/step-template.tsx
+@@ -1,4 +1,6 @@
+ "use client";
++import { Check } from "lucide-react";
++import { CategoryLabel } from "@/components/shared/category-icon";
+ import { useState } from "react";
+ import { toast } from "sonner";
+ import { Button } from "@/components/ui/button";
+@@ -87,7 +89,7 @@ export function StepTemplate() {
+             {open.length > 1 && (
+                 <FilterChips label="Événement" value={event} onChange={(v) => { setPicked(v as EventId); setCategory(""); }} options={events.filter((e) => open.includes(e.id)).map((e) => ({ value: e.id, label: e.label }))} />
+             )}
+-            {current && <p className="rounded-xl bg-gold-500/10 px-4 py-2 text-sm text-gold-300">✓ Sélection actuelle : {current} ({d.event ? getEvent(d.event).label : ""})</p>}
++            {current && <p className="rounded-xl bg-gold-500/10 px-4 py-2 text-sm text-gold-300"><Check className="mr-1.5 inline size-5" />Sélection actuelle : {current} ({d.event ? getEvent(d.event).label : ""})</p>}
+ 
+             <Tabs defaultValue="library">
+                 <TabsList className="flex h-auto flex-wrap justify-start bg-night-900/70">
+@@ -98,7 +100,7 @@ export function StepTemplate() {
+                 </TabsList>
+ 
+                 <TabsContent value="library" className="mt-4 space-y-4">
+-                    <FilterChips label="Catégorie" value={category} onChange={setCategory} options={[{ value: "", label: "Toutes" }, ...categoriesFor(event).map((c) => ({ value: c.id, label: `${c.emoji} ${c.label}` }))]} />
++                    <FilterChips label="Catégorie" value={category} onChange={setCategory} options={[{ value: "", label: "Toutes" }, ...categoriesFor(event).map((c) => ({ value: c.id, label: <CategoryLabel id={c.id} /> }))]} />
+                     <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+                         {list.map((t) => (
+                             <button key={t.id} type="button" onClick={() => chooseTemplate(t)} aria-pressed={d.templateId === t.id}
+diff --git a/src/components/gallery/event-page.tsx b/src/components/gallery/event-page.tsx
+index 365af86..377796b 100644
+--- a/src/components/gallery/event-page.tsx
++++ b/src/components/gallery/event-page.tsx
+@@ -2,7 +2,7 @@ import { EventStatusBadge } from "@/components/gallery/event-status-badge";
+ import { GalleryView } from "@/components/gallery/gallery-view";
+ import { periodLabel } from "@/features/events/period";
+ import { getEvent } from "@/lib/data";
+-import { CalendarClock, Sparkles } from "lucide-react";
++import { CalendarClock, Sparkles, TreePine, PartyPopper } from "lucide-react";
+ import type { EventId } from "@/types";
+ 
+ export function EventPage({ eventId }: { eventId: EventId }) {
+@@ -16,9 +16,11 @@ export function EventPage({ eventId }: { eventId: EventId }) {
+                 </div>
+ 
+                 <h1 className="font-display text-5xl text-gold-soft sm:text-6xl">
+-                    <span aria-hidden className="animate-float mr-3 inline-block align-middle text-5xl sm:text-6xl">
+-                        {eventId === "noel" ? "🎄" : "🎆"}
+-                    </span>
++                    {eventId === "noel" ? (
++                        <TreePine aria-hidden className="animate-float mr-3 inline-block size-12 align-middle text-gold-300 sm:size-14" />
++                    ) : (
++                        <PartyPopper aria-hidden className="animate-float mr-3 inline-block size-12 align-middle text-gold-300 sm:size-14" />
++                    )}
+                     {ev.label}
+                 </h1>
+                 <p className="text-xl text-slate-200">{ev.tagline}</p>
+diff --git a/src/components/gallery/filter-chips.tsx b/src/components/gallery/filter-chips.tsx
+index d5108eb..eae4cdb 100644
+--- a/src/components/gallery/filter-chips.tsx
++++ b/src/components/gallery/filter-chips.tsx
+@@ -1,4 +1,5 @@
+ "use client";
++import type { ReactNode } from "react";
+ import { cn } from "@/lib/utils";
+ import { Check } from "lucide-react";
+ 
+@@ -9,7 +10,7 @@ export function FilterChips({
+     onChange,
+ }: {
+     label: string;
+-    options: { value: string; label: string }[];
++    options: { value: string; label: ReactNode }[];
+     value: string;
+     onChange: (v: string) => void;
+ }) {
+diff --git a/src/components/gallery/gallery-view.tsx b/src/components/gallery/gallery-view.tsx
+index 299a2c4..8baba9d 100644
+--- a/src/components/gallery/gallery-view.tsx
++++ b/src/components/gallery/gallery-view.tsx
+@@ -1,4 +1,5 @@
+ "use client";
++import { CategoryLabel } from "@/components/shared/category-icon";
+ import { useMemo, useState } from "react";
+ import { SlidersHorizontal, Sparkles } from "lucide-react";
+ import { FilterChips } from "@/components/gallery/filter-chips";
+@@ -63,7 +64,7 @@ export function GalleryView({ event }: { event?: EventId }) {
+                         { value: "", label: "Toutes" },
+                         ...categoriesFor(active).map((c) => ({
+                             value: c.id,
+-                            label: `${c.emoji} ${c.label}`,
++                            label: <CategoryLabel id={c.id} />,
+                         })),
+                     ]}
+                 />
+diff --git a/src/components/gallery/template-card.tsx b/src/components/gallery/template-card.tsx
+index 90c41fc..f109bbb 100644
+--- a/src/components/gallery/template-card.tsx
++++ b/src/components/gallery/template-card.tsx
+@@ -1,4 +1,5 @@
+ import Link from "next/link";
++import { CategoryLabel } from "@/components/shared/category-icon";
+ import { Badge } from "@/components/ui/badge";
+ import { CardImage } from "@/components/shared/card-image";
+ import { FavoriteButton } from "@/components/gallery/favorite-button";
+@@ -34,7 +35,7 @@ export function TemplateCard({ template: t }: { template: Template }) {
+                         </Badge>
+                         {cat && (
+                             <Badge variant="outline" className="border-white/10 text-slate-300">
+-                                {cat.emoji} {cat.label}
++                                <CategoryLabel id={cat.id} />
+                             </Badge>
+                         )}
+                     </div>
+diff --git a/src/components/gallery/template-detail.tsx b/src/components/gallery/template-detail.tsx
+index 86ff5c6..1509989 100644
+--- a/src/components/gallery/template-detail.tsx
++++ b/src/components/gallery/template-detail.tsx
+@@ -1,4 +1,5 @@
+ "use client";
++import { CategoryLabel } from "@/components/shared/category-icon";
+ import { useState } from "react";
+ import Link from "next/link";
+ import {
+@@ -76,7 +77,7 @@ export function TemplateDetail({ template: t }: { template: Template }) {
+                     </Badge>
+                     {cat && (
+                         <Badge variant="outline" className="border-white/10 text-slate-300">
+-                            {cat.emoji} {cat.label}
++                            <CategoryLabel id={cat.id} />
+                         </Badge>
+                     )}
+                 </div>
+diff --git a/src/components/home/categories-strip.tsx b/src/components/home/categories-strip.tsx
+new file mode 100644
+index 0000000..a1270b5
+--- /dev/null
++++ b/src/components/home/categories-strip.tsx
+@@ -0,0 +1,23 @@
++import Link from "next/link";
++import { CategoryIcon } from "@/components/shared/category-icon";
++import { categories } from "@/lib/data";
++
++export function CategoriesStrip() {
++    return (
++        <section className="mx-auto max-w-5xl px-4 pb-20">
++            <h2 className="mb-6 text-center font-display text-3xl text-gold sm:text-4xl">Pour chaque personne qui compte</h2>
++            <div className="grid grid-cols-3 gap-3 sm:grid-cols-5 lg:grid-cols-9">
++                {categories.map((c) => (
++                    <Link
++                        key={c.id}
++                        href="/explorer"
++                        className="glass group flex flex-col items-center gap-2 rounded-2xl p-3 text-center transition hover:-translate-y-1 hover:border-gold-400/40"
++                    >
++                        <span className="grid size-12 place-items-center rounded-xl bg-gold-500/15 text-gold-300 transition group-hover:scale-110"><CategoryIcon name={c.icon} className="size-6" /></span>
++                        <span className="text-sm text-slate-200">{c.label}</span>
++                    </Link>
++                ))}
++            </div>
++        </section>
++    );
++}
+diff --git a/src/components/home/event-countdown.tsx b/src/components/home/event-countdown.tsx
+new file mode 100644
+index 0000000..57bfed5
+--- /dev/null
++++ b/src/components/home/event-countdown.tsx
+@@ -0,0 +1,41 @@
++"use client";
++import { useSyncExternalStore } from "react";
++import { CalendarClock, PartyPopper, TreePine } from "lucide-react";
++import { daysUntilOpening, isEventActive } from "@/features/events/period";
++import { events } from "@/lib/data";
++import type { EventId } from "@/types";
++
++const sub = () => () => {};
++const ICON = { noel: TreePine, "nouvel-an": PartyPopper } as const;
++
++/** Bandeau d'état des deux périodes : « ouvert » ou « J-n » (calculé côté client, fuseau de la config). */
++export function EventCountdown() {
++    const snap = useSyncExternalStore(
++        sub,
++        () => events.map((e) => `${e.id}:${isEventActive(e.id as EventId) ? "open" : daysUntilOpening(e.id as EventId)}`).join("|"),
++        () => "",
++    );
++    if (!snap) return <div className="h-24" aria-hidden />;
++    const state = Object.fromEntries(snap.split("|").map((s) => s.split(":")));
++    return (
++        <section aria-label="Périodes de création" className="mx-auto grid max-w-5xl gap-3 px-4 pb-16 sm:grid-cols-2">
++            {events.map((e) => {
++                const Icon = ICON[e.id as EventId] ?? CalendarClock;
++                const open = state[e.id] === "open";
++                return (
++                    <div key={e.id} className="glass flex items-center gap-4 rounded-2xl p-4 sm:p-5">
++                        <span className="grid size-14 shrink-0 place-items-center rounded-xl bg-gold-500/15 text-gold-300">
++                            <Icon className="size-7" />
++                        </span>
++                        <div className="min-w-0 text-left">
++                            <p className="font-display text-xl text-white">{e.label}</p>
++                            <p className={open ? "text-base font-medium text-emerald-300" : "text-base text-slate-300"}>
++                                {open ? "Création ouverte maintenant" : `Ouverture dans ${state[e.id]} jour${Number(state[e.id]) > 1 ? "s" : ""}`}
++                            </p>
++                        </div>
++                    </div>
++                );
++            })}
++        </section>
++    );
++}
+diff --git a/src/components/home/faq.tsx b/src/components/home/faq.tsx
+new file mode 100644
+index 0000000..4a81e5b
+--- /dev/null
++++ b/src/components/home/faq.tsx
+@@ -0,0 +1,22 @@
++const faq = [
++    ["Faut-il un compte ?", "Non. Tes cartes et brouillons restent dans ton navigateur ; ton nom n'est demandé que lorsque tu veux créer ou garder une carte."],
++    ["Comment mon proche reçoit-il la carte ?", "Par un lien court (par exemple dans WhatsApp). Il ouvre un cadeau, regarde les animations puis découvre ta carte."],
++    ["Mes photos sont-elles visibles par d'autres ?", "Une photo n'est envoyée que si tu crées un lien court. Elle n'est accessible qu'avec ce lien, et les plus anciennes sont supprimées automatiquement."],
++    ["Y a-t-il du son ?", "Jamais. Les animations sont uniquement visuelles."],
++];
++
++export function Faq() {
++    return (
++        <section className="mx-auto max-w-3xl px-4 pb-20">
++            <h2 className="mb-6 text-center font-display text-3xl text-gold sm:text-4xl">Questions fréquentes</h2>
++            <div className="space-y-3">
++                {faq.map(([q, a]) => (
++                    <details key={q} className="glass group rounded-2xl p-5 open:border-gold-400/30">
++                        <summary className="cursor-pointer list-none text-lg font-medium text-white marker:hidden">{q}</summary>
++                        <p className="mt-3 text-base text-slate-300">{a}</p>
++                    </details>
++                ))}
++            </div>
++        </section>
++    );
++}
+diff --git a/src/components/home/featured-templates.tsx b/src/components/home/featured-templates.tsx
+new file mode 100644
+index 0000000..7f923ed
+--- /dev/null
++++ b/src/components/home/featured-templates.tsx
+@@ -0,0 +1,30 @@
++import Link from "next/link";
++import { ArrowRight } from "lucide-react";
++import { TemplateCard } from "@/components/gallery/template-card";
++import { buttonVariants } from "@/components/ui/button";
++import { templates } from "@/lib/data";
++import { cn } from "@/lib/utils";
++
++/** Sélection de modèles, défilement horizontal (snap) sur mobile, grille sur grand écran. */
++export function FeaturedTemplates() {
++    const picks = [templates[0], templates[2], templates.find((t) => t.event === "nouvel-an"), templates[4], templates[8], templates[10]].filter(
++        (t, i, a): t is NonNullable<typeof t> => Boolean(t) && a.indexOf(t) === i,
++    );
++    return (
++        <section className="mx-auto max-w-6xl px-4 pb-20">
++            <div className="mb-6 flex items-end justify-between gap-4">
++                <h2 className="min-w-0 font-display text-2xl text-gold sm:text-4xl">Modèles à la une</h2>
++                <Link href="/explorer" className={cn(buttonVariants({ variant: "ghost" }), "shrink-0 px-2 text-gold-300")}>
++                    Tout voir <ArrowRight className="size-5" />
++                </Link>
++            </div>
++            <div className="-mx-4 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-3 sm:mx-0 sm:grid sm:grid-cols-2 sm:overflow-visible sm:px-0 lg:grid-cols-3">
++                {picks.map((t) => (
++                    <div key={t.id} className="w-[78%] shrink-0 snap-center sm:w-auto">
++                        <TemplateCard template={t} />
++                    </div>
++                ))}
++            </div>
++        </section>
++    );
++}
+diff --git a/src/components/home/final-cta.tsx b/src/components/home/final-cta.tsx
+new file mode 100644
+index 0000000..470f2a9
+--- /dev/null
++++ b/src/components/home/final-cta.tsx
+@@ -0,0 +1,18 @@
++import Link from "next/link";
++import { Sparkles } from "lucide-react";
++import { buttonVariants } from "@/components/ui/button";
++import { GOLD_BTN } from "@/lib/constants/ui";
++import { cn } from "@/lib/utils";
++
++export function FinalCta() {
++    return (
++        <section className="mx-auto max-w-4xl px-4 pb-24">
++            <div className="glass rounded-3xl border-gold-400/25 p-8 text-center sm:p-12">
++                <Sparkles className="animate-float mx-auto mb-4 size-12 text-gold-300" />
++                <h2 className="font-display text-3xl text-white sm:text-4xl">Prêt à répandre la magie ?</h2>
++                <p className="mx-auto mt-3 max-w-xl text-lg text-slate-300">Une carte unique en quelques minutes, sans compte.</p>
++                <Link href="/creation" className={cn(buttonVariants({ size: "lg" }), GOLD_BTN, "mt-6")}>Créer ma carte</Link>
++            </div>
++        </section>
++    );
++}
+diff --git a/src/components/home/hero.tsx b/src/components/home/hero.tsx
+index ca7d285..91688c3 100644
+--- a/src/components/home/hero.tsx
++++ b/src/components/home/hero.tsx
+@@ -1,30 +1,28 @@
+ "use client";
+ import Link from "next/link";
+ import { motion } from "motion/react";
+-import { Sparkles, Gift, Heart, Wand2, ArrowRight } from "lucide-react";
++import { Sparkles, Gift, Heart, Wand2, ArrowRight, Snowflake, PartyPopper } from "lucide-react";
+ import { buttonVariants } from "@/components/ui/button";
+ import { cn } from "@/lib/utils";
+ 
+ const floaters = [
+-    { emoji: "❄️", className: "-left-6 top-[12%] text-5xl", delay: 0 },
+-    { emoji: "🎁", className: "-right-6 top-[18%] text-6xl", delay: 1.2 },
+-    { emoji: "✨", className: "-left-4 bottom-[26%] text-5xl", delay: 2.4 },
+-    { emoji: "🎆", className: "-right-4 bottom-[22%] text-6xl", delay: 0.6 },
++    { Icon: Snowflake, className: "-left-8 top-[12%] size-14", delay: 0 },
++    { Icon: Gift, className: "-right-8 top-[18%] size-16", delay: 1.2 },
++    { Icon: Sparkles, className: "-left-6 bottom-[26%] size-14", delay: 2.4 },
++    { Icon: PartyPopper, className: "-right-6 bottom-[22%] size-16", delay: 0.6 },
+ ];
+ 
+ export function Hero() {
+     return (
+         <section className="relative mx-auto max-w-5xl px-4 py-24 text-center sm:py-32">
+-            {/* Emoji flottants (décoratifs) */}
+-            {floaters.map((f) => (
+-                <span
+-                    key={f.emoji}
++            {/* Icônes flottantes (décoratives) */}
++            {floaters.map(({ Icon, className, delay }, i) => (
++                <Icon
++                    key={i}
+                     aria-hidden
+-                    className={cn("animate-float pointer-events-none absolute hidden select-none opacity-80 xl:block drop-shadow-[0_0_18px_rgba(242,207,102,0.45)] ", f.className)}
+-                    style={{ animationDelay: `${f.delay}s` }}
+-                >
+-                    {f.emoji}
+-                </span>
++                    className={cn("animate-float pointer-events-none absolute hidden text-gold-300/80 drop-shadow-[0_0_18px_rgba(242,207,102,0.45)] xl:block", className)}
++                    style={{ animationDelay: `${delay}s` }}
++                />
+             ))}
+ 
+             <motion.div
+@@ -65,7 +63,7 @@ export function Hero() {
+                     href="/explorer"
+                     className={cn(
+                         buttonVariants({ size: "lg" }),
+-                        "animate-glow bg-linear-to-br from-gold-300 to-gold-500 text-night-950 hover:scale-105 hover:opacity-95",
++                        "h-auto max-w-full whitespace-normal py-3 text-center animate-glow bg-linear-to-br from-gold-300 to-gold-500 text-night-950 hover:scale-105 hover:opacity-95",
+                     )}
+                 >
+                     <Wand2 />
+diff --git a/src/components/home/how-it-works.tsx b/src/components/home/how-it-works.tsx
+new file mode 100644
+index 0000000..1269d59
+--- /dev/null
++++ b/src/components/home/how-it-works.tsx
+@@ -0,0 +1,34 @@
++"use client";
++import { motion } from "motion/react";
++import { Gift, Palette, Send } from "lucide-react";
++
++const steps = [
++    { icon: Palette, title: "Compose", desc: "Choisis un modèle ou ta propre photo, écris tes vœux, choisis l'animation." },
++    { icon: Send, title: "Envoie", desc: "Un lien court à coller dans WhatsApp, ou une image à partager." },
++    { icon: Gift, title: "Il ouvre le cadeau", desc: "Ton proche découvre sa surprise, animation après animation, jusqu'à la carte." },
++];
++
++export function HowItWorks() {
++    return (
++        <section className="mx-auto max-w-5xl px-4 pb-20">
++            <h2 className="mb-8 text-center font-display text-3xl text-gold sm:text-4xl">Comment ça marche</h2>
++            <ol className="grid gap-4 md:grid-cols-3">
++                {steps.map((s, i) => (
++                    <motion.li
++                        key={s.title}
++                        initial={{ opacity: 0, y: 18 }}
++                        whileInView={{ opacity: 1, y: 0 }}
++                        viewport={{ once: true }}
++                        transition={{ delay: i * 0.1, duration: 0.5 }}
++                        className="glass relative rounded-2xl p-6"
++                    >
++                        <span className="absolute right-4 top-3 font-display text-5xl text-white/10">{i + 1}</span>
++                        <span className="mb-4 inline-grid size-14 place-items-center rounded-xl bg-gold-500/15 text-gold-300"><s.icon className="size-7" /></span>
++                        <h3 className="font-display text-xl text-white">{s.title}</h3>
++                        <p className="mt-2 text-base text-slate-300">{s.desc}</p>
++                    </motion.li>
++                ))}
++            </ol>
++        </section>
++    );
++}
+diff --git a/src/components/home/universes.tsx b/src/components/home/universes.tsx
+index c332100..eade596 100644
+--- a/src/components/home/universes.tsx
++++ b/src/components/home/universes.tsx
+@@ -1,7 +1,7 @@
+ "use client";
+ import Link from "next/link";
+ import { motion } from "motion/react";
+-import { Snowflake, PartyPopper, ArrowRight, CalendarClock } from "lucide-react";
++import { Snowflake, PartyPopper, ArrowRight, CalendarClock, TreePine } from "lucide-react";
+ import events from "@/data/events.json";
+ import { periodLabel } from "@/features/events/period";
+ import type { EventId } from "@/types";
+@@ -12,14 +12,14 @@ const style = {
+         ring: "group-hover:border-noel-red/50",
+         icon: Snowflake,
+         iconColor: "text-noel-red",
+-        emoji: "🎄",
++        tile: TreePine,
+     },
+     "nouvel-an": {
+         gradient: "from-gold-500/20 to-night-700/40",
+         ring: "group-hover:border-gold-400/50",
+         icon: PartyPopper,
+         iconColor: "text-gold-300",
+-        emoji: "🎆",
++        tile: PartyPopper,
+     },
+ } as const;
+ 
+@@ -54,7 +54,7 @@ export function Universes() {
+ 
+                                 <div className="relative">
+                                     <div className={`mb-5 inline-flex size-16 items-center justify-center rounded-2xl bg-night-950/50 ${s.iconColor}`}>
+-                                        <span aria-hidden className="animate-float text-4xl">{s.emoji}</span>
++                                        <s.tile aria-hidden className="animate-float size-9" />
+                                     </div>
+ 
+                                     <h3 className="font-display text-4xl text-gold-soft">{e.label}</h3>
+diff --git a/src/components/layout/footer.tsx b/src/components/layout/footer.tsx
+index 0333cb2..227f32f 100644
+--- a/src/components/layout/footer.tsx
++++ b/src/components/layout/footer.tsx
+@@ -66,7 +66,7 @@ export function Footer() {
+ 
+             <div className="border-t border-white/5 py-5 text-center text-sm text-slate-400">
+                 © FestiWish · Fait avec{" "}
+-                <Heart className="inline size-4 fill-noel-red text-noel-red" /> pour les fêtes
++                <Heart className="inline size-4 fill-noel-red text-noel-red" /> pour les fêtes · Photos : <a href="https://unsplash.com" target="_blank" rel="noopener noreferrer" className="underline-offset-4 hover:text-gold-200 hover:underline">Unsplash</a>
+             </div>
+         </footer>
+     );
+diff --git a/src/components/reception/gift-box.tsx b/src/components/reception/gift-box.tsx
+new file mode 100644
+index 0000000..7963a03
+--- /dev/null
++++ b/src/components/reception/gift-box.tsx
+@@ -0,0 +1,69 @@
++"use client";
++import { motion } from "motion/react";
++import { Sparkles } from "lucide-react";
++import type { EventId } from "@/types";
++
++const THEMES: Record<string, { body: string; lid: string; ribbon: string; glow: string }> = {
++    noel: {
++        body: "linear-gradient(160deg,#c8343a,#8f1d25)",
++        lid: "linear-gradient(160deg,#dc4a50,#a3242c)",
++        ribbon: "linear-gradient(90deg,#e6b422,#f7e3a1,#e6b422)",
++        glow: "rgba(242,207,102,0.55)",
++    },
++    "nouvel-an": {
++        body: "linear-gradient(160deg,#2a4fb0,#162a6b)",
++        lid: "linear-gradient(160deg,#3a63cc,#1d3788)",
++        ribbon: "linear-gradient(90deg,#e6b422,#f7e3a1,#e6b422)",
++        glow: "rgba(110,168,255,0.5)",
++    },
++};
++
++/** Cadeau 100 % CSS/motion : tremble, s'ouvre (le couvercle s'envole) et libère un halo de lumière. */
++export function GiftBox({ event, opening, onOpen }: { event: EventId; opening: boolean; onOpen: () => void }) {
++    const t = THEMES[event] ?? THEMES.noel;
++    return (
++        <button
++            type="button"
++            onClick={onOpen}
++            disabled={opening}
++            aria-label="Ouvrir le cadeau"
++            className="group relative mx-auto block size-[min(68vw,18rem)] cursor-pointer outline-none focus-visible:ring-4 focus-visible:ring-gold-400/60 rounded-3xl"
++        >
++            <motion.span
++                aria-hidden
++                className="absolute inset-[-25%] rounded-full blur-3xl"
++                style={{ background: `radial-gradient(circle, ${t.glow}, transparent 65%)` }}
++                animate={opening ? { scale: [1, 2.4], opacity: [1, 0] } : { scale: [0.9, 1.1, 0.9], opacity: [0.7, 1, 0.7] }}
++                transition={opening ? { duration: 1.2 } : { duration: 3.2, repeat: Infinity }}
++            />
++            <motion.span
++                className="absolute inset-0 block"
++                animate={opening ? { scale: [1, 1.06, 1] } : { y: [0, -10, 0], rotate: [0, -1.2, 1.2, 0] }}
++                transition={opening ? { duration: 0.6 } : { duration: 3.6, repeat: Infinity, ease: "easeInOut" }}
++            >
++                {/* corps */}
++                <span className="absolute bottom-0 left-[8%] right-[8%] h-[58%] rounded-b-2xl shadow-[0_20px_50px_rgba(0,0,0,0.5)]" style={{ background: t.body }}>
++                    <span className="absolute inset-y-0 left-1/2 w-[16%] -translate-x-1/2" style={{ background: t.ribbon }} />
++                </span>
++                {/* couvercle + noeud */}
++                <motion.span
++                    className="absolute left-[3%] right-[3%] top-[26%] h-[20%] rounded-xl shadow-lg"
++                    style={{ background: t.lid }}
++                    animate={opening ? { y: -220, rotate: -18, opacity: 0 } : { y: 0, rotate: 0, opacity: 1 }}
++                    transition={opening ? { duration: 0.9, ease: "easeIn" } : {}}
++                >
++                    <span className="absolute inset-y-0 left-1/2 w-[16%] -translate-x-1/2" style={{ background: t.ribbon }} />
++                    <span className="absolute -top-[52%] left-1/2 size-[34%] -translate-x-[115%] rounded-full rounded-br-none border-[5px] border-[#f2cf66] rotate-[-20deg]" />
++                    <span className="absolute -top-[52%] left-1/2 size-[34%] translate-x-[15%] rounded-full rounded-bl-none border-[5px] border-[#f2cf66] rotate-[20deg]" />
++                </motion.span>
++                <motion.span
++                    className="absolute left-1/2 top-[8%] -translate-x-1/2 text-gold-200"
++                    animate={opening ? { y: -120, opacity: 0, scale: 2 } : { opacity: [0.4, 1, 0.4] }}
++                    transition={opening ? { duration: 1 } : { duration: 2, repeat: Infinity }}
++                >
++                    <Sparkles className="size-10 drop-shadow-[0_0_14px_rgba(242,207,102,0.9)]" />
++                </motion.span>
++            </motion.span>
++        </button>
++    );
++}
+diff --git a/src/components/reception/pass-it-on-dialog.tsx b/src/components/reception/pass-it-on-dialog.tsx
+index bfe99ac..4b85a2f 100644
+--- a/src/components/reception/pass-it-on-dialog.tsx
++++ b/src/components/reception/pass-it-on-dialog.tsx
+@@ -1,6 +1,6 @@
+ "use client";
+ import { useRouter } from "next/navigation";
+-import { Lightbulb, Wand2 } from "lucide-react";
++import { Lightbulb, Wand2, Sparkles } from "lucide-react";
+ import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+ import { setInspiration } from "@/features/creations/inspire";
+ import type { Creation } from "@/types";
+@@ -20,7 +20,7 @@ export function PassItOnDialog({ card, open, onOpenChange }: { card: Creation; o
+         <Dialog open={open} onOpenChange={onOpenChange}>
+             <DialogContent className="glass border-gold-400/20 text-white">
+                 <DialogHeader>
+-                    <DialogTitle className="font-display text-2xl text-gold">À ton tour de répandre la magie ✨</DialogTitle>
++                    <DialogTitle className="inline-flex items-center gap-2 font-display text-2xl text-gold"><Sparkles className="size-7 text-gold-400" />À ton tour de répandre la magie</DialogTitle>
+                     <DialogDescription>Comment veux-tu commencer ?</DialogDescription>
+                 </DialogHeader>
+                 <div className="grid gap-3">
+diff --git a/src/components/reception/reception-player.tsx b/src/components/reception/reception-player.tsx
+index 742ad27..67f42d4 100644
+--- a/src/components/reception/reception-player.tsx
++++ b/src/components/reception/reception-player.tsx
+@@ -1,9 +1,11 @@
+ "use client";
+ import { useEffect, useMemo, useState } from "react";
++import { useRouter } from "next/navigation";
+ import { AnimatePresence, motion } from "motion/react";
+-import { Check, Download, Heart, RotateCcw, Sparkles } from "lucide-react";
++import { ArrowLeft, Check, Download, Heart, RotateCcw, Sparkles, BookOpen } from "lucide-react";
+ import { Button } from "@/components/ui/button";
+ import { AnimationLayer } from "@/components/animations/animation-layer";
++import { GiftBox } from "@/components/reception/gift-box";
+ import { CardView } from "@/components/shared/card-view";
+ import { ExportDialog } from "@/components/shared/export-dialog";
+ import { PassItOnDialog } from "@/components/reception/pass-it-on-dialog";
+@@ -12,90 +14,141 @@ import { recipientLabel } from "@/lib/utils/format";
+ import { GOLD_BTN } from "@/lib/constants/ui";
+ import type { Creation } from "@/types";
+ 
+-type Phase = "intro" | "name" | "animation" | "wishes" | "reveal";
++type Phase = "gift" | "opening" | "intro" | "name" | "wishes" | "reveal";
++
++function Words({ text }: { text: string }) {
++    return (
++        <>
++            {text.split(" ").map((w, i) => (
++                <motion.span
++                    key={i}
++                    className="mr-[0.28em] inline-block"
++                    initial={{ opacity: 0, y: 14, filter: "blur(8px)" }}
++                    animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
++                    transition={{ duration: 0.6, delay: i * 0.12 }}
++                >
++                    {w}
++                </motion.span>
++            ))}
++        </>
++    );
++}
+ 
+ export function ReceptionPlayer({
+-    card, canKeep, kept, onKeep, record,
+-}: { card: Creation; canKeep: boolean; kept: boolean; onKeep: () => void; record: boolean }) {
+-    const [phase, setPhase] = useState<Phase>("intro");
++    card, canKeep, kept, onKeep, record, inApp,
++}: { card: Creation; canKeep: boolean; kept: boolean; onKeep: () => void; record: boolean; inApp: boolean }) {
++    const router = useRouter();
++    const [phase, setPhase] = useState<Phase>("gift");
+     const [wish, setWish] = useState(0);
+     const [run, setRun] = useState(0);
+     const [pass, setPass] = useState(false);
+     const [exp, setExp] = useState(false);
+     const wishes = useMemo(() => buildWishes(card), [card]);
+ 
++    // Le déroulé est automatique, étape par étape : aucune option pour sauter.
+     useEffect(() => {
+-        if (phase === "reveal") return;
+         let ms = 0;
+         let next: () => void = () => { };
++        if (phase === "opening") { ms = 1500; next = () => setPhase("intro"); }
+         if (phase === "intro") { ms = 2800; next = () => setPhase("name"); }
+-        if (phase === "name") { ms = 2600; next = () => setPhase("animation"); }
+-        if (phase === "animation") { ms = 3400; next = () => { setWish(0); setPhase("wishes"); }; }
++        if (phase === "name") { ms = 2800; next = () => { setWish(0); setPhase("wishes"); }; }
+         if (phase === "wishes") {
+-            ms = Math.max(2400, 1000 + (wishes[wish]?.length ?? 0) * 55);
++            const words = (wishes[wish] ?? "").split(" ").length;
++            ms = Math.max(2800, 1200 + words * 450);
+             next = () => (wish + 1 < wishes.length ? setWish(wish + 1) : setPhase("reveal"));
+         }
++        if (!ms) return;
+         const t = setTimeout(next, ms);
+         return () => clearTimeout(t);
+     }, [phase, wish, wishes]);
+ 
+-    const restart = () => { setWish(0); setPhase("intro"); setRun((r) => r + 1); };
++    const replay = () => { setWish(0); setPhase("opening"); setRun((r) => r + 1); };
+     const reread = () => { setWish(0); setPhase("wishes"); };
+-    const showAnim = phase === "animation" || phase === "wishes" || phase === "reveal";
++    const showAnim = phase !== "gift";
++    const reveal = phase === "reveal";
+ 
+     return (
+-        <div className="relative">
+-            {showAnim && <AnimationLayer key={run} animationId={card.animation} className="fixed inset-0 z-0 size-full" />}
++        <div className="fixed inset-0 z-10 flex flex-col overflow-hidden">
++            {showAnim && <AnimationLayer key={run} animationId={card.animation} className="pointer-events-none absolute inset-0 z-0 size-full" />}
+ 
+-            <div className="relative z-10 mx-auto flex min-h-[calc(100dvh-9rem)] max-w-2xl flex-col items-center justify-center px-4 py-10 text-center">
+-                <AnimatePresence mode="wait">
+-                    {phase === "intro" && (
+-                        <motion.p key="intro" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.9 }} className="font-display text-4xl text-white sm:text-5xl">
+-                            Une petite surprise t&apos;attend…
+-                        </motion.p>
+-                    )}
+-                    {phase === "name" && (
+-                        <motion.div key="name" initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0 }} transition={{ duration: 1 }}>
+-                            <p className="mb-3 text-base uppercase tracking-[0.35em] text-gold-300">Pour</p>
+-                            <h1 className="text-shimmer font-display text-6xl sm:text-8xl">{recipientLabel(card.recipient)}</h1>
+-                        </motion.div>
+-                    )}
+-                    {phase === "animation" && (
+-                        <motion.p key="anim" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="animate-float text-8xl drop-shadow-[0_0_30px_rgba(242,207,102,0.8)]" aria-hidden>✨</motion.p>
+-                    )}
+-                    {phase === "wishes" && (
+-                        <motion.p key={`w-${wish}`} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -16 }} transition={{ duration: 0.8 }} className="font-display text-3xl leading-relaxed text-white sm:text-5xl">
+-                            {wishes[wish]}
+-                        </motion.p>
+-                    )}
+-                    {phase === "reveal" && (
+-                        <motion.div key="reveal" initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9 }} className="w-full">
+-                            <CardView creation={card} animate={false} />
+-                            <div className="mt-8 flex flex-wrap justify-center gap-3">
+-                                <Button variant="outline" onClick={restart}><RotateCcw className="size-5" /> Revoir la surprise</Button>
+-                                {canKeep && (
+-                                    <Button variant="outline" disabled={kept} onClick={onKeep}>
+-                                        {kept ? <Check className="size-5" /> : <Heart className="size-5" />}
+-                                        {kept ? "Carte gardée" : "Garder la carte"}
+-                                    </Button>
+-                                )}
+-                                <Button className={GOLD_BTN} onClick={() => setPass(true)}><Sparkles className="size-5" /> À ton tour de répandre la magie !</Button>
+-                            </div>
+-                            <div className="mt-4 flex justify-center gap-6 text-base text-slate-200">
+-                                <button type="button" onClick={reread} className="underline-offset-4 hover:text-gold-300 hover:underline">Relire les vœux</button>
+-                                <button type="button" onClick={() => setExp(true)} className="inline-flex items-center gap-1 underline-offset-4 hover:text-gold-300 hover:underline"><Download className="size-4" /> Télécharger la carte</button>
+-                            </div>
+-                        </motion.div>
+-                    )}
+-                </AnimatePresence>
++            {inApp && (
++                <button
++                    type="button"
++                    onClick={() => router.back()}
++                    aria-label="Retour"
++                    className="absolute left-3 top-[max(0.75rem,env(safe-area-inset-top))] z-20 grid size-11 place-items-center rounded-full bg-night-900/60 text-slate-200 backdrop-blur hover:text-white"
++                >
++                    <ArrowLeft className="size-5" />
++                </button>
++            )}
+ 
+-                {phase !== "reveal" && (
+-                    <button type="button" onClick={() => setPhase("reveal")} className="mt-10 text-base text-slate-300 underline-offset-4 hover:text-white hover:underline">Passer</button>
+-                )}
++            <div className="relative z-10 flex min-h-0 flex-1 flex-col items-center overflow-y-auto px-4 py-6 text-center">
++                <div className="my-auto flex w-full max-w-2xl flex-col items-center">
++                    <AnimatePresence mode="wait">
++                        {(phase === "gift" || phase === "opening") && (
++                            <motion.div key="gift" exit={{ opacity: 0, scale: 1.2 }} transition={{ duration: 0.5 }} className="space-y-8">
++                                <GiftBox event={card.event} opening={phase === "opening"} onOpen={() => setPhase("opening")} />
++                                <motion.p
++                                    animate={{ opacity: phase === "gift" ? [0.6, 1, 0.6] : 0 }}
++                                    transition={{ duration: 2.4, repeat: Infinity }}
++                                    className="font-display text-2xl text-gold-200 sm:text-3xl"
++                                >
++                                    Touche le cadeau pour l&apos;ouvrir
++                                </motion.p>
++                            </motion.div>
++                        )}
++                        {phase === "intro" && (
++                            <motion.p key="intro" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.9 }} className="font-display text-4xl text-white sm:text-5xl">
++                                Une petite surprise t&apos;attend…
++                            </motion.p>
++                        )}
++                        {phase === "name" && (
++                            <motion.div key="name" initial={{ opacity: 0, scale: 0.85 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0 }} transition={{ duration: 1 }}>
++                                <p className="mb-3 text-base uppercase tracking-[0.35em] text-gold-300">Pour</p>
++                                <h1 className="text-shimmer font-display text-5xl leading-tight sm:text-8xl">{recipientLabel(card.recipient)}</h1>
++                            </motion.div>
++                        )}
++                        {phase === "wishes" && (
++                            <motion.p key={`w-${wish}`} exit={{ opacity: 0, y: -16 }} transition={{ duration: 0.6 }} className="font-display text-3xl leading-relaxed text-white sm:text-5xl">
++                                <Words text={wishes[wish] ?? ""} />
++                            </motion.p>
++                        )}
++                        {reveal && (
++                            <motion.div key="reveal" initial={{ opacity: 0, y: 30, scale: 0.94 }} animate={{ opacity: 1, y: 0, scale: 1 }} transition={{ duration: 0.9, type: "spring", bounce: 0.25 }} className="w-full max-w-md">
++                                <CardView creation={card} animate={false} />
++                            </motion.div>
++                        )}
++                    </AnimatePresence>
++                </div>
+             </div>
+ 
++            {reveal && (
++                <motion.div
++                    initial={{ y: 40, opacity: 0 }}
++                    animate={{ y: 0, opacity: 1 }}
++                    transition={{ delay: 0.5, duration: 0.6 }}
++                    className="relative z-20 shrink-0 border-t border-white/10 bg-night-950/85 px-3 pt-3 backdrop-blur-xl pb-[max(0.75rem,env(safe-area-inset-bottom))]"
++                >
++                    <div className="mx-auto flex max-w-2xl flex-col gap-2 sm:flex-row sm:items-center sm:justify-center">
++                        <Button className={`${GOLD_BTN} w-full sm:order-2 sm:w-auto`} onClick={() => setPass(true)}>
++                            <Sparkles className="size-5" /> À ton tour de répandre la magie !
++                        </Button>
++                        <div className="flex items-center justify-center gap-2 sm:order-1">
++                            <Button variant="outline" onClick={replay} className="flex-1 sm:flex-none"><RotateCcw className="size-5" /> Revoir</Button>
++                            <Button variant="outline" size="icon" onClick={reread} aria-label="Relire les vœux" title="Relire les vœux"><BookOpen className="size-5" /></Button>
++                            {canKeep && (
++                                <Button variant="outline" size="icon" disabled={kept} onClick={onKeep} aria-label={kept ? "Carte gardée" : "Garder la carte"} title={kept ? "Carte gardée" : "Garder la carte"}>
++                                    {kept ? <Check className="size-5 text-gold-300" /> : <Heart className="size-5" />}
++                                </Button>
++                            )}
++                            <Button variant="outline" size="icon" onClick={() => setExp(true)} aria-label="Télécharger ou partager" title="Télécharger ou partager"><Download className="size-5" /></Button>
++                        </div>
++                    </div>
++                </motion.div>
++            )}
++
+             <PassItOnDialog card={card} open={pass} onOpenChange={setPass} />
+             <ExportDialog creation={card} open={exp} onOpenChange={setExp} record={record} />
+         </div>
+     );
+-}
+\ No newline at end of file
++}
+diff --git a/src/components/reception/reception-screen.tsx b/src/components/reception/reception-screen.tsx
+index fb9b6ea..060f8f8 100644
+--- a/src/components/reception/reception-screen.tsx
++++ b/src/components/reception/reception-screen.tsx
+@@ -1,5 +1,6 @@
+ "use client";
+ import { useEffect, useState } from "react";
++import Link from "next/link";
+ import { toast } from "sonner";
+ import { ImportPanel } from "@/components/reception/import-panel";
+ import { ReceptionPlayer } from "@/components/reception/reception-player";
+@@ -8,12 +9,14 @@ import { keepCard } from "@/features/receptions/service";
+ import { creationsRepo } from "@/lib/storage/repositories/creations.repo";
+ import { receptionsRepo } from "@/lib/storage/repositories/receptions.repo";
+ import { storageErrorMessage } from "@/lib/storage/errors";
++import { payloadToCreation, type Payload } from "@/lib/share/payload";
++import { useIdentity } from "@/stores/identity.store";
+ import type { Creation } from "@/types";
+ 
+ type Origin = "creation" | "received" | "imported";
+ type View = "loading" | "import" | "missing" | "card";
+ 
+-export function ReceptionScreen({ creationId, receivedId }: { creationId?: string; receivedId?: string }) {
++export function ReceptionScreen({ creationId, receivedId, shared }: { creationId?: string; receivedId?: string; shared?: Payload }) {
+     const [card, setCard] = useState<Creation | null>(null);
+     const [origin, setOrigin] = useState<Origin>("imported");
+     const [view, setView] = useState<View>("loading");
+@@ -32,6 +35,7 @@ export function ReceptionScreen({ creationId, receivedId }: { creationId?: strin
+             }
+         };
+         (async () => {
++            if (shared) return show(payloadToCreation(shared), "imported");
+             if (creationId) return show(await creationsRepo.get(creationId), "creation");
+             if (receivedId) return show((await receptionsRepo.get(receivedId))?.creation, "received");
+             if (window.location.hash.startsWith("#d=")) return show(decodeShareLink(window.location.hash.slice(3)), "imported");
+@@ -42,7 +46,7 @@ export function ReceptionScreen({ creationId, receivedId }: { creationId?: strin
+         return () => {
+             alive = false;
+         };
+-    }, [creationId, receivedId]);
++    }, [creationId, receivedId, shared]);
+ 
+     const loaded = (c: Creation) => {
+         setCard(c);
+@@ -53,6 +57,9 @@ export function ReceptionScreen({ creationId, receivedId }: { creationId?: strin
+ 
+     const keep = async () => {
+         if (!card) return;
++        // Garder une carte = vouloir l'utiliser : c'est ici (et non à l'arrivée) qu'on demande l'identité.
++        const who = await useIdentity.getState().requestIdentity("Pour garder cette carte, dis-nous qui tu es.");
++        if (!who) return;
+         try {
+             await keepCard(card);
+             setKept(true);
+@@ -73,11 +80,13 @@ export function ReceptionScreen({ creationId, receivedId }: { creationId?: strin
+                 kept={kept}
+                 onKeep={keep}
+                 record={origin === "creation"}
++                inApp={origin !== "imported"}
+             />
+         );
+ 
+     return (
+         <div className="mx-auto max-w-2xl space-y-6 px-4 py-16 text-center">
++            <Link href="/" className="inline-block text-sm uppercase tracking-[0.3em] text-gold-300 hover:text-gold-200">FestiWish</Link>
+             <h1 className="font-display text-4xl text-gold">
+                 {view === "missing" ? "Carte introuvable" : "Ouvrir une carte reçue"}
+             </h1>
+diff --git a/src/components/shared/card-image.tsx b/src/components/shared/card-image.tsx
+index eeeef03..02e549b 100644
+--- a/src/components/shared/card-image.tsx
++++ b/src/components/shared/card-image.tsx
+@@ -1,6 +1,6 @@
+ "use client";
+ import { useEffect, useState } from "react";
+-import { ImageOff } from "lucide-react";
++import { ImageOff, TreePine, PartyPopper } from "lucide-react";
+ import { imagesRepo } from "@/lib/storage/repositories/images.repo";
+ import { cn } from "@/lib/utils";
+ import type { CardImageRef, EventId } from "@/types";
+@@ -55,11 +55,13 @@ export function CardImage({
+                             : "bg-linear-to-br from-gold-500/30 via-night-800 to-night-700",
+                     )}
+                 >
+-                    {/* Fallback emoji + icône discrète */}
++                    {/* Repli : icône de l'événement */}
+                     <div className="flex flex-col items-center gap-2 text-center">
+-                        <span className="animate-float text-7xl drop-shadow-[0_0_20px_rgba(242,207,102,0.5)]">
+-                            {event === "noel" ? "🎄" : "🎆"}
+-                        </span>
++                        {event === "noel" ? (
++                            <TreePine className="animate-float size-20 text-gold-300 drop-shadow-[0_0_20px_rgba(242,207,102,0.5)]" />
++                        ) : (
++                            <PartyPopper className="animate-float size-20 text-gold-300 drop-shadow-[0_0_20px_rgba(242,207,102,0.5)]" />
++                        )}
+                         <span className="inline-flex items-center gap-1 text-xs uppercase tracking-wider text-slate-400">
+                             <ImageOff className="size-4" />
+                             Image indisponible
+diff --git a/src/components/shared/category-icon.tsx b/src/components/shared/category-icon.tsx
+new file mode 100644
+index 0000000..18d0b7d
+--- /dev/null
++++ b/src/components/shared/category-icon.tsx
+@@ -0,0 +1,32 @@
++import { Baby, Briefcase, Church, Handshake, Heart, Laugh, Rocket, Users, Wine, Tag, type LucideIcon } from "lucide-react";
++import { categories } from "@/lib/data";
++import { cn } from "@/lib/utils";
++
++const ICONS: Record<string, LucideIcon> = {
++    heart: Heart,
++    users: Users,
++    handshake: Handshake,
++    baby: Baby,
++    church: Church,
++    laugh: Laugh,
++    rocket: Rocket,
++    wine: Wine,
++    briefcase: Briefcase,
++};
++
++export function CategoryIcon({ name, className }: { name?: string; className?: string }) {
++    const Icon = (name && ICONS[name]) || Tag;
++    return <Icon aria-hidden className={cn("size-5 shrink-0", className)} />;
++}
++
++/** Icône + libellé d'une catégorie (à partir de son identifiant). */
++export function CategoryLabel({ id, className }: { id: string; className?: string }) {
++    const c = categories.find((x) => x.id === id);
++    if (!c) return null;
++    return (
++        <span className={cn("inline-flex items-center gap-1.5", className)}>
++            <CategoryIcon name={c.icon} />
++            {c.label}
++        </span>
++    );
++}
+diff --git a/src/components/shared/export-dialog.tsx b/src/components/shared/export-dialog.tsx
+index f9f8036..8a07821 100644
+--- a/src/components/shared/export-dialog.tsx
++++ b/src/components/shared/export-dialog.tsx
+@@ -1,7 +1,7 @@
+ "use client";
+ import { useMemo, useRef, useState , useSyncExternalStore } from "react";
+ import { toast } from "sonner";
+-import { Copy, FileDown, ImageDown, Link2, Share2 } from "lucide-react";
++import { Copy, FileDown, ImageDown, Link2, Loader2, MessageCircle, Share2, Zap } from "lucide-react";
+ import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+ import { Button } from "@/components/ui/button";
+ import { CardView } from "@/components/shared/card-view";
+@@ -9,6 +9,8 @@ import { cardToBlob, saveBlob } from "@/features/sharing/export-image";
+ import { copyText, fileBase, shareImage, wishesText } from "@/features/sharing/share";
+ import { buildBundle } from "@/features/sharing/bundle";
+ import { buildShareLink } from "@/features/sharing/share-link";
++import { createShortLink, ShortLinkUnavailable, whatsappUrl } from "@/features/sharing/short-link";
++import { GOLD_BTN } from "@/lib/constants/ui";
+ import { recordAction } from "@/features/creations/service";
+ import type { Creation, ShareAction } from "@/types";
+ 
+@@ -35,6 +37,14 @@ export function ExportDialog({
+     );
+     
+ 
++    const [short, setShort] = useState<string | null>(null);
++    const [creating, setCreating] = useState(false);
++    const [lastId, setLastId] = useState(creation.id);
++    if (lastId !== creation.id) {
++        setLastId(creation.id);
++        setShort(null);
++    }
++
+     const link = useMemo(() => (open ? buildShareLink(creation) : null), [open, creation]);
+     const log = async (a: ShareAction) => {
+         if (record) await recordAction(creation.id, a).catch(() => { });
+@@ -50,6 +60,23 @@ export function ExportDialog({
+         }
+     };
+ 
++    const makeShort = async () => {
++        setCreating(true);
++        try {
++            const url = await createShortLink(creation);
++            setShort(url);
++            await log("share-prepared");
++            const nav = typeof navigator.share === "function";
++            if (nav) await navigator.share({ title: "Une surprise t'attend", url }).catch(() => { });
++            else await copyText(url).then(() => toast.success("Lien court copié"));
++        } catch (e) {
++            if (e instanceof ShortLinkUnavailable) toast.info("Les liens courts sont indisponibles pour l'instant : utilise le lien long ou l'image.");
++            else toast.error(e instanceof Error ? e.message : "Impossible de créer le lien.");
++        } finally {
++            setCreating(false);
++        }
++    };
++
+     const downloadImage = () =>
+         run(async () => {
+             saveBlob(await cardToBlob(cardRef.current!), `${fileBase(creation)}.png`);
+@@ -89,26 +116,38 @@ export function ExportDialog({
+ 
+     return (
+         <Dialog open={open} onOpenChange={onOpenChange}>
+-            <DialogContent className="glass max-h-[90dvh] overflow-y-auto border-gold-400/20 text-white sm:max-w-3xl">
++            <DialogContent className="glass max-h-[92dvh] w-[calc(100vw-1rem)] overflow-y-auto border-gold-400/20 text-white sm:max-w-3xl">
+                 <DialogHeader>
+                     <DialogTitle className="font-display text-2xl text-gold">
+                         {mode === "share" ? "Repartager ta carte" : "Exporter ta carte"}
+                     </DialogTitle>
+                     <DialogDescription>
+-                        FestiWish n&apos;a pas de serveur : tu envoies toi-même l&apos;image, le lien ou le fichier à la personne de ton choix.
++                        Envoie un lien court, l&apos;image ou le fichier à la personne de ton choix.
+                     </DialogDescription>
+                 </DialogHeader>
+ 
+-                <div className="grid gap-6 md:grid-cols-2">
+-                    <CardView ref={cardRef} creation={creation} animate={false} />
++                <div className="grid gap-5 md:grid-cols-2 md:gap-6">
++                    <div className="mx-auto w-full max-w-[16rem] md:max-w-none"><CardView ref={cardRef} creation={creation} animate={false} /></div>
+                     <div className="flex flex-col gap-2">
+                         {nativeShare && (
+                             <Button disabled={busy} onClick={share} className="justify-start"><Share2 className="size-5" /> Partager l&apos;image</Button>
+                         )}
++                        <Button disabled={busy || creating} onClick={makeShort} className={`${GOLD_BTN} justify-start`}>
++                            {creating ? <Loader2 className="size-5 animate-spin" /> : <Zap className="size-5" />} Créer un lien court
++                        </Button>
++                        {short && (
++                            <div className="glass space-y-2 rounded-xl p-3">
++                                <input readOnly value={short} onFocus={(e) => e.currentTarget.select()} aria-label="Lien court" className="w-full rounded-lg bg-night-900/70 px-3 py-2 text-base text-white" />
++                                <div className="flex gap-2">
++                                    <Button variant="outline" className="flex-1" onClick={() => copyText(short).then(() => toast.success("Lien copié"))}><Copy className="size-5" /> Copier</Button>
++                                    <a href={whatsappUrl(short, creation)} target="_blank" rel="noopener noreferrer" className="inline-flex h-11 flex-1 items-center justify-center gap-2 rounded-lg bg-[#25D366] px-3 font-medium text-black hover:brightness-110"><MessageCircle className="size-5" /> WhatsApp</a>
++                                </div>
++                            </div>
++                        )}
+                         <Button variant="outline" disabled={busy} onClick={downloadImage} className="justify-start"><ImageDown className="size-5" /> Télécharger l&apos;image (PNG)</Button>
+                         <Button variant="outline" disabled={busy} onClick={copyWishes} className="justify-start"><Copy className="size-5" /> Copier le texte des vœux</Button>
+                         <Button variant="outline" disabled={busy} onClick={downloadFile} className="justify-start"><FileDown className="size-5" /> Télécharger le fichier carte</Button>
+-                        <Button variant="outline" disabled={busy || !link} onClick={copyLink} className="justify-start"><Link2 className="size-5" /> Copier le lien</Button>
++                        <Button variant="outline" disabled={busy || !link} onClick={copyLink} className="justify-start"><Link2 className="size-5" /> Copier le lien long</Button>
+                         {!link && (
+                             <p className="text-xs text-slate-400">
+                                 Le lien n&apos;est pas disponible pour les images personnelles ou les textes très longs : utilise l&apos;image ou le fichier carte.
+diff --git a/src/data/categories.json b/src/data/categories.json
+index 83932d3..d8147ac 100644
+--- a/src/data/categories.json
++++ b/src/data/categories.json
+@@ -1,79 +1,79 @@
+ [
+-    {
+-        "id": "amour",
+-        "label": "Amour",
+-        "emoji": "💖",
+-        "events": [
+-            "noel",
+-            "nouvel-an"
+-        ]
+-    },
+-    {
+-        "id": "famille",
+-        "label": "Famille",
+-        "emoji": "👨‍👩‍👧",
+-        "events": [
+-            "noel",
+-            "nouvel-an"
+-        ]
+-    },
+-    {
+-        "id": "amis",
+-        "label": "Amitié",
+-        "emoji": "🤝",
+-        "events": [
+-            "noel",
+-            "nouvel-an"
+-        ]
+-    },
+-    {
+-        "id": "enfants",
+-        "label": "Enfants",
+-        "emoji": "🧸",
+-        "events": [
+-            "noel"
+-        ]
+-    },
+-    {
+-        "id": "religieux",
+-        "label": "Religieux",
+-        "emoji": "🕊️",
+-        "events": [
+-            "noel"
+-        ]
+-    },
+-    {
+-        "id": "humour",
+-        "label": "Humour",
+-        "emoji": "😄",
+-        "events": [
+-            "noel",
+-            "nouvel-an"
+-        ]
+-    },
+-    {
+-        "id": "motivation",
+-        "label": "Motivation",
+-        "emoji": "🚀",
+-        "events": [
+-            "nouvel-an"
+-        ]
+-    },
+-    {
+-        "id": "elegant",
+-        "label": "Élégant",
+-        "emoji": "🥂",
+-        "events": [
+-            "nouvel-an"
+-        ]
+-    },
+-    {
+-        "id": "professionnel",
+-        "label": "Professionnel",
+-        "emoji": "💼",
+-        "events": [
+-            "noel",
+-            "nouvel-an"
+-        ]
+-    }
+-]
+\ No newline at end of file
++  {
++    "id": "amour",
++    "label": "Amour",
++    "events": [
++      "noel",
++      "nouvel-an"
++    ],
++    "icon": "heart"
++  },
++  {
++    "id": "famille",
++    "label": "Famille",
++    "events": [
++      "noel",
++      "nouvel-an"
++    ],
++    "icon": "users"
++  },
++  {
++    "id": "amis",
++    "label": "Amitié",
++    "events": [
++      "noel",
++      "nouvel-an"
++    ],
++    "icon": "handshake"
++  },
++  {
++    "id": "enfants",
++    "label": "Enfants",
++    "events": [
++      "noel"
++    ],
++    "icon": "baby"
++  },
++  {
++    "id": "religieux",
++    "label": "Religieux",
++    "events": [
++      "noel"
++    ],
++    "icon": "church"
++  },
++  {
++    "id": "humour",
++    "label": "Humour",
++    "events": [
++      "noel",
++      "nouvel-an"
++    ],
++    "icon": "laugh"
++  },
++  {
++    "id": "motivation",
++    "label": "Motivation",
++    "events": [
++      "nouvel-an"
++    ],
++    "icon": "rocket"
++  },
++  {
++    "id": "elegant",
++    "label": "Élégant",
++    "events": [
++      "nouvel-an"
++    ],
++    "icon": "wine"
++  },
++  {
++    "id": "professionnel",
++    "label": "Professionnel",
++    "events": [
++      "noel",
++      "nouvel-an"
++    ],
++    "icon": "briefcase"
++  }
++]
+diff --git a/src/data/templates.json b/src/data/templates.json
+index 9abc4e3..283cd99 100644
+--- a/src/data/templates.json
++++ b/src/data/templates.json
+@@ -1,171 +1,171 @@
+ [
+-    {
+-        "id": "noel-001",
+-        "event": "noel",
+-        "category": "famille",
+-        "title": "La magie de Noël",
+-        "description": "Une carte chaleureuse pour souhaiter un merveilleux Noël.",
+-        "image": "/images/noel/famille/carte-001.webp",
+-        "message": "Que la magie de Noël remplisse ton cœur de bonheur et de paix.",
+-        "animation": "snow-fall",
+-        "active": true,
+-        "style": "chaleureux",
+-        "kind": "voeu"
+-    },
+-    {
+-        "id": "noel-002",
+-        "event": "noel",
+-        "category": "amour",
+-        "title": "Sous le gui",
+-        "description": "Une déclaration tendre pour la personne qui fait battre ton cœur.",
+-        "image": "/images/noel/amour/carte-001.webp",
+-        "message": "Sous le gui, un soir d'hiver,\nMon cœur chante et se déclare :\nTu es ma plus belle lumière,\nJoyeux Noël, mon étoile rare.",
+-        "animation": "lights",
+-        "active": true,
+-        "style": "elegant",
+-        "kind": "poeme"
+-    },
+-    {
+-        "id": "noel-003",
+-        "event": "noel",
+-        "category": "amis",
+-        "title": "Entre amis, c'est Noël",
+-        "description": "Un clin d'œil chaleureux pour tes amis.",
+-        "image": "/images/noel/amis/carte-001.webp",
+-        "message": "Merci pour les fous rires, les soutiens et les souvenirs. Joyeux Noël à toi : que cette fête soit à ton image, lumineuse !",
+-        "animation": "confetti",
+-        "active": true,
+-        "style": "festif",
+-        "kind": "voeu"
+-    },
+-    {
+-        "id": "noel-004",
+-        "event": "noel",
+-        "category": "enfants",
+-        "title": "La lettre au Père Noël",
+-        "description": "Une carte pleine de magie pour les petits.",
+-        "image": "/images/noel/enfants/carte-001.webp",
+-        "message": "Que ta nuit soit remplie d'étoiles et ta hotte de rêves. Joyeux Noël, que la magie t'accompagne !",
+-        "animation": "snow-fall",
+-        "active": true,
+-        "style": "festif",
+-        "kind": "voeu"
+-    },
+-    {
+-        "id": "noel-005",
+-        "event": "noel",
+-        "category": "religieux",
+-        "title": "Paix et lumière",
+-        "description": "Un vœu recueilli pour célébrer la Nativité.",
+-        "image": "/images/noel/religieux/carte-001.webp",
+-        "message": "En cette nuit de lumière, que la paix, l'espérance et l'amour habitent ton foyer. Que Dieu te bénisse, toi et tous ceux que tu aimes. Joyeux Noël !",
+-        "animation": "sparkles",
+-        "active": true,
+-        "style": "classique",
+-        "kind": "voeu"
+-    },
+-    {
+-        "id": "noel-006",
+-        "event": "noel",
+-        "category": "professionnel",
+-        "title": "Meilleurs vœux de fin d'année",
+-        "description": "Des vœux sobres pour vos collègues et partenaires.",
+-        "image": "/images/noel/professionnel/carte-001.webp",
+-        "message": "Merci pour votre confiance et votre engagement. Nous vous souhaitons un Noël serein et de belles fêtes de fin d'année.",
+-        "animation": "snow-fall",
+-        "active": true,
+-        "style": "moderne",
+-        "kind": "voeu"
+-    },
+-    {
+-        "id": "noel-007",
+-        "event": "noel",
+-        "category": "humour",
+-        "title": "Plus de cadeaux que de place",
+-        "description": "Pour faire sourire avant le réveillon.",
+-        "image": "/images/noel/humour/carte-001.webp",
+-        "message": "Joyeux Noël ! Que ton sapin soit plein, ta table encore plus, et que ton pantalon ne te trahisse pas avant le 1er janvier !",
+-        "animation": "confetti",
+-        "active": true,
+-        "style": "festif",
+-        "kind": "voeu"
+-    },
+-    {
+-        "id": "nouvel-an-001",
+-        "event": "nouvel-an",
+-        "category": "motivation",
+-        "title": "Cap sur une nouvelle année",
+-        "description": "Un élan d'énergie pour démarrer l'année.",
+-        "image": "/images/nouvel-an/motivation/carte-001.webp",
+-        "message": "Une nouvelle page s'ouvre : ose, essaie, recommence. Que cette année t'apporte le courage de tes ambitions et la joie de les voir aboutir. Bonne année !",
+-        "animation": "fireworks",
+-        "active": true,
+-        "style": "moderne",
+-        "kind": "voeu"
+-    },
+-    {
+-        "id": "nouvel-an-002",
+-        "event": "nouvel-an",
+-        "category": "elegant",
+-        "title": "Un toast à l'avenir",
+-        "description": "Une carte raffinée pour trinquer à l'année qui vient.",
+-        "image": "/images/nouvel-an/elegant/carte-001.webp",
+-        "message": "Levons nos verres à ce qui commence : santé, sérénité et réussite. Que chaque jour de la nouvelle année brille comme ce soir. Bonne année !",
+-        "animation": "sparkles",
+-        "active": true,
+-        "style": "elegant",
+-        "kind": "voeu"
+-    },
+-    {
+-        "id": "nouvel-an-003",
+-        "event": "nouvel-an",
+-        "category": "amour",
+-        "title": "Une année à deux",
+-        "description": "Pour souhaiter une année de tendresse à celui ou celle que tu aimes.",
+-        "image": "/images/nouvel-an/amour/carte-001.webp",
+-        "message": "Une année de plus à rire, à rêver et à construire ensemble. Je t'aime, et je te souhaite une bonne année remplie de douceur.",
+-        "animation": "fireworks",
+-        "active": true,
+-        "style": "elegant",
+-        "kind": "voeu"
+-    },
+-    {
+-        "id": "nouvel-an-004",
+-        "event": "nouvel-an",
+-        "category": "famille",
+-        "title": "Ensemble, encore une année",
+-        "description": "Pour les êtres chers, proches ou lointains.",
+-        "image": "/images/nouvel-an/famille/carte-001.webp",
+-        "message": "Qu'importe la distance, vous êtes toujours dans mon cœur. Je vous souhaite une année de santé, de joie et de retrouvailles. Bonne année !",
+-        "animation": "confetti",
+-        "active": true,
+-        "style": "chaleureux",
+-        "kind": "voeu"
+-    },
+-    {
+-        "id": "nouvel-an-005",
+-        "event": "nouvel-an",
+-        "category": "amis",
+-        "title": "À nous, la nouvelle année",
+-        "description": "Une carte pleine d'énergie pour tes amis.",
+-        "image": "/images/nouvel-an/amis/carte-001.webp",
+-        "message": "Les meilleures années sont celles qu'on partage avec les bons amis. Merci d'être là. Bonne année, que 365 jours de bonheur t'attendent !",
+-        "animation": "fireworks",
+-        "active": true,
+-        "style": "festif",
+-        "kind": "voeu"
+-    },
+-    {
+-        "id": "nouvel-an-006",
+-        "event": "nouvel-an",
+-        "category": "professionnel",
+-        "title": "Excellente année à vous",
+-        "description": "Des vœux professionnels simples et élégants.",
+-        "image": "/images/nouvel-an/professionnel/carte-001.webp",
+-        "message": "Au nom de toute l'équipe, nous vous présentons nos meilleurs vœux de réussite, de santé et de projets accomplis pour cette nouvelle année.",
+-        "animation": "sparkles",
+-        "active": true,
+-        "style": "moderne",
+-        "kind": "voeu"
+-    }
+-]
+\ No newline at end of file
++  {
++    "id": "noel-001",
++    "event": "noel",
++    "category": "famille",
++    "title": "La magie de Noël",
++    "description": "Une carte chaleureuse pour souhaiter un merveilleux Noël.",
++    "image": "https://images.unsplash.com/photo-1601118964938-228a89955311?auto=format&fit=crop&w=1200&q=70",
++    "message": "Que la magie de Noël remplisse ton cœur de bonheur et de paix.",
++    "animation": "snow-fall",
++    "active": true,
++    "style": "chaleureux",
++    "kind": "voeu"
++  },
++  {
++    "id": "noel-002",
++    "event": "noel",
++    "category": "amour",
++    "title": "Sous le gui",
++    "description": "Une déclaration tendre pour la personne qui fait battre ton cœur.",
++    "image": "https://images.unsplash.com/photo-1575240426632-091d84fb9dbd?auto=format&fit=crop&w=1200&q=70",
++    "message": "Sous le gui, un soir d'hiver,\nMon cœur chante et se déclare :\nTu es ma plus belle lumière,\nJoyeux Noël, mon étoile rare.",
++    "animation": "lights",
++    "active": true,
++    "style": "elegant",
++    "kind": "poeme"
++  },
++  {
++    "id": "noel-003",
++    "event": "noel",
++    "category": "amis",
++    "title": "Entre amis, c'est Noël",
++    "description": "Un clin d'œil chaleureux pour tes amis.",
++    "image": "https://images.unsplash.com/photo-1699730148588-42aabafe9c72?auto=format&fit=crop&w=1200&q=70",
++    "message": "Merci pour les fous rires, les soutiens et les souvenirs. Joyeux Noël à toi : que cette fête soit à ton image, lumineuse !",
++    "animation": "confetti",
++    "active": true,
++    "style": "festif",
++    "kind": "voeu"
++  },
++  {
++    "id": "noel-004",
++    "event": "noel",
++    "category": "enfants",
++    "title": "La lettre au Père Noël",
++    "description": "Une carte pleine de magie pour les petits.",
++    "image": "https://images.unsplash.com/photo-1730389658758-e61f3293b94d?auto=format&fit=crop&w=1200&q=70",
++    "message": "Que ta nuit soit remplie d'étoiles et ta hotte de rêves. Joyeux Noël, que la magie t'accompagne !",
++    "animation": "snow-fall",
++    "active": true,
++    "style": "festif",
++    "kind": "voeu"
++  },
++  {
++    "id": "noel-005",
++    "event": "noel",
++    "category": "religieux",
++    "title": "Paix et lumière",
++    "description": "Un vœu recueilli pour célébrer la Nativité.",
++    "image": "https://images.unsplash.com/photo-1577202356409-c6b24521c92d?auto=format&fit=crop&w=1200&q=70",
++    "message": "En cette nuit de lumière, que la paix, l'espérance et l'amour habitent ton foyer. Que Dieu te bénisse, toi et tous ceux que tu aimes. Joyeux Noël !",
++    "animation": "sparkles",
++    "active": true,
++    "style": "classique",
++    "kind": "voeu"
++  },
++  {
++    "id": "noel-006",
++    "event": "noel",
++    "category": "professionnel",
++    "title": "Meilleurs vœux de fin d'année",
++    "description": "Des vœux sobres pour vos collègues et partenaires.",
++    "image": "https://images.unsplash.com/photo-1634038036367-7c0e7a95fa4c?auto=format&fit=crop&w=1200&q=70",
++    "message": "Merci pour votre confiance et votre engagement. Nous vous souhaitons un Noël serein et de belles fêtes de fin d'année.",
++    "animation": "snow-fall",
++    "active": true,
++    "style": "moderne",
++    "kind": "voeu"
++  },
++  {
++    "id": "noel-007",
++    "event": "noel",
++    "category": "humour",
++    "title": "Plus de cadeaux que de place",
++    "description": "Pour faire sourire avant le réveillon.",
++    "image": "https://images.unsplash.com/photo-1649768151184-2277b6efdaf9?auto=format&fit=crop&w=1200&q=70",
++    "message": "Joyeux Noël ! Que ton sapin soit plein, ta table encore plus, et que ton pantalon ne te trahisse pas avant le 1er janvier !",
++    "animation": "confetti",
++    "active": true,
++    "style": "festif",
++    "kind": "voeu"
++  },
++  {
++    "id": "nouvel-an-001",
++    "event": "nouvel-an",
++    "category": "motivation",
++    "title": "Cap sur une nouvelle année",
++    "description": "Un élan d'énergie pour démarrer l'année.",
++    "image": "https://images.unsplash.com/photo-1764177235566-3632e28fe2eb?auto=format&fit=crop&w=1200&q=70",
++    "message": "Une nouvelle page s'ouvre : ose, essaie, recommence. Que cette année t'apporte le courage de tes ambitions et la joie de les voir aboutir. Bonne année !",
++    "animation": "fireworks",
++    "active": true,
++    "style": "moderne",
++    "kind": "voeu"
++  },
++  {
++    "id": "nouvel-an-002",
++    "event": "nouvel-an",
++    "category": "elegant",
++    "title": "Un toast à l'avenir",
++    "description": "Une carte raffinée pour trinquer à l'année qui vient.",
++    "image": "https://images.unsplash.com/photo-1641043023857-b92a05139d77?auto=format&fit=crop&w=1200&q=70",
++    "message": "Levons nos verres à ce qui commence : santé, sérénité et réussite. Que chaque jour de la nouvelle année brille comme ce soir. Bonne année !",
++    "animation": "sparkles",
++    "active": true,
++    "style": "elegant",
++    "kind": "voeu"
++  },
++  {
++    "id": "nouvel-an-003",
++    "event": "nouvel-an",
++    "category": "amour",
++    "title": "Une année à deux",
++    "description": "Pour souhaiter une année de tendresse à celui ou celle que tu aimes.",
++    "image": "https://images.unsplash.com/photo-1698166632763-3f6bda0317cf?auto=format&fit=crop&w=1200&q=70",
++    "message": "Une année de plus à rire, à rêver et à construire ensemble. Je t'aime, et je te souhaite une bonne année remplie de douceur.",
++    "animation": "fireworks",
++    "active": true,
++    "style": "elegant",
++    "kind": "voeu"
++  },
++  {
++    "id": "nouvel-an-004",
++    "event": "nouvel-an",
++    "category": "famille",
++    "title": "Ensemble, encore une année",
++    "description": "Pour les êtres chers, proches ou lointains.",
++    "image": "https://images.unsplash.com/photo-1703868669304-452278a0942f?auto=format&fit=crop&w=1200&q=70",
++    "message": "Qu'importe la distance, vous êtes toujours dans mon cœur. Je vous souhaite une année de santé, de joie et de retrouvailles. Bonne année !",
++    "animation": "confetti",
++    "active": true,
++    "style": "chaleureux",
++    "kind": "voeu"
++  },
++  {
++    "id": "nouvel-an-005",
++    "event": "nouvel-an",
++    "category": "amis",
++    "title": "À nous, la nouvelle année",
++    "description": "Une carte pleine d'énergie pour tes amis.",
++    "image": "https://images.unsplash.com/photo-1699730185428-d11054059c7f?auto=format&fit=crop&w=1200&q=70",
++    "message": "Les meilleures années sont celles qu'on partage avec les bons amis. Merci d'être là. Bonne année, que 365 jours de bonheur t'attendent !",
++    "animation": "fireworks",
++    "active": true,
++    "style": "festif",
++    "kind": "voeu"
++  },
++  {
++    "id": "nouvel-an-006",
++    "event": "nouvel-an",
++    "category": "professionnel",
++    "title": "Excellente année à vous",
++    "description": "Des vœux professionnels simples et élégants.",
++    "image": "https://images.unsplash.com/photo-1764177235566-3632e28fe2eb?auto=format&fit=crop&w=1200&q=70",
++    "message": "Au nom de toute l'équipe, nous vous présentons nos meilleurs vœux de réussite, de santé et de projets accomplis pour cette nouvelle année.",
++    "animation": "sparkles",
++    "active": true,
++    "style": "moderne",
++    "kind": "voeu"
++  }
++]
+diff --git a/src/features/events/period.ts b/src/features/events/period.ts
+index c2a430d..f13e056 100644
+--- a/src/features/events/period.ts
++++ b/src/features/events/period.ts
+@@ -37,4 +37,14 @@ const MONTHS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet"
+ export function periodLabel(id: EventId): string {
+     const ev = events.find((e) => e.id === id)!;
+     return `du ${ev.start.day} ${MONTHS[ev.start.month - 1]} (00:00) au ${ev.end.day} ${MONTHS[ev.end.month - 1]} (00:00)`;
+-}
+\ No newline at end of file
++}
++
++/** Prochaine ouverture (UTC minuit, fuseau de la config) et jours restants ; null si l'événement est ouvert. */
++export function daysUntilOpening(id: EventId): number | null {
++    if (isEventActive(id)) return null;
++    const ev = events.find((e) => e.id === id)!;
++    const { y, m, d } = nowInTz();
++    const today = Date.UTC(y, m - 1, d);
++    const candidates = [y, y + 1].map((yr) => Date.UTC(yr, ev.start.month - 1, ev.start.day)).filter((t) => t > today);
++    return Math.round((candidates[0] - today) / 86_400_000);
++}
+diff --git a/src/features/identity/identity-gate.tsx b/src/features/identity/identity-gate.tsx
+deleted file mode 100644
+index fb013f0..0000000
+--- a/src/features/identity/identity-gate.tsx
++++ /dev/null
+@@ -1,42 +0,0 @@
+-"use client";
+-import { useEffect } from "react";
+-import { useForm } from "react-hook-form";
+-import { zodResolver } from "@hookform/resolvers/zod";
+-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
+-import { Input } from "@/components/ui/input";
+-import { Label } from "@/components/ui/label";
+-import { Button } from "@/components/ui/button";
+-import { identitySchema } from "@/lib/validations/schemas";
+-import { useIdentity } from "@/stores/identity.store";
+-import type { Identity } from "@/types";
+-
+-export function IdentityGate() {
+-    const { identity, hydrated, hydrate, save } = useIdentity();
+-    useEffect(() => hydrate(), [hydrate]);
+-
+-    const { register, handleSubmit, formState: { errors } } = useForm<Identity>({
+-        resolver: zodResolver(identitySchema),
+-    });
+-
+-    if (!hydrated) return null; // évite l'erreur d'hydratation
+-    return (
+-        <Dialog open={!identity}>
+-            <DialogContent className="glass border-gold-400/20 text-white [&>button]:hidden">
+-                <DialogHeader>
+-                    <DialogTitle className="font-display text-2xl text-gold">Bienvenue sur FestiWish ✨</DialogTitle>
+-                    <DialogDescription>Dis-nous qui tu es. Tout reste dans ton navigateur.</DialogDescription>
+-                </DialogHeader>
+-                <form onSubmit={handleSubmit(save)} className="space-y-4">
+-                    {(["firstName", "lastName", "nickname"] as const).map((f) => (
+-                        <div key={f} className="space-y-1.5">
+-                            <Label htmlFor={f}>{{ firstName: "Prénom", lastName: "Nom", nickname: "Surnom" }[f]}</Label>
+-                            <Input id={f} {...register(f)} className="bg-night-900/60" />
+-                            {errors[f] && <p className="text-sm text-noel-red">{errors[f]?.message}</p>}
+-                        </div>
+-                    ))}
+-                    <Button type="submit" className="w-full bg-gold-500 text-night-950 hover:bg-gold-400">Commencer</Button>
+-                </form>
+-            </DialogContent>
+-        </Dialog>
+-    );
+-}
+\ No newline at end of file
+diff --git a/src/features/identity/identity-prompt.tsx b/src/features/identity/identity-prompt.tsx
+new file mode 100644
+index 0000000..3dfd351
+--- /dev/null
++++ b/src/features/identity/identity-prompt.tsx
+@@ -0,0 +1,70 @@
++"use client";
++import { useEffect } from "react";
++import { useForm } from "react-hook-form";
++import { zodResolver } from "@hookform/resolvers/zod";
++import { UserRound } from "lucide-react";
++import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
++import { Input } from "@/components/ui/input";
++import { Label } from "@/components/ui/label";
++import { Button } from "@/components/ui/button";
++import { GOLD_BTN } from "@/lib/constants/ui";
++import { identitySchema } from "@/lib/validations/schemas";
++import { useIdentity } from "@/stores/identity.store";
++import type { Identity } from "@/types";
++
++const FIELDS = [
++    { name: "firstName", label: "Prénom", auto: "given-name" },
++    { name: "lastName", label: "Nom", auto: "family-name" },
++    { name: "nickname", label: "Surnom", auto: "nickname" },
++] as const;
++
++/**
++ * Fenêtre d'identité, montée une seule fois dans le layout racine.
++ * Elle s'ouvre uniquement quand une action en a besoin (créer, garder une carte…),
++ * jamais pendant la découverte d'un cadeau.
++ */
++export function IdentityPrompt() {
++    const { hydrate, promptOpen, promptReason, save, dismiss } = useIdentity();
++    useEffect(() => hydrate(), [hydrate]);
++
++    const {
++        register,
++        handleSubmit,
++        formState: { errors },
++    } = useForm<Identity>({ resolver: zodResolver(identitySchema) });
++
++    return (
++        <Dialog open={promptOpen} onOpenChange={(o) => !o && dismiss()}>
++            <DialogContent className="glass-strong max-h-[92dvh] overflow-y-auto border-gold-400/25 text-white sm:max-w-md">
++                <DialogHeader>
++                    <DialogTitle className="inline-flex items-center gap-3 font-display text-2xl text-gold">
++                        <span className="grid size-11 place-items-center rounded-xl bg-gold-500/15">
++                            <UserRound className="size-6 text-gold-300" />
++                        </span>
++                        Fais-nous connaissance
++                    </DialogTitle>
++                    <DialogDescription>
++                        {promptReason ?? "Dis-nous qui tu es pour signer tes cartes."} Rien n&apos;est envoyé : tout reste dans ton navigateur.
++                    </DialogDescription>
++                </DialogHeader>
++                <form onSubmit={handleSubmit(save)} className="space-y-4">
++                    {FIELDS.map((f) => (
++                        <div key={f.name} className="space-y-1.5">
++                            <Label htmlFor={`id-${f.name}`}>{f.label}</Label>
++                            <Input id={`id-${f.name}`} autoComplete={f.auto} {...register(f.name)} className="bg-night-900/60" />
++                            {errors[f.name] && <p className="text-sm text-noel-red">{errors[f.name]?.message}</p>}
++                        </div>
++                    ))}
++                    <div className="flex flex-col-reverse gap-2 pt-1 sm:flex-row sm:justify-end">
++                        <Button type="button" variant="ghost" onClick={dismiss}>
++                            Plus tard
++                        </Button>
++                        <Button type="submit" className={GOLD_BTN}>
++                            Continuer
++                        </Button>
++                    </div>
++                </form>
++            </DialogContent>
++        </Dialog>
++    );
++}
+diff --git a/src/features/sharing/export-image.ts b/src/features/sharing/export-image.ts
+index e78f78a..bc140eb 100644
+--- a/src/features/sharing/export-image.ts
++++ b/src/features/sharing/export-image.ts
+@@ -1,6 +1,11 @@
+ export async function cardToBlob(node: HTMLElement): Promise<Blob> {
+     const { toBlob } = await import("html-to-image"); // chargé seulement à l'usage
+-    const opts = { pixelRatio: 2, backgroundColor: "#0a1230" };
++    const opts = {
++        pixelRatio: 2,
++        backgroundColor: "#0a1230",
++        // image distante inaccessible : on exporte quand même la carte (pixel transparent)
++        imagePlaceholder: "data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==",
++    };
+     // Safari rend parfois les images vides au premier appel : on "chauffe" le rendu
+     if (/^((?!chrome|android).)*safari/i.test(navigator.userAgent)) await toBlob(node, opts);
+     const blob = await toBlob(node, opts);
+diff --git a/src/features/sharing/share-link.ts b/src/features/sharing/share-link.ts
+index 5675439..4557294 100644
+--- a/src/features/sharing/share-link.ts
++++ b/src/features/sharing/share-link.ts
+@@ -1,24 +1,9 @@
+-import { z } from "zod";
+-import { libraryRefSchema, textLimits } from "@/lib/validations/schemas";
+-import { newId } from "@/lib/utils/id";
++import { creationToPayload, payloadSchema, payloadToCreation } from "@/lib/share/payload";
+ import type { Creation } from "@/types";
+ 
++/** Lien « long » autonome (données dans le # de l'URL). Repli quand le lien court est indisponible. */
+ const MAX_LINK = 2000;
+ 
+-const payloadSchema = z.object({
+-  v: z.literal(1),
+-  e: z.enum(["noel", "nouvel-an"]),
+-  s: z.string().max(100),
+-  g: z.string().min(1).max(textLimits.signature),
+-  f: z.string().min(1).max(40),
+-  l: z.string().max(40).optional(),
+-  n: z.string().max(30).optional(),
+-  i: libraryRefSchema,
+-  m: z.string().min(1).max(textLimits.main),
+-  p: z.string().max(textLimits.personal),
+-  a: z.string().max(40),
+-});
+-
+ const toB64Url = (s: string) =>
+   btoa(String.fromCharCode(...Array.from(new TextEncoder().encode(s)))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+ 
+@@ -28,11 +13,8 @@ const fromB64Url = (s: string) => {
+ };
+ 
+ export function buildShareLink(c: Creation): string | null {
+-  if (c.image.kind !== "library") return null;
+-  const payload = {
+-    v: 1, e: c.event, s: c.sender.name, g: c.sender.signature, f: c.recipient.firstName,
+-    l: c.recipient.lastName, n: c.recipient.nickname, i: c.image.ref, m: c.mainText, p: c.personalMessage, a: c.animation,
+-  };
++  const payload = creationToPayload(c);
++  if (!payload) return null;
+   const url = `${window.location.origin}/reception#d=${toB64Url(JSON.stringify(payload))}`;
+   return url.length <= MAX_LINK ? url : null;
+ }
+@@ -40,17 +22,8 @@ export function buildShareLink(c: Creation): string | null {
+ export function decodeShareLink(token: string): Creation | null {
+   try {
+     const r = payloadSchema.safeParse(JSON.parse(fromB64Url(decodeURIComponent(token))));
+-    if (!r.success) return null;
+-    const p = r.data;
+-    return {
+-      id: newId(), templateId: null, event: p.e,
+-      sender: { name: p.s, signature: p.g },
+-      recipient: { firstName: p.f, lastName: p.l, nickname: p.n },
+-      image: { kind: "library", ref: p.i },
+-      mainText: p.m, personalMessage: p.p, animation: p.a,
+-      status: "final", createdAt: new Date().toISOString(), history: [],
+-    };
++    return r.success ? payloadToCreation(r.data) : null;
+   } catch {
+     return null;
+   }
+-}
+\ No newline at end of file
++}
+diff --git a/src/features/sharing/short-link.ts b/src/features/sharing/short-link.ts
+new file mode 100644
+index 0000000..dfd825b
+--- /dev/null
++++ b/src/features/sharing/short-link.ts
+@@ -0,0 +1,39 @@
++import { creationToPayload } from "@/lib/share/payload";
++import { imageToBlob } from "@/features/creations/image-io";
++import type { Creation } from "@/types";
++
++export class ShortLinkUnavailable extends Error {}
++
++const EXT: Record<string, string> = { "image/jpeg": "jpg", "image/png": "png", "image/webp": "webp", "image/gif": "gif" };
++
++/** Envoie l'image personnelle (si besoin) puis enregistre la carte : renvoie un lien court /c/<id>. */
++export async function createShortLink(c: Creation): Promise<string> {
++  let card = c;
++  if (c.image.kind !== "library") {
++    const blob = await imageToBlob(c.image);
++    if (!blob) throw new Error("Image introuvable");
++    const type = EXT[blob.type] ? blob.type : "image/jpeg";
++    const fd = new FormData();
++    fd.set("file", new File([blob], `image.${EXT[type]}`, { type }));
++    const up = await fetch("/api/uploads", { method: "POST", body: fd });
++    if (up.status === 503) throw new ShortLinkUnavailable();
++    if (up.status === 429) throw new Error("Trop d'envois d'images, réessaie dans quelques minutes.");
++    if (!up.ok) throw new Error("L'image n'a pas pu être envoyée.");
++    const { url } = (await up.json()) as { url: string };
++    card = { ...c, image: { kind: "library", ref: url } };
++  }
++  const payload = creationToPayload(card);
++  if (!payload) throw new Error("Carte non partageable");
++  const res = await fetch("/api/cards", {
++    method: "POST",
++    headers: { "content-type": "application/json" },
++    body: JSON.stringify(payload),
++  });
++  if (res.status === 503) throw new ShortLinkUnavailable();
++  if (res.status === 429) throw new Error("Trop de liens créés, réessaie dans quelques minutes.");
++  if (!res.ok) throw new Error("Le lien n'a pas pu être créé.");
++  return ((await res.json()) as { url: string }).url;
++}
++
++export const whatsappUrl = (link: string, c: Pick<Creation, "recipient" | "sender">) =>
++  `https://wa.me/?text=${encodeURIComponent(`Une surprise t'attend, ${c.recipient.firstName} ! Ouvre ton cadeau : ${link}`)}`;
+diff --git a/src/lib/data.ts b/src/lib/data.ts
+index 9db733d..a4a7430 100644
+--- a/src/lib/data.ts
++++ b/src/lib/data.ts
+@@ -16,7 +16,7 @@ export const events = z
+     .parse(eventsJson);
+ 
+ export const categories = z
+-    .array(z.object({ id: z.string(), label: z.string(), emoji: z.string(), events: z.array(eventId) }))
++    .array(z.object({ id: z.string(), label: z.string(), icon: z.string(), events: z.array(eventId) }))
+     .parse(categoriesJson);
+ 
+ export const animations = z
+@@ -40,7 +40,7 @@ const allTemplates: Template[] = z
+             category: z.string(),
+             title: z.string(),
+             description: z.string(),
+-            image: z.string().startsWith("/"),
++            image: z.string().regex(/^(\/|https:\/\/images\.unsplash\.com\/photo-)/, "Image invalide"),
+             message: z.string().max(textLimits.main),
+             animation: z.string(),
+             active: z.boolean(),
+diff --git a/src/lib/server/blob-store.ts b/src/lib/server/blob-store.ts
+new file mode 100644
+index 0000000..cb5028c
+--- /dev/null
++++ b/src/lib/server/blob-store.ts
+@@ -0,0 +1,92 @@
++import { randomBytes } from "node:crypto";
++import { del, head, list, put, BlobNotFoundError } from "@vercel/blob";
++import { payloadSchema, type Payload } from "@/lib/share/payload";
++
++const ALPHABET = "23456789abcdefghijkmnpqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ"; // sans 0/O/1/l/I
++export const ID_RE = /^[2-9a-km-zA-HJ-NP-Z]{8}$/;
++
++export const blobConfigured = () => Boolean(process.env.BLOB_READ_WRITE_TOKEN);
++
++export function newShortId(): string {
++  const bytes = randomBytes(8);
++  return Array.from(bytes, (b) => ALPHABET[b % ALPHABET.length]).join("");
++}
++
++export async function saveCard(payload: Payload): Promise<string> {
++  for (let i = 0; i < 3; i++) {
++    const id = newShortId();
++    try {
++      await put(`cards/${id}.json`, JSON.stringify(payload), {
++        access: "public",
++        contentType: "application/json",
++        addRandomSuffix: false,
++        allowOverwrite: false,
++      });
++      return id;
++    } catch (e) {
++      if (e instanceof Error && /already exists/i.test(e.message)) continue; // collision improbable : on retente
++      throw e;
++    }
++  }
++  throw new Error("Impossible de générer un identifiant");
++}
++
++export async function readCard(id: string): Promise<Payload | null> {
++  if (!ID_RE.test(id) || !blobConfigured()) return null;
++  try {
++    const meta = await head(`cards/${id}.json`);
++    const res = await fetch(meta.url, { cache: "no-store" });
++    if (!res.ok) return null;
++    const parsed = payloadSchema.safeParse(await res.json());
++    return parsed.success ? parsed.data : null; // les données du store sont non fiables : on revalide
++  } catch (e) {
++    if (e instanceof BlobNotFoundError) return null;
++    console.error("[blob] readCard", e);
++    return null;
++  }
++}
++
++export async function saveUpload(file: Blob, ext: string, contentType: string): Promise<string> {
++  const r = await put(`uploads/img.${ext}`, file, { access: "public", contentType, addRandomSuffix: true });
++  return r.url;
++}
++
++/* ------------------------------------------------------------------ */
++/* Nettoyage automatique : seuil haut → on supprime les plus anciens   */
++/* ------------------------------------------------------------------ */
++
++const MB = 1024 * 1024;
++const MAX_BYTES = Number(process.env.BLOB_MAX_MB ?? 700) * MB; // seuil haut (plan gratuit : 1 Go)
++const TARGET_RATIO = 0.7; // on redescend à 70 % du seuil
++const MIN_AGE_MS = 60 * 60 * 1000; // on ne touche jamais aux fichiers de moins d'1 h
++const CHECK_EVERY_MS = 5 * 60 * 1000; // au plus une vérification toutes les 5 min par instance
++
++let lastCheck = 0;
++
++export async function cleanupIfNeeded(force = false): Promise<{ total: number; deleted: number } | null> {
++  const now = Date.now();
++  if (!force && now - lastCheck < CHECK_EVERY_MS) return null;
++  lastCheck = now;
++
++  const all: { url: string; size: number; at: number }[] = [];
++  let cursor: string | undefined;
++  do {
++    const page = await list({ cursor, limit: 1000 });
++    for (const b of page.blobs) all.push({ url: b.url, size: b.size, at: new Date(b.uploadedAt).getTime() });
++    cursor = page.hasMore ? page.cursor : undefined;
++  } while (cursor);
++
++  let total = all.reduce((n, b) => n + b.size, 0);
++  if (total <= MAX_BYTES) return { total, deleted: 0 };
++
++  const target = MAX_BYTES * TARGET_RATIO;
++  const victims: string[] = [];
++  for (const b of all.sort((x, y) => x.at - y.at)) {
++    if (total <= target) break;
++    if (now - b.at < MIN_AGE_MS) continue;
++    victims.push(b.url);
++    total -= b.size;
++  }
++  for (let i = 0; i < victims.length; i += 100) await del(victims.slice(i, i + 100));
++  return { total, deleted: victims.length };
++}
+diff --git a/src/lib/server/rate-limit.ts b/src/lib/server/rate-limit.ts
+new file mode 100644
+index 0000000..bab1e9f
+--- /dev/null
++++ b/src/lib/server/rate-limit.ts
+@@ -0,0 +1,18 @@
++/**
++ * Limiteur très simple, en mémoire (par instance serverless) : il freine les abus
++ * évidents sans base de données. Pour un vrai contrôle, utiliser le Vercel Firewall.
++ */
++const hits = new Map<string, number[]>();
++
++export function clientIp(req: Request): string {
++  return req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || req.headers.get("x-real-ip") || "local";
++}
++
++export function rateLimited(key: string, max: number, windowMs: number): boolean {
++  const now = Date.now();
++  const recent = (hits.get(key) ?? []).filter((t) => now - t < windowMs);
++  recent.push(now);
++  hits.set(key, recent);
++  if (hits.size > 5000) for (const [k, v] of hits) if (!v.some((t) => now - t < windowMs)) hits.delete(k);
++  return recent.length > max;
++}
+diff --git a/src/lib/share/payload.ts b/src/lib/share/payload.ts
+new file mode 100644
+index 0000000..32fc67b
+--- /dev/null
++++ b/src/lib/share/payload.ts
+@@ -0,0 +1,56 @@
++import { z } from "zod";
++import { libraryRefSchema, textLimits } from "@/lib/validations/schemas";
++import { newId } from "@/lib/utils/id";
++import type { Creation } from "@/types";
++
++/** Format compact d'une carte partagée (lien long #d=… et lien court /c/…). */
++export const payloadSchema = z.object({
++  v: z.literal(1),
++  e: z.enum(["noel", "nouvel-an"]),
++  s: z.string().max(100),
++  g: z.string().min(1).max(textLimits.signature),
++  f: z.string().min(1).max(40),
++  l: z.string().max(40).optional(),
++  n: z.string().max(30).optional(),
++  i: libraryRefSchema,
++  m: z.string().min(1).max(textLimits.main),
++  p: z.string().max(textLimits.personal),
++  a: z.string().max(40),
++});
++
++export type Payload = z.infer<typeof payloadSchema>;
++
++/** null si l'image n'est pas partageable telle quelle (image locale non envoyée). */
++export function creationToPayload(c: Creation): Payload | null {
++  if (c.image.kind !== "library") return null;
++  return {
++    v: 1,
++    e: c.event,
++    s: c.sender.name,
++    g: c.sender.signature,
++    f: c.recipient.firstName,
++    l: c.recipient.lastName,
++    n: c.recipient.nickname,
++    i: c.image.ref,
++    m: c.mainText,
++    p: c.personalMessage,
++    a: c.animation,
++  };
++}
++
++export function payloadToCreation(p: Payload): Creation {
++  return {
++    id: newId(),
++    templateId: null,
++    event: p.e,
++    sender: { name: p.s, signature: p.g },
++    recipient: { firstName: p.f, lastName: p.l, nickname: p.n },
++    image: { kind: "library", ref: p.i },
++    mainText: p.m,
++    personalMessage: p.p,
++    animation: p.a,
++    status: "final",
++    createdAt: new Date().toISOString(),
++    history: [],
++  };
++}
+diff --git a/src/lib/validations/schemas.ts b/src/lib/validations/schemas.ts
+index bfb9278..c24e3ba 100644
+--- a/src/lib/validations/schemas.ts
++++ b/src/lib/validations/schemas.ts
+@@ -28,10 +28,21 @@ export const creationTextSchema = z.object({
+ const eventEnum = z.enum(["noel", "nouvel-an"]);
+ 
+ /** Chemin public autorisé uniquement (jamais d'URL externe ni de ".." ) */
++/**
++ * Références d'image autorisées pour une carte partagée :
++ * - un fichier du projet (/images/…, /backgrounds/…)
++ * - une photo Unsplash
++ * - une image envoyée par un utilisateur dans le store Blob de FestiWish (/uploads/…)
++ * Jamais d'URL arbitraire.
++ */
+ export const libraryRefSchema = z
+-    .string()
+-    .regex(/^\/(images|backgrounds)\/[\w\-./]+$/, "Chemin d'image invalide")
+-    .refine((s) => !s.includes(".."), "Chemin d'image invalide");
++  .string()
++  .max(300)
++  .regex(
++    /^(\/(images|backgrounds)\/[\w\-./]+|https:\/\/images\.unsplash\.com\/photo-[\w-]+\?[\w=&.%-]*|https:\/\/[a-z0-9]+\.public\.blob\.vercel-storage\.com\/uploads\/[\w\-./]+)$/,
++    "Chemin d'image invalide",
++  )
++  .refine((s) => !s.includes(".."), "Chemin d'image invalide");
+ 
+ export const imageSchema = z.discriminatedUnion("kind", [
+     z.object({ kind: z.literal("library"), ref: libraryRefSchema }),
+diff --git a/src/stores/identity.store.ts b/src/stores/identity.store.ts
+index 6dd24eb..5dfb126 100644
+--- a/src/stores/identity.store.ts
++++ b/src/stores/identity.store.ts
+@@ -3,18 +3,45 @@ import { create } from "zustand";
+ import { ls } from "@/lib/storage/local-storage";
+ import type { Identity } from "@/types";
+ 
+-const KEY = "festiwish:identity";
++export const IDENTITY_KEY = "festiwish:identity";
+ 
+ interface State {
+     identity: Identity | null;
+     hydrated: boolean;
++    /** Fenêtre « Qui es-tu ? » ouverte ? Elle ne s'ouvre qu'à la demande, jamais à l'arrivée. */
++    promptOpen: boolean;
++    promptReason: string | null;
+     hydrate: () => void;
+     save: (i: Identity) => void;
++    dismiss: () => void;
++    /** Résout avec l'identité (existante ou saisie), ou null si l'utilisateur annule. */
++    requestIdentity: (reason?: string) => Promise<Identity | null>;
+ }
+ 
+-export const useIdentity = create<State>((set) => ({
++const waiters: ((i: Identity | null) => void)[] = [];
++
++export const useIdentity = create<State>((set, get) => ({
+     identity: null,
+     hydrated: false,
+-    hydrate: () => set({ identity: ls.get<Identity>(KEY), hydrated: true }),
+-    save: (identity) => { ls.set(KEY, identity); set({ identity }); },
+-}));
+\ No newline at end of file
++    promptOpen: false,
++    promptReason: null,
++    hydrate: () => {
++        if (!get().hydrated) set({ identity: ls.get<Identity>(IDENTITY_KEY), hydrated: true });
++    },
++    save: (identity) => {
++        ls.set(IDENTITY_KEY, identity);
++        set({ identity, promptOpen: false, promptReason: null });
++        waiters.splice(0).forEach((r) => r(identity));
++    },
++    dismiss: () => {
++        set({ promptOpen: false, promptReason: null });
++        waiters.splice(0).forEach((r) => r(null));
++    },
++    requestIdentity: (reason) => {
++        if (!get().hydrated) get().hydrate();
++        const cur = get().identity;
++        if (cur) return Promise.resolve(cur);
++        set({ promptOpen: true, promptReason: reason ?? null });
++        return new Promise((resolve) => waiters.push(resolve));
++    },
++}));
+-- 
+2.43.0
+
