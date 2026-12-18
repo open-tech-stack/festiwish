@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { motion } from "motion/react";
-import { Snowflake, PartyPopper, ArrowRight, CalendarClock } from "lucide-react";
+import { Snowflake, PartyPopper, ArrowRight, CalendarClock, TreePine } from "lucide-react";
 import events from "@/data/events.json";
 import { periodLabel } from "@/features/events/period";
 import type { EventId } from "@/types";
@@ -12,14 +12,14 @@ const style = {
         ring: "group-hover:border-noel-red/50",
         icon: Snowflake,
         iconColor: "text-noel-red",
-        emoji: "🎄",
+        tile: TreePine,
     },
     "nouvel-an": {
         gradient: "from-gold-500/20 to-night-700/40",
         ring: "group-hover:border-gold-400/50",
         icon: PartyPopper,
         iconColor: "text-gold-300",
-        emoji: "🎆",
+        tile: PartyPopper,
     },
 } as const;
 
@@ -54,7 +54,7 @@ export function Universes() {
 
                                 <div className="relative">
                                     <div className={`mb-5 inline-flex size-16 items-center justify-center rounded-2xl bg-night-950/50 ${s.iconColor}`}>
-                                        <span aria-hidden className="animate-float text-4xl">{s.emoji}</span>
+                                        <s.tile aria-hidden className="animate-float size-9" />
                                     </div>
 
                                     <h3 className="font-display text-4xl text-gold-soft">{e.label}</h3>

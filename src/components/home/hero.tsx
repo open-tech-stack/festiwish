@@ -1,30 +1,28 @@
 "use client";
 import Link from "next/link";
 import { motion } from "motion/react";
-import { Sparkles, Gift, Heart, Wand2, ArrowRight } from "lucide-react";
+import { Sparkles, Gift, Heart, Wand2, ArrowRight, Snowflake, PartyPopper } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
 const floaters = [
-    { emoji: "❄️", className: "-left-6 top-[12%] text-5xl", delay: 0 },
-    { emoji: "🎁", className: "-right-6 top-[18%] text-6xl", delay: 1.2 },
-    { emoji: "✨", className: "-left-4 bottom-[26%] text-5xl", delay: 2.4 },
-    { emoji: "🎆", className: "-right-4 bottom-[22%] text-6xl", delay: 0.6 },
+    { Icon: Snowflake, className: "-left-8 top-[12%] size-14", delay: 0 },
+    { Icon: Gift, className: "-right-8 top-[18%] size-16", delay: 1.2 },
+    { Icon: Sparkles, className: "-left-6 bottom-[26%] size-14", delay: 2.4 },
+    { Icon: PartyPopper, className: "-right-6 bottom-[22%] size-16", delay: 0.6 },
 ];
 
 export function Hero() {
     return (
         <section className="relative mx-auto max-w-5xl px-4 py-24 text-center sm:py-32">
-            {/* Emoji flottants (décoratifs) */}
-            {floaters.map((f) => (
-                <span
-                    key={f.emoji}
+            {/* Icônes flottantes (décoratives) */}
+            {floaters.map(({ Icon, className, delay }, i) => (
+                <Icon
+                    key={i}
                     aria-hidden
-                    className={cn("animate-float pointer-events-none absolute hidden select-none opacity-80 xl:block drop-shadow-[0_0_18px_rgba(242,207,102,0.45)] ", f.className)}
-                    style={{ animationDelay: `${f.delay}s` }}
-                >
-                    {f.emoji}
-                </span>
+                    className={cn("animate-float pointer-events-none absolute hidden text-gold-300/80 drop-shadow-[0_0_18px_rgba(242,207,102,0.45)] xl:block", className)}
+                    style={{ animationDelay: `${delay}s` }}
+                />
             ))}
 
             <motion.div
@@ -65,7 +63,7 @@ export function Hero() {
                     href="/explorer"
                     className={cn(
                         buttonVariants({ size: "lg" }),
-                        "animate-glow bg-linear-to-br from-gold-300 to-gold-500 text-night-950 hover:scale-105 hover:opacity-95",
+                        "h-auto max-w-full whitespace-normal py-3 text-center animate-glow bg-linear-to-br from-gold-300 to-gold-500 text-night-950 hover:scale-105 hover:opacity-95",
                     )}
                 >
                     <Wand2 />

@@ -38,3 +38,13 @@ export function periodLabel(id: EventId): string {
     const ev = events.find((e) => e.id === id)!;
     return `du ${ev.start.day} ${MONTHS[ev.start.month - 1]} (00:00) au ${ev.end.day} ${MONTHS[ev.end.month - 1]} (00:00)`;
 }
+
+/** Prochaine ouverture (UTC minuit, fuseau de la config) et jours restants ; null si l'événement est ouvert. */
+export function daysUntilOpening(id: EventId): number | null {
+    if (isEventActive(id)) return null;
+    const ev = events.find((e) => e.id === id)!;
+    const { y, m, d } = nowInTz();
+    const today = Date.UTC(y, m - 1, d);
+    const candidates = [y, y + 1].map((yr) => Date.UTC(yr, ev.start.month - 1, ev.start.day)).filter((t) => t > today);
+    return Math.round((candidates[0] - today) / 86_400_000);
+}

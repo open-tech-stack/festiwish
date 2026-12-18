@@ -1,4 +1,5 @@
 "use client";
+import { CategoryLabel } from "@/components/shared/category-icon";
 import { useMemo, useState } from "react";
 import { SlidersHorizontal, Sparkles } from "lucide-react";
 import { FilterChips } from "@/components/gallery/filter-chips";
@@ -63,7 +64,7 @@ export function GalleryView({ event }: { event?: EventId }) {
                         { value: "", label: "Toutes" },
                         ...categoriesFor(active).map((c) => ({
                             value: c.id,
-                            label: `${c.emoji} ${c.label}`,
+                            label: <CategoryLabel id={c.id} />,
                         })),
                     ]}
                 />

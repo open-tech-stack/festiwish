@@ -16,7 +16,7 @@ export const events = z
     .parse(eventsJson);
 
 export const categories = z
-    .array(z.object({ id: z.string(), label: z.string(), emoji: z.string(), events: z.array(eventId) }))
+    .array(z.object({ id: z.string(), label: z.string(), icon: z.string(), events: z.array(eventId) }))
     .parse(categoriesJson);
 
 export const animations = z
@@ -40,7 +40,7 @@ const allTemplates: Template[] = z
             category: z.string(),
             title: z.string(),
             description: z.string(),
-            image: z.string().startsWith("/"),
+            image: z.string().regex(/^(\/|https:\/\/images\.unsplash\.com\/photo-)/, "Image invalide"),
             message: z.string().max(textLimits.main),
             animation: z.string(),
             active: z.boolean(),

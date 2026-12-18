@@ -61,45 +61,74 @@ const confetti: Effect = (ctx, size) => {
 };
 
 const fireworks: Effect = (ctx, size) => {
-    type Spark = { x: number; y: number; vx: number; vy: number; life: number; c: string };
+    type Spark = { x: number; y: number; px: number; py: number; vx: number; vy: number; life: number; c: string };
+    type Rocket = { x: number; y: number; vy: number; ty: number; c: string };
     let sparks: Spark[] = [];
-    let timer = 0;
-    const burst = () => {
+    let rockets: Rocket[] = [];
+    let timer = 900;
+    const launch = () => {
         const { w, h } = size();
-        const k = Math.min(w, h) / 320;
-        const x = rnd(0.2, 0.8) * w;
-        const y = rnd(0.12, 0.5) * h;
-        const c = pick(FESTIVE);
-        for (let i = 0; i < 48; i++) {
-            const a = (i / 48) * TAU + rnd(-0.05, 0.05);
-            const s = rnd(40, 120) * k;
-            sparks.push({ x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s, life: 1, c });
+        rockets.push({ x: rnd(0.15, 0.85) * w, y: h, vy: -rnd(0.7, 0.95) * h, ty: rnd(0.14, 0.45) * h, c: pick(FESTIVE) });
+    };
+    const explode = (r: Rocket, k: number) => {
+        const n = 60;
+        const ring = Math.random() > 0.5;
+        for (let i = 0; i < n; i++) {
+            const a = (i / n) * TAU + rnd(-0.04, 0.04);
+            const s = (ring ? 110 : rnd(40, 140)) * k;
+            sparks.push({ x: r.x, y: r.y, px: r.x, py: r.y, vx: Math.cos(a) * s, vy: Math.sin(a) * s, life: 1, c: r.c });
         }
     };
-    burst();
     return (dt) => {
         const { w, h } = size();
-        const k = Math.min(w, h) / 320;
-        ctx.clearRect(0, 0, w, h);
-        timer += dt;
-        if (timer > 1100) {
-            timer = 0;
-            burst();
-        }
+        const k = Math.max(0.8, Math.min(w, h) / 320);
         const s = dt / 1000;
+        // fondu progressif : laisse des traînées lumineuses
+        ctx.globalCompositeOperation = "destination-out";
+        ctx.fillStyle = "rgba(0,0,0,0.22)";
+        ctx.fillRect(0, 0, w, h);
+        ctx.globalCompositeOperation = "lighter";
+        timer += dt;
+        if (timer > 1300) {
+            timer = 0;
+            launch();
+            if (Math.random() > 0.55) launch();
+        }
+        rockets = rockets.filter((r) => {
+            const py = r.y;
+            r.y += r.vy * s;
+            ctx.strokeStyle = r.c;
+            ctx.lineWidth = 2.5;
+            ctx.beginPath();
+            ctx.moveTo(r.x, py);
+            ctx.lineTo(r.x, r.y);
+            ctx.stroke();
+            if (r.y <= r.ty) {
+                explode(r, k);
+                return false;
+            }
+            return true;
+        });
         sparks = sparks.filter((p) => p.life > 0);
         for (const p of sparks) {
-            p.vy += 60 * k * s;
+            p.px = p.x;
+            p.py = p.y;
+            p.vx *= 0.985;
+            p.vy = p.vy * 0.985 + 70 * k * s;
             p.x += p.vx * s;
             p.y += p.vy * s;
-            p.life -= s * 0.7;
+            p.life -= s * 0.6;
             ctx.globalAlpha = Math.max(p.life, 0);
-            ctx.fillStyle = p.c;
+            ctx.strokeStyle = p.c;
+            ctx.lineWidth = 2.6;
+            ctx.lineCap = "round";
             ctx.beginPath();
-            ctx.arc(p.x, p.y, 3.2, 0, TAU);
-            ctx.fill();
+            ctx.moveTo(p.px, p.py);
+            ctx.lineTo(p.x, p.y);
+            ctx.stroke();
         }
         ctx.globalAlpha = 1;
+        ctx.globalCompositeOperation = "source-over";
     };
 };
 

@@ -1,7 +1,7 @@
 import { Suspense } from "react";
 import { ReceptionScreen } from "@/components/reception/reception-screen";
 
-export const metadata = { title: "Ta surprise — FestiWish" };
+export const metadata = { title: "Ta surprise" };
 
 type SP = Promise<{ creation?: string; received?: string }>;
 

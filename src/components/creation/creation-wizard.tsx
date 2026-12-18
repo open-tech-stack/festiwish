@@ -1,4 +1,5 @@
 "use client";
+import { Sparkles } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { toast } from "sonner";
@@ -39,7 +40,8 @@ const STEPS = [
 ] as const;
 
 export function CreationWizard({ init }: { init: WizardInit }) {
-    const { identity, hydrated } = useIdentity();
+    const { identity, hydrated, hydrate, requestIdentity } = useIdentity();
+    const [declined, setDeclined] = useState(false);
     const openEvents = useOpenEvents();
     const d = useDraft();
     const [booting, setBooting] = useState(true);
@@ -47,6 +49,15 @@ export function CreationWizard({ init }: { init: WizardInit }) {
     const [saving, setSaving] = useState(false);
     const finalized = useRef(false);
     const initKey = JSON.stringify(init);
+
+    // 0) L'identité n'est demandée qu'ici, quand l'utilisateur veut vraiment créer une carte
+    useEffect(() => {
+        hydrate();
+    }, [hydrate]);
+    useEffect(() => {
+        if (!hydrated || identity) return;
+        void requestIdentity("Dis-nous qui tu es : ton nom servira de signature à ta carte.").then((i) => setDeclined(!i));
+    }, [hydrated, identity, requestIdentity]);
 
     // 1) Initialisation (nouveau, modèle, brouillon, inspiration…)
     useEffect(() => {
@@ -109,6 +120,13 @@ export function CreationWizard({ init }: { init: WizardInit }) {
         }
     };
 
+    if (hydrated && !identity && declined)
+        return (
+            <div className="mx-auto max-w-md space-y-4 py-20 text-center">
+                <p className="text-lg text-slate-300">Pour créer ta carte, présente-toi d&apos;abord : ton nom sert de signature.</p>
+                <Button className={GOLD_BTN} onClick={() => { setDeclined(false); void requestIdentity("Dis-nous qui tu es pour signer ta carte.").then((i) => setDeclined(!i)); }}>Me présenter</Button>
+            </div>
+        );
     if (!hydrated || !identity || booting || openEvents === null) return <p className="py-20 text-center text-lg text-slate-400">Chargement…</p>;
     if (openEvents.length === 0) return <ClosedNotice />;
     if (done) return <WizardSuccess creation={done} onRestart={restart} />;
@@ -148,7 +166,7 @@ export function CreationWizard({ init }: { init: WizardInit }) {
                     {d.step < 8 ? (
                         <Button disabled={!!err} onClick={() => d.setStep(d.step + 1)} className={GOLD_BTN}>Continuer</Button>
                     ) : (
-                        <Button disabled={saving} onClick={finalize} className={GOLD_BTN}>{saving ? "Enregistrement…" : "Créer ma carte ✨"}</Button>
+                        <Button disabled={saving} onClick={finalize} className={GOLD_BTN}>{saving ? "Enregistrement…" : (<><Sparkles />Créer ma carte</>)}</Button>
                     )}
                     {err && <p className="text-sm text-noel-red" role="alert">{err}</p>}
                 </div>

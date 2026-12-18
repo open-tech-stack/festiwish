@@ -2,7 +2,7 @@ import { EventStatusBadge } from "@/components/gallery/event-status-badge";
 import { GalleryView } from "@/components/gallery/gallery-view";
 import { periodLabel } from "@/features/events/period";
 import { getEvent } from "@/lib/data";
-import { CalendarClock, Sparkles } from "lucide-react";
+import { CalendarClock, Sparkles, TreePine, PartyPopper } from "lucide-react";
 import type { EventId } from "@/types";
 
 export function EventPage({ eventId }: { eventId: EventId }) {
@@ -16,9 +16,11 @@ export function EventPage({ eventId }: { eventId: EventId }) {
                 </div>
 
                 <h1 className="font-display text-5xl text-gold-soft sm:text-6xl">
-                    <span aria-hidden className="animate-float mr-3 inline-block align-middle text-5xl sm:text-6xl">
-                        {eventId === "noel" ? "🎄" : "🎆"}
-                    </span>
+                    {eventId === "noel" ? (
+                        <TreePine aria-hidden className="animate-float mr-3 inline-block size-12 align-middle text-gold-300 sm:size-14" />
+                    ) : (
+                        <PartyPopper aria-hidden className="animate-float mr-3 inline-block size-12 align-middle text-gold-300 sm:size-14" />
+                    )}
                     {ev.label}
                 </h1>
                 <p className="text-xl text-slate-200">{ev.tagline}</p>

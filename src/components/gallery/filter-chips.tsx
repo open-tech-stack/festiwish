@@ -1,4 +1,5 @@
 "use client";
+import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
 import { Check } from "lucide-react";
 
@@ -9,7 +10,7 @@ export function FilterChips({
     onChange,
 }: {
     label: string;
-    options: { value: string; label: string }[];
+    options: { value: string; label: ReactNode }[];
     value: string;
     onChange: (v: string) => void;
 }) {

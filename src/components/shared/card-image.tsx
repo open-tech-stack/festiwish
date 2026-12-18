@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
-import { ImageOff } from "lucide-react";
+import { ImageOff, TreePine, PartyPopper } from "lucide-react";
 import { imagesRepo } from "@/lib/storage/repositories/images.repo";
 import { cn } from "@/lib/utils";
 import type { CardImageRef, EventId } from "@/types";
@@ -55,11 +55,13 @@ export function CardImage({
                             : "bg-linear-to-br from-gold-500/30 via-night-800 to-night-700",
                     )}
                 >
-                    {/* Fallback emoji + icône discrète */}
+                    {/* Repli : icône de l'événement */}
                     <div className="flex flex-col items-center gap-2 text-center">
-                        <span className="animate-float text-7xl drop-shadow-[0_0_20px_rgba(242,207,102,0.5)]">
-                            {event === "noel" ? "🎄" : "🎆"}
-                        </span>
+                        {event === "noel" ? (
+                            <TreePine className="animate-float size-20 text-gold-300 drop-shadow-[0_0_20px_rgba(242,207,102,0.5)]" />
+                        ) : (
+                            <PartyPopper className="animate-float size-20 text-gold-300 drop-shadow-[0_0_20px_rgba(242,207,102,0.5)]" />
+                        )}
                         <span className="inline-flex items-center gap-1 text-xs uppercase tracking-wider text-slate-400">
                             <ImageOff className="size-4" />
                             Image indisponible

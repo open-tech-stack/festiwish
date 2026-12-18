@@ -66,7 +66,7 @@ export function Footer() {
 
             <div className="border-t border-white/5 py-5 text-center text-sm text-slate-400">
                 © FestiWish · Fait avec{" "}
-                <Heart className="inline size-4 fill-noel-red text-noel-red" /> pour les fêtes
+                <Heart className="inline size-4 fill-noel-red text-noel-red" /> pour les fêtes · Photos : <a href="https://unsplash.com" target="_blank" rel="noopener noreferrer" className="underline-offset-4 hover:text-gold-200 hover:underline">Unsplash</a>
             </div>
         </footer>
     );

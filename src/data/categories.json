@@ -1,79 +1,79 @@
 [
-    {
-        "id": "amour",
-        "label": "Amour",
-        "emoji": "💖",
-        "events": [
-            "noel",
-            "nouvel-an"
-        ]
-    },
-    {
-        "id": "famille",
-        "label": "Famille",
-        "emoji": "👨‍👩‍👧",
-        "events": [
-            "noel",
-            "nouvel-an"
-        ]
-    },
-    {
-        "id": "amis",
-        "label": "Amitié",
-        "emoji": "🤝",
-        "events": [
-            "noel",
-            "nouvel-an"
-        ]
-    },
-    {
-        "id": "enfants",
-        "label": "Enfants",
-        "emoji": "🧸",
-        "events": [
-            "noel"
-        ]
-    },
-    {
-        "id": "religieux",
-        "label": "Religieux",
-        "emoji": "🕊️",
-        "events": [
-            "noel"
-        ]
-    },
-    {
-        "id": "humour",
-        "label": "Humour",
-        "emoji": "😄",
-        "events": [
-            "noel",
-            "nouvel-an"
-        ]
-    },
-    {
-        "id": "motivation",
-        "label": "Motivation",
-        "emoji": "🚀",
-        "events": [
-            "nouvel-an"
-        ]
-    },
-    {
-        "id": "elegant",
-        "label": "Élégant",
-        "emoji": "🥂",
-        "events": [
-            "nouvel-an"
-        ]
-    },
-    {
-        "id": "professionnel",
-        "label": "Professionnel",
-        "emoji": "💼",
-        "events": [
-            "noel",
-            "nouvel-an"
-        ]
-    }
+  {
+    "id": "amour",
+    "label": "Amour",
+    "events": [
+      "noel",
+      "nouvel-an"
+    ],
+    "icon": "heart"
+  },
+  {
+    "id": "famille",
+    "label": "Famille",
+    "events": [
+      "noel",
+      "nouvel-an"
+    ],
+    "icon": "users"
+  },
+  {
+    "id": "amis",
+    "label": "Amitié",
+    "events": [
+      "noel",
+      "nouvel-an"
+    ],
+    "icon": "handshake"
+  },
+  {
+    "id": "enfants",
+    "label": "Enfants",
+    "events": [
+      "noel"
+    ],
+    "icon": "baby"
+  },
+  {
+    "id": "religieux",
+    "label": "Religieux",
+    "events": [
+      "noel"
+    ],
+    "icon": "church"
+  },
+  {
+    "id": "humour",
+    "label": "Humour",
+    "events": [
+      "noel",
+      "nouvel-an"
+    ],
+    "icon": "laugh"
+  },
+  {
+    "id": "motivation",
+    "label": "Motivation",
+    "events": [
+      "nouvel-an"
+    ],
+    "icon": "rocket"
+  },
+  {
+    "id": "elegant",
+    "label": "Élégant",
+    "events": [
+      "nouvel-an"
+    ],
+    "icon": "wine"
+  },
+  {
+    "id": "professionnel",
+    "label": "Professionnel",
+    "events": [
+      "noel",
+      "nouvel-an"
+    ],
+    "icon": "briefcase"
+  }
 ]

@@ -1,4 +1,5 @@
 "use client";
+import { Sparkles } from "lucide-react";
 import { getAnimation, getEvent } from "@/lib/data";
 import { useDraft } from "@/stores/creation-draft.store";
 
@@ -14,7 +15,7 @@ export function StepFinish() {
     return (
         <div className="space-y-6">
             <header>
-                <h2 className="font-display text-2xl text-gold">Tout est prêt ✨</h2>
+                <h2 className="inline-flex items-center gap-2 font-display text-2xl text-gold"><Sparkles className="size-7 text-gold-400" />Tout est prêt</h2>
                 <p className="text-sm text-slate-400">
                     Ta carte sera enregistrée dans « Mes créations ». Une fois finalisée, elle ne se modifie plus : une nouvelle personnalisation crée une nouvelle carte indépendante.
                 </p>

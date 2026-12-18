@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { CategoryLabel } from "@/components/shared/category-icon";
 import { Badge } from "@/components/ui/badge";
 import { CardImage } from "@/components/shared/card-image";
 import { FavoriteButton } from "@/components/gallery/favorite-button";
@@ -34,7 +35,7 @@ export function TemplateCard({ template: t }: { template: Template }) {
                         </Badge>
                         {cat && (
                             <Badge variant="outline" className="border-white/10 text-slate-300">
-                                {cat.emoji} {cat.label}
+                                <CategoryLabel id={cat.id} />
                             </Badge>
                         )}
                     </div>

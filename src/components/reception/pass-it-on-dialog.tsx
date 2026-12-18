@@ -1,6 +1,6 @@
 "use client";
 import { useRouter } from "next/navigation";
-import { Lightbulb, Wand2 } from "lucide-react";
+import { Lightbulb, Wand2, Sparkles } from "lucide-react";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { setInspiration } from "@/features/creations/inspire";
 import type { Creation } from "@/types";
@@ -20,7 +20,7 @@ export function PassItOnDialog({ card, open, onOpenChange }: { card: Creation; o
         <Dialog open={open} onOpenChange={onOpenChange}>
             <DialogContent className="glass border-gold-400/20 text-white">
                 <DialogHeader>
-                    <DialogTitle className="font-display text-2xl text-gold">À ton tour de répandre la magie ✨</DialogTitle>
+                    <DialogTitle className="inline-flex items-center gap-2 font-display text-2xl text-gold"><Sparkles className="size-7 text-gold-400" />À ton tour de répandre la magie</DialogTitle>
                     <DialogDescription>Comment veux-tu commencer ?</DialogDescription>
                 </DialogHeader>
                 <div className="grid gap-3">

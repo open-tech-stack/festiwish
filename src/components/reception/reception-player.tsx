@@ -1,9 +1,11 @@
 "use client";
 import { useEffect, useMemo, useState } from "react";
+import { useRouter } from "next/navigation";
 import { AnimatePresence, motion } from "motion/react";
-import { Check, Download, Heart, RotateCcw, Sparkles } from "lucide-react";
+import { ArrowLeft, Check, Download, Heart, RotateCcw, Sparkles, BookOpen } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { AnimationLayer } from "@/components/animations/animation-layer";
+import { GiftBox } from "@/components/reception/gift-box";
 import { CardView } from "@/components/shared/card-view";
 import { ExportDialog } from "@/components/shared/export-dialog";
 import { PassItOnDialog } from "@/components/reception/pass-it-on-dialog";
@@ -12,87 +14,138 @@ import { recipientLabel } from "@/lib/utils/format";
 import { GOLD_BTN } from "@/lib/constants/ui";
 import type { Creation } from "@/types";
 
-type Phase = "intro" | "name" | "animation" | "wishes" | "reveal";
+type Phase = "gift" | "opening" | "intro" | "name" | "wishes" | "reveal";
+
+function Words({ text }: { text: string }) {
+    return (
+        <>
+            {text.split(" ").map((w, i) => (
+                <motion.span
+                    key={i}
+                    className="mr-[0.28em] inline-block"
+                    initial={{ opacity: 0, y: 14, filter: "blur(8px)" }}
+                    animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+                    transition={{ duration: 0.6, delay: i * 0.12 }}
+                >
+                    {w}
+                </motion.span>
+            ))}
+        </>
+    );
+}
 
 export function ReceptionPlayer({
-    card, canKeep, kept, onKeep, record,
-}: { card: Creation; canKeep: boolean; kept: boolean; onKeep: () => void; record: boolean }) {
-    const [phase, setPhase] = useState<Phase>("intro");
+    card, canKeep, kept, onKeep, record, inApp,
+}: { card: Creation; canKeep: boolean; kept: boolean; onKeep: () => void; record: boolean; inApp: boolean }) {
+    const router = useRouter();
+    const [phase, setPhase] = useState<Phase>("gift");
     const [wish, setWish] = useState(0);
     const [run, setRun] = useState(0);
     const [pass, setPass] = useState(false);
     const [exp, setExp] = useState(false);
     const wishes = useMemo(() => buildWishes(card), [card]);
 
+    // Le déroulé est automatique, étape par étape : aucune option pour sauter.
     useEffect(() => {
-        if (phase === "reveal") return;
         let ms = 0;
         let next: () => void = () => { };
+        if (phase === "opening") { ms = 1500; next = () => setPhase("intro"); }
         if (phase === "intro") { ms = 2800; next = () => setPhase("name"); }
-        if (phase === "name") { ms = 2600; next = () => setPhase("animation"); }
-        if (phase === "animation") { ms = 3400; next = () => { setWish(0); setPhase("wishes"); }; }
+        if (phase === "name") { ms = 2800; next = () => { setWish(0); setPhase("wishes"); }; }
         if (phase === "wishes") {
-            ms = Math.max(2400, 1000 + (wishes[wish]?.length ?? 0) * 55);
+            const words = (wishes[wish] ?? "").split(" ").length;
+            ms = Math.max(2800, 1200 + words * 450);
             next = () => (wish + 1 < wishes.length ? setWish(wish + 1) : setPhase("reveal"));
         }
+        if (!ms) return;
         const t = setTimeout(next, ms);
         return () => clearTimeout(t);
     }, [phase, wish, wishes]);
 
-    const restart = () => { setWish(0); setPhase("intro"); setRun((r) => r + 1); };
+    const replay = () => { setWish(0); setPhase("opening"); setRun((r) => r + 1); };
     const reread = () => { setWish(0); setPhase("wishes"); };
-    const showAnim = phase === "animation" || phase === "wishes" || phase === "reveal";
+    const showAnim = phase !== "gift";
+    const reveal = phase === "reveal";
 
     return (
-        <div className="relative">
-            {showAnim && <AnimationLayer key={run} animationId={card.animation} className="fixed inset-0 z-0 size-full" />}
+        <div className="fixed inset-0 z-10 flex flex-col overflow-hidden">
+            {showAnim && <AnimationLayer key={run} animationId={card.animation} className="pointer-events-none absolute inset-0 z-0 size-full" />}
 
-            <div className="relative z-10 mx-auto flex min-h-[calc(100dvh-9rem)] max-w-2xl flex-col items-center justify-center px-4 py-10 text-center">
-                <AnimatePresence mode="wait">
-                    {phase === "intro" && (
-                        <motion.p key="intro" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.9 }} className="font-display text-4xl text-white sm:text-5xl">
-                            Une petite surprise t&apos;attend…
-                        </motion.p>
-                    )}
-                    {phase === "name" && (
-                        <motion.div key="name" initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0 }} transition={{ duration: 1 }}>
-                            <p className="mb-3 text-base uppercase tracking-[0.35em] text-gold-300">Pour</p>
-                            <h1 className="text-shimmer font-display text-6xl sm:text-8xl">{recipientLabel(card.recipient)}</h1>
-                        </motion.div>
-                    )}
-                    {phase === "animation" && (
-                        <motion.p key="anim" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="animate-float text-8xl drop-shadow-[0_0_30px_rgba(242,207,102,0.8)]" aria-hidden>✨</motion.p>
-                    )}
-                    {phase === "wishes" && (
-                        <motion.p key={`w-${wish}`} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -16 }} transition={{ duration: 0.8 }} className="font-display text-3xl leading-relaxed text-white sm:text-5xl">
-                            {wishes[wish]}
-                        </motion.p>
-                    )}
-                    {phase === "reveal" && (
-                        <motion.div key="reveal" initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9 }} className="w-full">
-                            <CardView creation={card} animate={false} />
-                            <div className="mt-8 flex flex-wrap justify-center gap-3">
-                                <Button variant="outline" onClick={restart}><RotateCcw className="size-5" /> Revoir la surprise</Button>
-                                {canKeep && (
-                                    <Button variant="outline" disabled={kept} onClick={onKeep}>
-                                        {kept ? <Check className="size-5" /> : <Heart className="size-5" />}
-                                        {kept ? "Carte gardée" : "Garder la carte"}
-                                    </Button>
-                                )}
-                                <Button className={GOLD_BTN} onClick={() => setPass(true)}><Sparkles className="size-5" /> À ton tour de répandre la magie !</Button>
-                            </div>
-                            <div className="mt-4 flex justify-center gap-6 text-base text-slate-200">
-                                <button type="button" onClick={reread} className="underline-offset-4 hover:text-gold-300 hover:underline">Relire les vœux</button>
-                                <button type="button" onClick={() => setExp(true)} className="inline-flex items-center gap-1 underline-offset-4 hover:text-gold-300 hover:underline"><Download className="size-4" /> Télécharger la carte</button>
-                            </div>
-                        </motion.div>
-                    )}
-                </AnimatePresence>
+            {inApp && (
+                <button
+                    type="button"
+                    onClick={() => router.back()}
+                    aria-label="Retour"
+                    className="absolute left-3 top-[max(0.75rem,env(safe-area-inset-top))] z-20 grid size-11 place-items-center rounded-full bg-night-900/60 text-slate-200 backdrop-blur hover:text-white"
+                >
+                    <ArrowLeft className="size-5" />
+                </button>
+            )}
 
-                {phase !== "reveal" && (
-                    <button type="button" onClick={() => setPhase("reveal")} className="mt-10 text-base text-slate-300 underline-offset-4 hover:text-white hover:underline">Passer</button>
-                )}
+            <div className="relative z-10 flex min-h-0 flex-1 flex-col items-center overflow-y-auto px-4 py-6 text-center">
+                <div className="my-auto flex w-full max-w-2xl flex-col items-center">
+                    <AnimatePresence mode="wait">
+                        {(phase === "gift" || phase === "opening") && (
+                            <motion.div key="gift" exit={{ opacity: 0, scale: 1.2 }} transition={{ duration: 0.5 }} className="space-y-8">
+                                <GiftBox event={card.event} opening={phase === "opening"} onOpen={() => setPhase("opening")} />
+                                <motion.p
+                                    animate={{ opacity: phase === "gift" ? [0.6, 1, 0.6] : 0 }}
+                                    transition={{ duration: 2.4, repeat: Infinity }}
+                                    className="font-display text-2xl text-gold-200 sm:text-3xl"
+                                >
+                                    Touche le cadeau pour l&apos;ouvrir
+                                </motion.p>
+                            </motion.div>
+                        )}
+                        {phase === "intro" && (
+                            <motion.p key="intro" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.9 }} className="font-display text-4xl text-white sm:text-5xl">
+                                Une petite surprise t&apos;attend…
+                            </motion.p>
+                        )}
+                        {phase === "name" && (
+                            <motion.div key="name" initial={{ opacity: 0, scale: 0.85 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0 }} transition={{ duration: 1 }}>
+                                <p className="mb-3 text-base uppercase tracking-[0.35em] text-gold-300">Pour</p>
+                                <h1 className="text-shimmer font-display text-5xl leading-tight sm:text-8xl">{recipientLabel(card.recipient)}</h1>
+                            </motion.div>
+                        )}
+                        {phase === "wishes" && (
+                            <motion.p key={`w-${wish}`} exit={{ opacity: 0, y: -16 }} transition={{ duration: 0.6 }} className="font-display text-3xl leading-relaxed text-white sm:text-5xl">
+                                <Words text={wishes[wish] ?? ""} />
+                            </motion.p>
+                        )}
+                        {reveal && (
+                            <motion.div key="reveal" initial={{ opacity: 0, y: 30, scale: 0.94 }} animate={{ opacity: 1, y: 0, scale: 1 }} transition={{ duration: 0.9, type: "spring", bounce: 0.25 }} className="w-full max-w-md">
+                                <CardView creation={card} animate={false} />
+                            </motion.div>
+                        )}
+                    </AnimatePresence>
+                </div>
             </div>
+
+            {reveal && (
+                <motion.div
+                    initial={{ y: 40, opacity: 0 }}
+                    animate={{ y: 0, opacity: 1 }}
+                    transition={{ delay: 0.5, duration: 0.6 }}
+                    className="relative z-20 shrink-0 border-t border-white/10 bg-night-950/85 px-3 pt-3 backdrop-blur-xl pb-[max(0.75rem,env(safe-area-inset-bottom))]"
+                >
+                    <div className="mx-auto flex max-w-2xl flex-col gap-2 sm:flex-row sm:items-center sm:justify-center">
+                        <Button className={`${GOLD_BTN} w-full sm:order-2 sm:w-auto`} onClick={() => setPass(true)}>
+                            <Sparkles className="size-5" /> À ton tour de répandre la magie !
+                        </Button>
+                        <div className="flex items-center justify-center gap-2 sm:order-1">
+                            <Button variant="outline" onClick={replay} className="flex-1 sm:flex-none"><RotateCcw className="size-5" /> Revoir</Button>
+                            <Button variant="outline" size="icon" onClick={reread} aria-label="Relire les vœux" title="Relire les vœux"><BookOpen className="size-5" /></Button>
+                            {canKeep && (
+                                <Button variant="outline" size="icon" disabled={kept} onClick={onKeep} aria-label={kept ? "Carte gardée" : "Garder la carte"} title={kept ? "Carte gardée" : "Garder la carte"}>
+                                    {kept ? <Check className="size-5 text-gold-300" /> : <Heart className="size-5" />}
+                                </Button>
+                            )}
+                            <Button variant="outline" size="icon" onClick={() => setExp(true)} aria-label="Télécharger ou partager" title="Télécharger ou partager"><Download className="size-5" /></Button>
+                        </div>
+                    </div>
+                </motion.div>
+            )}
 
             <PassItOnDialog card={card} open={pass} onOpenChange={setPass} />
             <ExportDialog creation={card} open={exp} onOpenChange={setExp} record={record} />

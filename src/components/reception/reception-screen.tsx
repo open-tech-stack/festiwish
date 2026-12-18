@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import { toast } from "sonner";
 import { ImportPanel } from "@/components/reception/import-panel";
 import { ReceptionPlayer } from "@/components/reception/reception-player";
@@ -8,12 +9,14 @@ import { keepCard } from "@/features/receptions/service";
 import { creationsRepo } from "@/lib/storage/repositories/creations.repo";
 import { receptionsRepo } from "@/lib/storage/repositories/receptions.repo";
 import { storageErrorMessage } from "@/lib/storage/errors";
+import { payloadToCreation, type Payload } from "@/lib/share/payload";
+import { useIdentity } from "@/stores/identity.store";
 import type { Creation } from "@/types";
 
 type Origin = "creation" | "received" | "imported";
 type View = "loading" | "import" | "missing" | "card";
 
-export function ReceptionScreen({ creationId, receivedId }: { creationId?: string; receivedId?: string }) {
+export function ReceptionScreen({ creationId, receivedId, shared }: { creationId?: string; receivedId?: string; shared?: Payload }) {
     const [card, setCard] = useState<Creation | null>(null);
     const [origin, setOrigin] = useState<Origin>("imported");
     const [view, setView] = useState<View>("loading");
@@ -32,6 +35,7 @@ export function ReceptionScreen({ creationId, receivedId }: { creationId?: strin
             }
         };
         (async () => {
+            if (shared) return show(payloadToCreation(shared), "imported");
             if (creationId) return show(await creationsRepo.get(creationId), "creation");
             if (receivedId) return show((await receptionsRepo.get(receivedId))?.creation, "received");
             if (window.location.hash.startsWith("#d=")) return show(decodeShareLink(window.location.hash.slice(3)), "imported");
@@ -42,7 +46,7 @@ export function ReceptionScreen({ creationId, receivedId }: { creationId?: strin
         return () => {
             alive = false;
         };
-    }, [creationId, receivedId]);
+    }, [creationId, receivedId, shared]);
 
     const loaded = (c: Creation) => {
         setCard(c);
@@ -53,6 +57,9 @@ export function ReceptionScreen({ creationId, receivedId }: { creationId?: strin
 
     const keep = async () => {
         if (!card) return;
+        // Garder une carte = vouloir l'utiliser : c'est ici (et non à l'arrivée) qu'on demande l'identité.
+        const who = await useIdentity.getState().requestIdentity("Pour garder cette carte, dis-nous qui tu es.");
+        if (!who) return;
         try {
             await keepCard(card);
             setKept(true);
@@ -73,11 +80,13 @@ export function ReceptionScreen({ creationId, receivedId }: { creationId?: strin
                 kept={kept}
                 onKeep={keep}
                 record={origin === "creation"}
+                inApp={origin !== "imported"}
             />
         );
 
     return (
         <div className="mx-auto max-w-2xl space-y-6 px-4 py-16 text-center">
+            <Link href="/" className="inline-block text-sm uppercase tracking-[0.3em] text-gold-300 hover:text-gold-200">FestiWish</Link>
             <h1 className="font-display text-4xl text-gold">
                 {view === "missing" ? "Carte introuvable" : "Ouvrir une carte reçue"}
             </h1>

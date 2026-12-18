@@ -1,4 +1,6 @@
 "use client";
+import { Check } from "lucide-react";
+import { CategoryLabel } from "@/components/shared/category-icon";
 import { useState } from "react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
@@ -87,7 +89,7 @@ export function StepTemplate() {
             {open.length > 1 && (
                 <FilterChips label="Événement" value={event} onChange={(v) => { setPicked(v as EventId); setCategory(""); }} options={events.filter((e) => open.includes(e.id)).map((e) => ({ value: e.id, label: e.label }))} />
             )}
-            {current && <p className="rounded-xl bg-gold-500/10 px-4 py-2 text-sm text-gold-300">✓ Sélection actuelle : {current} ({d.event ? getEvent(d.event).label : ""})</p>}
+            {current && <p className="rounded-xl bg-gold-500/10 px-4 py-2 text-sm text-gold-300"><Check className="mr-1.5 inline size-5" />Sélection actuelle : {current} ({d.event ? getEvent(d.event).label : ""})</p>}
 
             <Tabs defaultValue="library">
                 <TabsList className="flex h-auto flex-wrap justify-start bg-night-900/70">
@@ -98,7 +100,7 @@ export function StepTemplate() {
                 </TabsList>
 
                 <TabsContent value="library" className="mt-4 space-y-4">
-                    <FilterChips label="Catégorie" value={category} onChange={setCategory} options={[{ value: "", label: "Toutes" }, ...categoriesFor(event).map((c) => ({ value: c.id, label: `${c.emoji} ${c.label}` }))]} />
+                    <FilterChips label="Catégorie" value={category} onChange={setCategory} options={[{ value: "", label: "Toutes" }, ...categoriesFor(event).map((c) => ({ value: c.id, label: <CategoryLabel id={c.id} /> }))]} />
                     <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
                         {list.map((t) => (
                             <button key={t.id} type="button" onClick={() => chooseTemplate(t)} aria-pressed={d.templateId === t.id}

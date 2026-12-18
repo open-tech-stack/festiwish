@@ -28,10 +28,21 @@ export const creationTextSchema = z.object({
 const eventEnum = z.enum(["noel", "nouvel-an"]);
 
 /** Chemin public autorisé uniquement (jamais d'URL externe ni de ".." ) */
+/**
+ * Références d'image autorisées pour une carte partagée :
+ * - un fichier du projet (/images/…, /backgrounds/…)
+ * - une photo Unsplash
+ * - une image envoyée par un utilisateur dans le store Blob de FestiWish (/uploads/…)
+ * Jamais d'URL arbitraire.
+ */
 export const libraryRefSchema = z
-    .string()
-    .regex(/^\/(images|backgrounds)\/[\w\-./]+$/, "Chemin d'image invalide")
-    .refine((s) => !s.includes(".."), "Chemin d'image invalide");
+  .string()
+  .max(300)
+  .regex(
+    /^(\/(images|backgrounds)\/[\w\-./]+|https:\/\/images\.unsplash\.com\/photo-[\w-]+\?[\w=&.%-]*|https:\/\/[a-z0-9]+\.public\.blob\.vercel-storage\.com\/uploads\/[\w\-./]+)$/,
+    "Chemin d'image invalide",
+  )
+  .refine((s) => !s.includes(".."), "Chemin d'image invalide");
 
 export const imageSchema = z.discriminatedUnion("kind", [
     z.object({ kind: z.literal("library"), ref: libraryRefSchema }),

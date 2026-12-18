@@ -40,3 +40,13 @@ src/data         JSON de la bibliothèque
 ```
 
 Notes : le projet utilise `cacheComponents` ; toute lecture de `searchParams` ou de la date doit rester sous `<Suspense>` ou dans un composant client.
+
+## Liens courts, images partagées (Vercel Blob)
+
+Les cartes partagées par lien court (`/c/<id>`) et les images personnelles envoyées sont stockées dans **Vercel Blob** (store public, variable `BLOB_READ_WRITE_TOKEN`, ajoutée automatiquement quand le store est connecté au projet).
+
+- Sans token, l'app reste fonctionnelle : le bouton « Créer un lien court » indique que c'est indisponible et le lien long (`/reception#d=…`) reste proposé.
+- **Nettoyage automatique** : quand le stockage dépasse `BLOB_MAX_MB` (700 par défaut), les plus anciens fichiers sont supprimés jusqu'à 70 % du seuil. Les fichiers de moins d'une heure ne sont jamais touchés.
+- Les envois sont limités (30 liens / 12 images par 10 min et par IP, en mémoire) : pour une vraie protection, ajoute une règle de rate limit dans le Vercel Firewall.
+- Aperçu WhatsApp : `/c/<id>` expose des balises Open Graph (« Une surprise t'attend, {prénom} ») sans révéler le message.
+- Pense à passer `forceCreationOpen` à `false` dans `src/data/configuration.json` avant la mise en production.

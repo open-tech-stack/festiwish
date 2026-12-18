@@ -1,4 +1,5 @@
 "use client";
+import { CategoryLabel } from "@/components/shared/category-icon";
 import { useState } from "react";
 import Link from "next/link";
 import {
@@ -76,7 +77,7 @@ export function TemplateDetail({ template: t }: { template: Template }) {
                     </Badge>
                     {cat && (
                         <Badge variant="outline" className="border-white/10 text-slate-300">
-                            {cat.emoji} {cat.label}
+                            <CategoryLabel id={cat.id} />
                         </Badge>
                     )}
                 </div>
