@@ -1,17 +1,12 @@
-import { Baby, Briefcase, Church, Handshake, Heart, Laugh, Rocket, Users, Wine, Tag, type LucideIcon } from "lucide-react";
+import { Heart, Laugh, PartyPopper, Tag, TreePine, type LucideIcon } from "lucide-react";
 import { categories } from "@/lib/data";
 import { cn } from "@/lib/utils";
 
 const ICONS: Record<string, LucideIcon> = {
     heart: Heart,
-    users: Users,
-    handshake: Handshake,
-    baby: Baby,
-    church: Church,
     laugh: Laugh,
-    rocket: Rocket,
-    wine: Wine,
-    briefcase: Briefcase,
+    "tree-pine": TreePine,
+    "party-popper": PartyPopper,
 };
 
 export function CategoryIcon({ name, className }: { name?: string; className?: string }) {

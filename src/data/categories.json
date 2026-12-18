@@ -2,78 +2,35 @@
   {
     "id": "amour",
     "label": "Amour",
+    "icon": "heart",
     "events": [
       "noel",
       "nouvel-an"
-    ],
-    "icon": "heart"
-  },
-  {
-    "id": "famille",
-    "label": "Famille",
-    "events": [
-      "noel",
-      "nouvel-an"
-    ],
-    "icon": "users"
-  },
-  {
-    "id": "amis",
-    "label": "Amitié",
-    "events": [
-      "noel",
-      "nouvel-an"
-    ],
-    "icon": "handshake"
-  },
-  {
-    "id": "enfants",
-    "label": "Enfants",
-    "events": [
-      "noel"
-    ],
-    "icon": "baby"
-  },
-  {
-    "id": "religieux",
-    "label": "Religieux",
-    "events": [
-      "noel"
-    ],
-    "icon": "church"
+    ]
   },
   {
     "id": "humour",
     "label": "Humour",
+    "icon": "laugh",
     "events": [
       "noel",
       "nouvel-an"
-    ],
-    "icon": "laugh"
+    ]
   },
   {
-    "id": "motivation",
-    "label": "Motivation",
+    "id": "noel",
+    "label": "Noël",
+    "icon": "tree-pine",
     "events": [
-      "nouvel-an"
-    ],
-    "icon": "rocket"
+      "noel"
+    ]
   },
   {
-    "id": "elegant",
-    "label": "Élégant",
+    "id": "nouvel-an",
+    "label": "Nouvel An",
+    "icon": "party-popper",
     "events": [
       "nouvel-an"
-    ],
-    "icon": "wine"
-  },
-  {
-    "id": "professionnel",
-    "label": "Professionnel",
-    "events": [
-      "noel",
-      "nouvel-an"
-    ],
-    "icon": "briefcase"
+    ]
   }
 ]

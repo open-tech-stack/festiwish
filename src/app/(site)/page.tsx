@@ -1,25 +1,12 @@
 import { Hero } from "@/components/home/hero";
-import { EventCountdown } from "@/components/home/event-countdown";
 import { Universes } from "@/components/home/universes";
-import { HowItWorks } from "@/components/home/how-it-works";
-import { FeaturedTemplates } from "@/components/home/featured-templates";
-import { CategoriesStrip } from "@/components/home/categories-strip";
-import { Features } from "@/components/home/features";
-import { Faq } from "@/components/home/faq";
-import { FinalCta } from "@/components/home/final-cta";
 
+/** Accueil volontairement sobre : tout tient sur un seul écran. */
 export default function Home() {
   return (
-    <>
+    <div className="flex flex-1 flex-col justify-center py-4">
       <Hero />
-      <EventCountdown />
       <Universes />
-      <HowItWorks />
-      <FeaturedTemplates />
-      <CategoriesStrip />
-      <Features />
-      <Faq />
-      <FinalCta />
-    </>
+    </div>
   );
 }

@@ -1,7 +1,8 @@
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Sparkles, Snowflake, PartyPopper, Compass, Inbox, Heart, Plus } from "lucide-react";
+import { Logo } from "@/components/layout/logo";
+import { Snowflake, PartyPopper, Compass, Inbox, Heart, Plus } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
 import { GOLD_BTN } from "@/lib/constants/ui";
 import { cn } from "@/lib/utils";
@@ -22,12 +23,9 @@ export function Header() {
             <nav className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-3 gap-y-2 px-4 py-3">
                 <Link
                     href="/"
-                    className="group order-1 flex items-center gap-3 font-display text-2xl text-gold-soft transition-opacity hover:opacity-90"
+                    className="order-1 transition-opacity hover:opacity-90"
                 >
-                    <span className="animate-glow relative grid size-11 place-items-center rounded-xl bg-linear-to-br from-gold-300 to-gold-500 text-night-950 transition-transform group-hover:scale-110 group-hover:rotate-6">
-                        <Sparkles className="size-6" />
-                    </span>
-                    FestiWish
+                    <Logo />
                 </Link>
 
                 <ul className="order-3 flex w-full items-center justify-between gap-1 text-base sm:order-2 sm:w-auto sm:justify-start sm:gap-1.5">

@@ -5,6 +5,7 @@ import templatesJson from "@/data/templates.json";
 import messagesJson from "@/data/messages.json";
 import poemsJson from "@/data/poems.json";
 import animationsJson from "@/data/animations.json";
+import mediaJson from "@/data/media.json";
 import { textLimits } from "@/lib/validations/schemas";
 import type { EventId, Template } from "@/types";
 
@@ -102,4 +103,12 @@ export function textsFor(event: EventId, category?: string): LibraryText[] {
         ...poems.filter((p) => p.event === event).map((p) => ({ id: p.id, type: "Poème" as const, title: p.title, category: p.category, text: p.text })),
     ];
     return all.sort((a, b) => Number(b.category === category) - Number(a.category === category));
+}
+
+/** Médiathèque locale (public/images/<dossier>) : dossiers par catégorie + ratio largeur/hauteur de chaque image. */
+export const media = mediaJson as { folders: Record<string, string[]>; ratios: Record<string, number> };
+export const imageRatio = (ref: string): number | null => media.ratios[ref] ?? null;
+/** Images proposées pour un événement : amour, humour + le dossier de l'événement. */
+export function imagesForEvent(event: EventId): { id: string; refs: string[] }[] {
+    return ["amour", "humour", event].map((id) => ({ id, refs: media.folders[id] ?? [] }));
 }

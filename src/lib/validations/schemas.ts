@@ -39,7 +39,7 @@ export const libraryRefSchema = z
   .string()
   .max(300)
   .regex(
-    /^(\/(images|backgrounds)\/[\w\-./]+|https:\/\/images\.unsplash\.com\/photo-[\w-]+\?[\w=&.%-]*|https:\/\/[a-z0-9]+\.public\.blob\.vercel-storage\.com\/uploads\/[\w\-./]+)$/,
+    /^(\/(images|backgrounds|animations)\/[\w\-./]+|https:\/\/images\.unsplash\.com\/photo-[\w-]+\?[\w=&.%-]*|https:\/\/[a-z0-9]+\.public\.blob\.vercel-storage\.com\/uploads\/[\w\-./]+)$/,
     "Chemin d'image invalide",
   )
   .refine((s) => !s.includes(".."), "Chemin d'image invalide");

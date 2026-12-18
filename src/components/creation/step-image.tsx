@@ -8,7 +8,7 @@ import { CardImage } from "@/components/shared/card-image";
 import { releaseImage } from "@/features/creations/image-io";
 import { imagesRepo } from "@/lib/storage/repositories/images.repo";
 import { storageErrorMessage } from "@/lib/storage/errors";
-import { getTemplate, templates } from "@/lib/data";
+import { categories, getTemplate, imagesForEvent } from "@/lib/data";
 import { validateImage } from "@/lib/utils/image-validation";
 import { newId } from "@/lib/utils/id";
 import { useDraft } from "@/stores/creation-draft.store";
@@ -20,7 +20,8 @@ export function StepImage() {
     const inputRef = useRef<HTMLInputElement>(null);
     const [busy, setBusy] = useState(false);
     const original = d.templateId ? getTemplate(d.templateId)?.image : undefined;
-    const library = useMemo(() => Array.from(new Set(templates.filter((t) => t.event === d.event).map((t) => t.image))), [d.event]);
+    const groups = useMemo(() => (d.event ? imagesForEvent(d.event) : []), [d.event]);
+    const [folder, setFolder] = useState(0);
 
     const pickLibrary = async (ref: string) => {
         const old = d.image;
@@ -60,7 +61,7 @@ export function StepImage() {
                 <p className="text-sm text-slate-400">Garde l&apos;original, choisis dans la bibliothèque ou importe une photo de ton appareil.</p>
             </header>
 
-            <CardImage image={d.image} event={d.event} alt="Image sélectionnée" className="aspect-[4/3] w-full max-w-md rounded-2xl border border-gold-400/30" />
+            <CardImage image={d.image} event={d.event} alt="Image sélectionnée" contain className="aspect-[4/3] w-full max-w-md rounded-2xl border border-gold-400/30" />
 
             <Tabs defaultValue={d.image?.kind === "upload" ? "upload" : original ? "original" : "library"}>
                 <TabsList className="bg-night-900/70">
@@ -75,9 +76,17 @@ export function StepImage() {
                     </TabsContent>
                 )}
 
-                <TabsContent value="library" className="mt-4">
-                    <div className="grid grid-cols-3 gap-3 sm:grid-cols-4">
-                        {library.map((ref) => (
+                <TabsContent value="library" className="mt-4 space-y-3">
+                    <div className="flex flex-wrap gap-2">
+                        {groups.map((g, i) => (
+                            <button key={g.id} type="button" aria-pressed={folder === i} onClick={() => setFolder(i)}
+                                className={cn("rounded-full border px-4 py-1.5 text-base", folder === i ? "border-gold-400 bg-gold-500/20 text-gold-200" : "border-white/10 text-slate-300")}>
+                                {categories.find((c) => c.id === g.id)?.label ?? g.id} <span className="text-slate-400">({g.refs.length})</span>
+                            </button>
+                        ))}
+                    </div>
+                    <div className="grid max-h-[28rem] grid-cols-3 gap-2 overflow-y-auto pr-1 sm:grid-cols-4 md:grid-cols-5">
+                        {(groups[folder]?.refs ?? []).map((ref) => (
                             <button key={ref} type="button" onClick={() => pickLibrary(ref)} aria-label="Choisir cette image"
                                 className={cn("overflow-hidden rounded-xl", d.image?.ref === ref && "ring-2 ring-gold-400")}>
                                 <CardImage image={{ kind: "library", ref }} event={d.event!} alt="" className="aspect-square w-full" />

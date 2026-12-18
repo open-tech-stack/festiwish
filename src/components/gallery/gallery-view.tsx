@@ -1,7 +1,8 @@
 "use client";
 import { CategoryLabel } from "@/components/shared/category-icon";
-import { useMemo, useState } from "react";
-import { SlidersHorizontal, Sparkles } from "lucide-react";
+import { useMemo, useState, useSyncExternalStore } from "react";
+import { ChevronDown, SlidersHorizontal, Sparkles } from "lucide-react";
+import { cn } from "@/lib/utils";
 import { FilterChips } from "@/components/gallery/filter-chips";
 import { SearchBar } from "@/components/gallery/search-bar";
 import { SurpriseButton } from "@/components/gallery/surprise-button";
@@ -26,6 +27,19 @@ export function GalleryView({ event }: { event?: EventId }) {
         [active, category, style, kind, q],
     );
 
+    const isDesktop = useSyncExternalStore(
+        (cb) => {
+            const m = window.matchMedia("(min-width: 768px)");
+            m.addEventListener("change", cb);
+            return () => m.removeEventListener("change", cb);
+        },
+        () => window.matchMedia("(min-width: 768px)").matches,
+        () => false,
+    );
+    const [userOpen, setUserOpen] = useState<boolean | null>(null);
+    const filtersOpen = userOpen ?? isDesktop;
+    const activeCount = [ev && !event ? ev : "", category, style, kind].filter(Boolean).length;
+
     const changeEvent = (v: string) => {
         setEv(v);
         setCategory("");
@@ -39,11 +53,20 @@ export function GalleryView({ event }: { event?: EventId }) {
                 <SurpriseButton event={active} />
             </div>
 
-            <div className="glass-strong space-y-4 rounded-2xl p-5">
-                <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-gold-300">
-                    <SlidersHorizontal className="size-4" />
+            <div className="glass-strong rounded-2xl">
+                <button
+                    type="button"
+                    onClick={() => setUserOpen(!filtersOpen)}
+                    aria-expanded={filtersOpen}
+                    aria-controls="filters-panel"
+                    className="flex w-full items-center gap-2 p-4 text-left text-sm font-semibold uppercase tracking-wider text-gold-300 sm:p-5"
+                >
+                    <SlidersHorizontal className="size-5" />
                     Affiner la sélection
-                </div>
+                    {activeCount > 0 && <span className="grid size-6 place-items-center rounded-full bg-gold-500 text-xs text-night-950">{activeCount}</span>}
+                    <ChevronDown className={cn("ml-auto size-5 transition-transform duration-300", filtersOpen && "rotate-180")} />
+                </button>
+                <div id="filters-panel" hidden={!filtersOpen} className="space-y-4 px-4 pb-5 sm:px-5">
 
                 {!event && (
                     <FilterChips
@@ -87,6 +110,7 @@ export function GalleryView({ event }: { event?: EventId }) {
                         { value: "poeme", label: "Poèmes" },
                     ]}
                 />
+                </div>
             </div>
 
             <div className="flex items-center gap-2 text-sm text-slate-400" aria-live="polite">

@@ -9,7 +9,7 @@ export function SearchBar({ value, onChange }: { value: string; onChange: (v: st
             <Input
                 value={value}
                 onChange={(e) => onChange(e.target.value)}
-                placeholder="Rechercher un mot-clé (famille, amour, humour…)"
+                placeholder="Rechercher un mot-clé (amour, humour, bonne année…)"
                 aria-label="Rechercher un modèle"
                 className="bg-night-900/60 pl-9 pr-9 transition focus-visible:border-gold-400/50 focus-visible:ring-gold-400/20"
             />

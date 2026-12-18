@@ -1,74 +1,698 @@
 [
-    {
-        "id": "msg-001",
-        "event": "noel",
-        "category": "famille",
-        "text": "Joyeux Noël à toute la famille ! Que cette fête nous rassemble autour de l'essentiel : l'amour, le partage et la joie d'être ensemble."
-    },
-    {
-        "id": "msg-002",
-        "event": "noel",
-        "category": "amis",
-        "text": "Un grand merci pour ton amitié. Je te souhaite un Noël rempli de rires, de lumière et de moments simples qui font du bien."
-    },
-    {
-        "id": "msg-003",
-        "event": "noel",
-        "category": "amour",
-        "text": "Avec toi, chaque jour est une fête. Joyeux Noël, mon cœur : tu es mon plus beau cadeau."
-    },
-    {
-        "id": "msg-004",
-        "event": "noel",
-        "category": "professionnel",
-        "text": "Je vous souhaite un Noël paisible et de belles fêtes auprès de vos proches. Merci pour cette collaboration."
-    },
-    {
-        "id": "msg-005",
-        "event": "noel",
-        "category": "humour",
-        "text": "Je te souhaite un Noël sans guirlande emmêlée, sans cadeau en double et avec beaucoup de chocolat !"
-    },
-    {
-        "id": "msg-006",
-        "event": "noel",
-        "category": "religieux",
-        "text": "Que la lumière de Noël éclaire ton chemin et que la paix du Seigneur remplisse ton cœur et ta maison."
-    },
-    {
-        "id": "msg-007",
-        "event": "noel",
-        "category": "enfants",
-        "text": "Joyeux Noël, petit champion ! Que le Père Noël t'apporte des surprises, des rires et beaucoup de câlins."
-    },
-    {
-        "id": "msg-008",
-        "event": "nouvel-an",
-        "category": "motivation",
-        "text": "Cette année, vois grand, agis avec courage et crois en toi : tout est possible. Bonne année !"
-    },
-    {
-        "id": "msg-009",
-        "event": "nouvel-an",
-        "category": "famille",
-        "text": "Que la nouvelle année nous garde unis, en bonne santé et pleins de projets à partager. Bonne année, ma famille !"
-    },
-    {
-        "id": "msg-010",
-        "event": "nouvel-an",
-        "category": "amis",
-        "text": "Merci d'avoir fait de l'année qui s'achève un joli souvenir. Que la prochaine soit encore plus belle. Bonne année !"
-    },
-    {
-        "id": "msg-011",
-        "event": "nouvel-an",
-        "category": "professionnel",
-        "text": "Que cette nouvelle année soit synonyme de réussite, de belles opportunités et de projets accomplis. Meilleurs vœux !"
-    },
-    {
-        "id": "msg-012",
-        "event": "nouvel-an",
-        "category": "humour",
-        "text": "Bonne année ! Que tes bonnes résolutions durent au moins jusqu'au 2 janvier."
-    }
+  {
+    "id": "msg-noel-amour-01",
+    "event": "noel",
+    "category": "amour",
+    "text": "Sous le sapin, il y a des cadeaux. Mais le plus beau, c'est toi. Joyeux Noël, mon amour."
+  },
+  {
+    "id": "msg-noel-amour-02",
+    "event": "noel",
+    "category": "amour",
+    "text": "Avec toi, chaque jour a un goût de Noël : de la lumière, de la chaleur et de la tendresse. Joyeux Noël à celui ou celle qui illumine ma vie."
+  },
+  {
+    "id": "msg-noel-amour-04",
+    "event": "noel",
+    "category": "amour",
+    "text": "J'ai écrit au Père Noël. Ma liste était courte : te garder près de moi, tout simplement. Joyeux Noël, mon cœur."
+  },
+  {
+    "id": "msg-noel-amour-06",
+    "event": "noel",
+    "category": "amour",
+    "text": "Peu importe la table, le menu ou les décorations : un Noël avec toi est toujours parfait. Je t'aime."
+  },
+  {
+    "id": "msg-noel-amour-07",
+    "event": "noel",
+    "category": "amour",
+    "text": "Les guirlandes sont jolies, mais rien ne brille autant que tes yeux quand tu ris. Joyeux Noël, ma douceur."
+  },
+  {
+    "id": "msg-noel-amour-09",
+    "event": "noel",
+    "category": "amour",
+    "text": "Merci d'être là, de me comprendre sans un mot et de rendre mes hivers si chauds. Joyeux Noël, je t'aime."
+  },
+  {
+    "id": "msg-noel-amour-10",
+    "event": "noel",
+    "category": "amour",
+    "text": "Mon vœu pour Noël ? Que le temps ralentisse pour que je puisse te regarder encore plus longtemps."
+  },
+  {
+    "id": "msg-noel-amour-12",
+    "event": "noel",
+    "category": "amour",
+    "text": "Un chocolat chaud, un plaid, et toi à mes côtés : la recette secrète de mon bonheur. Joyeux Noël !"
+  },
+  {
+    "id": "msg-noel-amour-13",
+    "event": "noel",
+    "category": "amour",
+    "text": "Les années passent, les Noëls se succèdent, et mon amour pour toi ne cesse de grandir. Joyeux Noël, mon amour."
+  },
+  {
+    "id": "msg-noel-amour-15",
+    "event": "noel",
+    "category": "amour",
+    "text": "Tu es ma magie de Noël : celle qui fait battre mon cœur plus fort quand tout s'illumine. Je t'aime, tout simplement."
+  },
+  {
+    "id": "msg-noel-amour-16",
+    "event": "noel",
+    "category": "amour",
+    "text": "Je te souhaite un Noël rempli de baisers, de câlins et de rires partagés. Que cette fête nous rapproche encore."
+  },
+  {
+    "id": "msg-noel-amour-17",
+    "event": "noel",
+    "category": "amour",
+    "text": "Même loin de toi, mon cœur est à tes côtés ce soir. La distance n'est rien face à ce que nous partageons. Joyeux Noël, mon amour."
+  },
+  {
+    "id": "msg-noel-amour-19",
+    "event": "noel",
+    "category": "amour",
+    "text": "Pas de paquet, pas de ruban : mon cadeau, c'est mon cœur, qui t'appartient depuis le premier jour. Joyeux Noël."
+  },
+  {
+    "id": "msg-noel-amour-20",
+    "event": "noel",
+    "category": "amour",
+    "text": "Tu es ma maison, mon refuge, ma famille. Que ce Noël te le rappelle : je suis tellement heureux ou heureuse de t'avoir."
+  },
+  {
+    "id": "msg-noel-amour-21",
+    "event": "noel",
+    "category": "amour",
+    "text": "À Noël, je te fais une promesse : te faire sourire chaque jour de l'année qui vient. Je t'aime."
+  },
+  {
+    "id": "msg-noel-amour-23",
+    "event": "noel",
+    "category": "amour",
+    "text": "Joyeux Noël à la personne qui fait de chaque instant un souvenir précieux. Merci d'être toi."
+  },
+  {
+    "id": "msg-noel-amour-24",
+    "event": "noel",
+    "category": "amour",
+    "text": "Où que tu sois ce soir, regarde le ciel : nous sommes sous la même étoile. Je pense à toi de tout mon cœur."
+  },
+  {
+    "id": "msg-noel-humour-01",
+    "event": "noel",
+    "category": "humour",
+    "text": "Le Père Noël m'a dit qu'il est jaloux de ta liste de cadeaux. Joyeux Noël, et pense à lui laisser des cookies !"
+  },
+  {
+    "id": "msg-noel-humour-02",
+    "event": "noel",
+    "category": "humour",
+    "text": "Joyeux Noël ! Le régime commence le 2 janvier. Enfin, peut-être le 3. Disons après l'Épiphanie."
+  },
+  {
+    "id": "msg-noel-humour-03",
+    "event": "noel",
+    "category": "humour",
+    "text": "Joyeux Noël ! Que ton pull de Noël soit aussi moche que ta joie est grande."
+  },
+  {
+    "id": "msg-noel-humour-04",
+    "event": "noel",
+    "category": "humour",
+    "text": "Que ta dinde soit dorée, ton sapin droit et ta belle-famille patiente. Joyeux Noël !"
+  },
+  {
+    "id": "msg-noel-humour-06",
+    "event": "noel",
+    "category": "humour",
+    "text": "Les rennes sont en grève, le traîneau est en panne. Mais mes vœux, eux, arrivent à l'heure : joyeux Noël !"
+  },
+  {
+    "id": "msg-noel-humour-07",
+    "event": "noel",
+    "category": "humour",
+    "text": "On sait que les calories de Noël ne comptent pas. Servez-vous donc deux fois de bûche. Joyeux Noël !"
+  },
+  {
+    "id": "msg-noel-humour-09",
+    "event": "noel",
+    "category": "humour",
+    "text": "J'ai emballé tes cadeaux moi-même. Tu verras, c'est un chef-d'œuvre. Pardon pour le scotch."
+  },
+  {
+    "id": "msg-noel-humour-10",
+    "event": "noel",
+    "category": "humour",
+    "text": "Notre sapin penche, mais notre bonne humeur reste debout. Joyeux Noël à toi et à tous les tiens !"
+  },
+  {
+    "id": "msg-noel-humour-11",
+    "event": "noel",
+    "category": "humour",
+    "text": "Joyeux Noël ! Si tu as été sage : félicitations. Sinon : on ne dira rien au Père Noël."
+  },
+  {
+    "id": "msg-noel-humour-13",
+    "event": "noel",
+    "category": "humour",
+    "text": "Cette année encore, tu auras droit à des chaussettes. Le Père Noël a de la suite dans les idées. Joyeux Noël !"
+  },
+  {
+    "id": "msg-noel-humour-14",
+    "event": "noel",
+    "category": "humour",
+    "text": "Mon sapin est connecté, mais ma famille, elle, n'a jamais le réseau. Joyeux Noël quand même !"
+  },
+  {
+    "id": "msg-noel-humour-15",
+    "event": "noel",
+    "category": "humour",
+    "text": "La vraie question de Noël : une bûche chocolat ou une bûche vanille ? Réponse : les deux."
+  },
+  {
+    "id": "msg-noel-humour-17",
+    "event": "noel",
+    "category": "humour",
+    "text": "Mission Noël : acheter les cadeaux la veille, faire croire qu'on y a pensé depuis septembre. Joyeux Noël !"
+  },
+  {
+    "id": "msg-noel-humour-18",
+    "event": "noel",
+    "category": "humour",
+    "text": "Si le chocolat de l'avent a mystérieusement disparu, je précise que ce n'est pas moi. Joyeux Noël !"
+  },
+  {
+    "id": "msg-noel-humour-19",
+    "event": "noel",
+    "category": "humour",
+    "text": "Joyeux Noël ! Le bonnet du Père Noël te va si bien. Dommage qu'il soit sur ma tête."
+  },
+  {
+    "id": "msg-noel-humour-20",
+    "event": "noel",
+    "category": "humour",
+    "text": "Je te souhaite un Noël sans dispute pour la dernière part de bûche. Ou alors, avec un arbitre."
+  },
+  {
+    "id": "msg-noel-humour-22",
+    "event": "noel",
+    "category": "humour",
+    "text": "Pour Noël, j'ai tout prévu. Sauf le plus important : les piles. Joyeux Noël !"
+  },
+  {
+    "id": "msg-noel-humour-23",
+    "event": "noel",
+    "category": "humour",
+    "text": "Mon cadeau préféré cette année : le mot de passe du wifi de ta belle-famille. Joyeux Noël !"
+  },
+  {
+    "id": "msg-noel-noel-01",
+    "event": "noel",
+    "category": "noel",
+    "text": "Joyeux Noël à toute la famille ! Que cette fête nous rassemble autour de l'essentiel : l'amour, le partage et la joie d'être ensemble."
+  },
+  {
+    "id": "msg-noel-noel-02",
+    "event": "noel",
+    "category": "noel",
+    "text": "Un grand merci pour ton amitié. Je te souhaite un Noël rempli de rires, de lumière et de moments simples qui font du bien."
+  },
+  {
+    "id": "msg-noel-noel-03",
+    "event": "noel",
+    "category": "noel",
+    "text": "Que la magie de Noël remplisse ton cœur de bonheur, de paix et de belles surprises. Joyeux Noël !"
+  },
+  {
+    "id": "msg-noel-noel-05",
+    "event": "noel",
+    "category": "noel",
+    "text": "En cette nuit sainte, que la paix descende sur ta maison et que l'espérance éclaire ton chemin. Joyeux Noël !"
+  },
+  {
+    "id": "msg-noel-noel-07",
+    "event": "noel",
+    "category": "noel",
+    "text": "Que les yeux des enfants brillent comme les guirlandes ! Joyeux Noël à tous les petits et à ceux qui le sont restés."
+  },
+  {
+    "id": "msg-noel-noel-09",
+    "event": "noel",
+    "category": "noel",
+    "text": "En cette fête de Noël, je voulais simplement te dire merci. Pour ta présence, ton soutien et ta bienveillance."
+  },
+  {
+    "id": "msg-noel-noel-10",
+    "event": "noel",
+    "category": "noel",
+    "text": "Que Noël t'apporte la santé, la joie et la sérénité. Que chaque jour de l'année ressemble à un jour de fête."
+  },
+  {
+    "id": "msg-noel-noel-11",
+    "event": "noel",
+    "category": "noel",
+    "text": "Que ton réveillon soit rempli de lumière, de bons plats et de rires partagés. Joyeux Noël, profite de chaque instant !"
+  },
+  {
+    "id": "msg-noel-noel-12",
+    "event": "noel",
+    "category": "noel",
+    "text": "Que l'enfant de la crèche apporte à ta maison la paix, la tendresse et la bénédiction. Joyeux et saint Noël !"
+  },
+  {
+    "id": "msg-noel-noel-14",
+    "event": "noel",
+    "category": "noel",
+    "text": "Je pense à toi en cette période de fêtes. Que Noël soit doux, lumineux et plein de petites joies."
+  },
+  {
+    "id": "msg-noel-noel-16",
+    "event": "noel",
+    "category": "noel",
+    "text": "Joyeux Noël à toute l'équipe ! Merci pour cette belle année de collaboration. Reposez-vous bien, vous l'avez mérité."
+  },
+  {
+    "id": "msg-noel-noel-17",
+    "event": "noel",
+    "category": "noel",
+    "text": "Joyeux Noël, cher voisin ! Merci pour ta gentillesse tout au long de l'année. Que ces fêtes soient douces pour toi."
+  },
+  {
+    "id": "msg-noel-noel-18",
+    "event": "noel",
+    "category": "noel",
+    "text": "Je te souhaite un Noël fait de petits bonheurs : un plat chaud, un rire, une étreinte, une étoile dans le ciel."
+  },
+  {
+    "id": "msg-noel-noel-19",
+    "event": "noel",
+    "category": "noel",
+    "text": "Même si nous sommes loin, mon cœur est avec toi ce Noël. Je t'envoie toute ma tendresse et mes meilleurs vœux."
+  },
+  {
+    "id": "msg-noel-noel-21",
+    "event": "noel",
+    "category": "noel",
+    "text": "Noël, c'est la fête de ceux qu'on aime. Alors je te souhaite d'être entouré(e) de tous ceux qui comptent."
+  },
+  {
+    "id": "msg-noel-noel-22",
+    "event": "noel",
+    "category": "noel",
+    "text": "Le plus beau cadeau, c'est un sourire sincère. Je t'en offre un, avec tous mes vœux de Noël !"
+  },
+  {
+    "id": "msg-noel-noel-24",
+    "event": "noel",
+    "category": "noel",
+    "text": "À toi, à ta famille, à tous ceux que tu aimes : joyeux Noël et que cette fête soit pleine de lumière !"
+  },
+  {
+    "id": "msg-noel-noel-25",
+    "event": "noel",
+    "category": "noel",
+    "text": "Que Noël soit le début d'un temps de douceur, et que la joie de ce jour dure bien après les décorations."
+  },
+  {
+    "id": "msg-noel-noel-26",
+    "event": "noel",
+    "category": "noel",
+    "text": "À Noël, on s'arrête et on dit merci. Merci pour cette année, pour ces rencontres, pour ces moments. Joyeux Noël !"
+  },
+  {
+    "id": "msg-noel-noel-27",
+    "event": "noel",
+    "category": "noel",
+    "text": "Que Dieu bénisse ta famille, ta maison et tes projets. Joyeux Noël rempli de grâce et de paix."
+  },
+  {
+    "id": "msg-nouvel-an-amour-01",
+    "event": "nouvel-an",
+    "category": "amour",
+    "text": "Avec toi, chaque année est la plus belle de toutes. Bonne année, mon amour, que cette année nous réserve encore plus de bonheur."
+  },
+  {
+    "id": "msg-nouvel-an-amour-02",
+    "event": "nouvel-an",
+    "category": "amour",
+    "text": "Une nouvelle année, une page blanche à écrire ensemble. Je t'aime et je veux tous mes chapitres avec toi. Bonne année !"
+  },
+  {
+    "id": "msg-nouvel-an-amour-04",
+    "event": "nouvel-an",
+    "category": "amour",
+    "text": "Mes résolutions pour cette année ? T'aimer mieux, te faire rire plus et te serrer dans mes bras plus souvent."
+  },
+  {
+    "id": "msg-nouvel-an-amour-05",
+    "event": "nouvel-an",
+    "category": "amour",
+    "text": "10, 9, 8… à zéro, un seul vœu : t'avoir à mes côtés toute l'année. Bonne année, mon cœur !"
+  },
+  {
+    "id": "msg-nouvel-an-amour-07",
+    "event": "nouvel-an",
+    "category": "amour",
+    "text": "L'an passé, c'était toi et moi. Cette année aussi. Et l'année d'après encore. Bonne année, mon amour."
+  },
+  {
+    "id": "msg-nouvel-an-amour-08",
+    "event": "nouvel-an",
+    "category": "amour",
+    "text": "Je lève mon verre à nous, à tout ce que nous avons traversé, et à tout ce qui nous attend. Bonne année !"
+  },
+  {
+    "id": "msg-nouvel-an-amour-09",
+    "event": "nouvel-an",
+    "category": "amour",
+    "text": "Mon cadeau de nouvelle année : une promesse. Celle de rester près de toi, quoi qu'il arrive."
+  },
+  {
+    "id": "msg-nouvel-an-amour-10",
+    "event": "nouvel-an",
+    "category": "amour",
+    "text": "À minuit, la tradition veut qu'on s'embrasse. Alors je t'en envoie mille pour bien commencer l'année !"
+  },
+  {
+    "id": "msg-nouvel-an-amour-12",
+    "event": "nouvel-an",
+    "category": "amour",
+    "text": "Mon vœu le plus cher pour cette nouvelle année : qu'elle soit aussi belle que ton sourire."
+  },
+  {
+    "id": "msg-nouvel-an-amour-13",
+    "event": "nouvel-an",
+    "category": "amour",
+    "text": "À celui ou celle qui complète ma vie : que cette année t'apporte autant de bonheur que tu m'en donnes. Bonne année !"
+  },
+  {
+    "id": "msg-nouvel-an-amour-15",
+    "event": "nouvel-an",
+    "category": "amour",
+    "text": "Un an de plus à tes côtés, et je suis encore plus amoureux ou amoureuse. Bonne année, mon cœur."
+  },
+  {
+    "id": "msg-nouvel-an-amour-16",
+    "event": "nouvel-an",
+    "category": "amour",
+    "text": "Pas besoin de résolutions : je t'aime déjà de tout mon cœur. Je te souhaite simplement une année magique."
+  },
+  {
+    "id": "msg-nouvel-an-amour-17",
+    "event": "nouvel-an",
+    "category": "amour",
+    "text": "Que cette année nous fasse danser, rire et rêver. Je veux toutes mes soirées de réveillon avec toi."
+  },
+  {
+    "id": "msg-nouvel-an-amour-19",
+    "event": "nouvel-an",
+    "category": "amour",
+    "text": "Merci pour tous les moments partagés cette année. Je suis impatient ou impatiente de vivre la prochaine avec toi."
+  },
+  {
+    "id": "msg-nouvel-an-amour-20",
+    "event": "nouvel-an",
+    "category": "amour",
+    "text": "Commencer l'année avec toi, c'est commencer l'année par le meilleur. Bonne année, ma vie."
+  },
+  {
+    "id": "msg-nouvel-an-amour-21",
+    "event": "nouvel-an",
+    "category": "amour",
+    "text": "Chaque année, je t'aime un peu plus. Alors imagine ce que sera celle-ci. Bonne année, mon amour."
+  },
+  {
+    "id": "msg-nouvel-an-amour-23",
+    "event": "nouvel-an",
+    "category": "amour",
+    "text": "Une nouvelle année, de nouveaux rêves, et toi à mes côtés. Que demander de plus ? Bonne année !"
+  },
+  {
+    "id": "msg-nouvel-an-amour-24",
+    "event": "nouvel-an",
+    "category": "amour",
+    "text": "Que cette année voie naître nos plus beaux projets, nos plus beaux voyages et nos plus beaux souvenirs."
+  },
+  {
+    "id": "msg-nouvel-an-humour-01",
+    "event": "nouvel-an",
+    "category": "humour",
+    "text": "Bonne année ! Ma résolution : ne plus rien promettre. Ça, c'est déjà tenu."
+  },
+  {
+    "id": "msg-nouvel-an-humour-02",
+    "event": "nouvel-an",
+    "category": "humour",
+    "text": "Bonne année ! Mon abonnement à la salle de sport est prêt. Reste à savoir où elle se trouve."
+  },
+  {
+    "id": "msg-nouvel-an-humour-03",
+    "event": "nouvel-an",
+    "category": "humour",
+    "text": "Bonne année ! Le régime commence demain. Enfin, après-demain. Disons lundi. Le prochain."
+  },
+  {
+    "id": "msg-nouvel-an-humour-05",
+    "event": "nouvel-an",
+    "category": "humour",
+    "text": "Je voulais te souhaiter la bonne année à minuit pile. J'ai fait 3 minutes de retard. Bonne année quand même !"
+  },
+  {
+    "id": "msg-nouvel-an-humour-06",
+    "event": "nouvel-an",
+    "category": "humour",
+    "text": "Nouvel agenda, nouvelles ambitions. Rendez-vous dans un mois pour voir ce qu'il en reste. Bonne année !"
+  },
+  {
+    "id": "msg-nouvel-an-humour-07",
+    "event": "nouvel-an",
+    "category": "humour",
+    "text": "Bonne année ! On a mangé, on a bu, on a ri. Il est temps de recommencer."
+  },
+  {
+    "id": "msg-nouvel-an-humour-09",
+    "event": "nouvel-an",
+    "category": "humour",
+    "text": "Mon vœu pour cette année : que mon salaire monte aussi vite que mes factures. On y croit !"
+  },
+  {
+    "id": "msg-nouvel-an-humour-10",
+    "event": "nouvel-an",
+    "category": "humour",
+    "text": "Bilan de l'année : beaucoup de rires, un peu de larmes, trop de séries. Bonne année !"
+  },
+  {
+    "id": "msg-nouvel-an-humour-11",
+    "event": "nouvel-an",
+    "category": "humour",
+    "text": "Que le champagne coule à flots et que la migraine du lendemain soit légère. Bonne année !"
+  },
+  {
+    "id": "msg-nouvel-an-humour-12",
+    "event": "nouvel-an",
+    "category": "humour",
+    "text": "Nouvelle année, nouveau réveil. Et pourtant, le même bouton « snooze ». Bonne année !"
+  },
+  {
+    "id": "msg-nouvel-an-humour-13",
+    "event": "nouvel-an",
+    "category": "humour",
+    "text": "Cette année, je te promets d'arriver à l'heure à nos rendez-vous. Bon, au moins une fois. Bonne année !"
+  },
+  {
+    "id": "msg-nouvel-an-humour-15",
+    "event": "nouvel-an",
+    "category": "humour",
+    "text": "Bonne année ! Que les confettis de la fête nous rappellent que tout est toujours à retrouver sous le canapé."
+  },
+  {
+    "id": "msg-nouvel-an-humour-16",
+    "event": "nouvel-an",
+    "category": "humour",
+    "text": "Un an de plus, une ride en plus, mais toujours cette même bonne humeur. Bonne année, belle personne !"
+  },
+  {
+    "id": "msg-nouvel-an-humour-17",
+    "event": "nouvel-an",
+    "category": "humour",
+    "text": "Alerte : la salle de sport sera pleine jusqu'en février. Je te souhaite une bonne année et de la patience."
+  },
+  {
+    "id": "msg-nouvel-an-humour-18",
+    "event": "nouvel-an",
+    "category": "humour",
+    "text": "Pas de panique : si ça ne marche pas cette année, il reste toujours la prochaine. Bonne année !"
+  },
+  {
+    "id": "msg-nouvel-an-humour-20",
+    "event": "nouvel-an",
+    "category": "humour",
+    "text": "Bonne année ! Que cette année soit bonne, mais pas trop non plus : j'ai déjà du mal à tout assumer."
+  },
+  {
+    "id": "msg-nouvel-an-humour-21",
+    "event": "nouvel-an",
+    "category": "humour",
+    "text": "À minuit pile, mon cœur s'est mis à compter. Mon compte en banque aussi. Bonne année !"
+  },
+  {
+    "id": "msg-nouvel-an-humour-22",
+    "event": "nouvel-an",
+    "category": "humour",
+    "text": "Bonne année ! Le meilleur reste à venir. Et si ce n'est pas le cas, il y aura toujours le gâteau."
+  },
+  {
+    "id": "msg-nouvel-an-humour-23",
+    "event": "nouvel-an",
+    "category": "humour",
+    "text": "Santé ! Que cette année soit aussi pétillante que le champagne de ce soir. Bonne année !"
+  },
+  {
+    "id": "msg-nouvel-an-nouvel-an-01",
+    "event": "nouvel-an",
+    "category": "nouvel-an",
+    "text": "Je te souhaite une année pleine de joie, de santé et de réussite. Que chaque jour t'apporte une raison de sourire."
+  },
+  {
+    "id": "msg-nouvel-an-nouvel-an-02",
+    "event": "nouvel-an",
+    "category": "nouvel-an",
+    "text": "Une nouvelle année commence : une page blanche à remplir de rêves, de courage et de belles rencontres. Bonne année !"
+  },
+  {
+    "id": "msg-nouvel-an-nouvel-an-03",
+    "event": "nouvel-an",
+    "category": "nouvel-an",
+    "text": "Mes meilleurs vœux de santé, de bonheur et de réussite pour cette nouvelle année. Que tous tes projets se réalisent."
+  },
+  {
+    "id": "msg-nouvel-an-nouvel-an-05",
+    "event": "nouvel-an",
+    "category": "nouvel-an",
+    "text": "Cette année, ose. Ose rêver plus grand, ose recommencer, ose croire en toi. Tu es capable de bien plus que tu ne le crois."
+  },
+  {
+    "id": "msg-nouvel-an-nouvel-an-06",
+    "event": "nouvel-an",
+    "category": "nouvel-an",
+    "text": "Merci pour cette année passée à tes côtés. Que la prochaine soit encore plus belle. Bonne et heureuse année !"
+  },
+  {
+    "id": "msg-nouvel-an-nouvel-an-07",
+    "event": "nouvel-an",
+    "category": "nouvel-an",
+    "text": "Fixe ton cap, avance chaque jour d'un petit pas. Les grandes réussites naissent des petites victoires. Bonne année !"
+  },
+  {
+    "id": "msg-nouvel-an-nouvel-an-09",
+    "event": "nouvel-an",
+    "category": "nouvel-an",
+    "text": "Merci à toute l'équipe pour l'énergie de cette année. Je vous souhaite une année pleine de succès et d'esprit d'équipe."
+  },
+  {
+    "id": "msg-nouvel-an-nouvel-an-10",
+    "event": "nouvel-an",
+    "category": "nouvel-an",
+    "text": "Merci pour votre confiance. Toute l'équipe vous souhaite une excellente année, pleine de projets et de belles réussites."
+  },
+  {
+    "id": "msg-nouvel-an-nouvel-an-11",
+    "event": "nouvel-an",
+    "category": "nouvel-an",
+    "text": "Je souhaite que la paix, la douceur et la sérénité accompagnent chacun de tes jours en cette nouvelle année."
+  },
+  {
+    "id": "msg-nouvel-an-nouvel-an-12",
+    "event": "nouvel-an",
+    "category": "nouvel-an",
+    "text": "Que cette année éclaire ton chemin, réchauffe ton cœur et illumine tes projets. Bonne et belle année !"
+  },
+  {
+    "id": "msg-nouvel-an-nouvel-an-13",
+    "event": "nouvel-an",
+    "category": "nouvel-an",
+    "text": "Je te souhaite du courage dans les épreuves, de la persévérance dans les projets et de la joie dans les petits instants."
+  },
+  {
+    "id": "msg-nouvel-an-nouvel-an-15",
+    "event": "nouvel-an",
+    "category": "nouvel-an",
+    "text": "Une nouvelle année s'annonce, et je suis heureux ou heureuse de la traverser avec toi. Bonne année, mon ami !"
+  },
+  {
+    "id": "msg-nouvel-an-nouvel-an-16",
+    "event": "nouvel-an",
+    "category": "nouvel-an",
+    "text": "Que cette année te garde en pleine santé, en pleine forme et en pleine joie de vivre. Bonne année !"
+  },
+  {
+    "id": "msg-nouvel-an-nouvel-an-17",
+    "event": "nouvel-an",
+    "category": "nouvel-an",
+    "text": "Bonne année à toute la famille ! Que nous restions unis, solides et heureux dans toutes les saisons."
+  },
+  {
+    "id": "msg-nouvel-an-nouvel-an-18",
+    "event": "nouvel-an",
+    "category": "nouvel-an",
+    "text": "Cette année, vise haut. Avance avec confiance, entoure-toi de bonnes personnes et crois en ta bonne étoile."
+  },
+  {
+    "id": "msg-nouvel-an-nouvel-an-19",
+    "event": "nouvel-an",
+    "category": "nouvel-an",
+    "text": "Au seuil de cette nouvelle année, je tenais à te remercier pour ta présence, ton aide et ton amitié."
+  },
+  {
+    "id": "msg-nouvel-an-nouvel-an-20",
+    "event": "nouvel-an",
+    "category": "nouvel-an",
+    "text": "Que cette année nouvelle soit placée sous la bénédiction et la grâce. Que Dieu veille sur toi et sur les tiens."
+  },
+  {
+    "id": "msg-nouvel-an-nouvel-an-22",
+    "event": "nouvel-an",
+    "category": "nouvel-an",
+    "text": "Que le meilleur de l'an passé soit le pire de cette année : qu'elle soit encore plus belle !"
+  },
+  {
+    "id": "msg-nouvel-an-nouvel-an-23",
+    "event": "nouvel-an",
+    "category": "nouvel-an",
+    "text": "À tous ceux que j'aime et à tous ceux qui m'aiment : bonne année, bonne santé et que tous vos vœux se réalisent."
+  },
+  {
+    "id": "msg-nouvel-an-nouvel-an-24",
+    "event": "nouvel-an",
+    "category": "nouvel-an",
+    "text": "Que cette année soit riche en surprises, en rencontres et en souvenirs. Rendez-vous à la prochaine, en pleine forme !"
+  },
+  {
+    "id": "msg-nouvel-an-nouvel-an-26",
+    "event": "nouvel-an",
+    "category": "nouvel-an",
+    "text": "Que cette année soit celle de tes plus belles réussites, de tes plus grands projets et de tes plus beaux succès."
+  },
+  {
+    "id": "msg-nouvel-an-nouvel-an-27",
+    "event": "nouvel-an",
+    "category": "nouvel-an",
+    "text": "Que cette année t'apporte l'essentiel : de l'amour, de la santé, de l'amitié et du temps pour en profiter."
+  },
+  {
+    "id": "msg-nouvel-an-nouvel-an-28",
+    "event": "nouvel-an",
+    "category": "nouvel-an",
+    "text": "Bonne année, mon pote ! Qu'on continue à rire ensemble, à se soutenir et à faire les fous. À cette année !"
+  },
+  {
+    "id": "msg-nouvel-an-nouvel-an-29",
+    "event": "nouvel-an",
+    "category": "nouvel-an",
+    "text": "Je lève mon verre à toi, à nous et à tout ce que cette année nous réserve de beau. Bonne année !"
+  }
 ]

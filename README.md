@@ -50,3 +50,18 @@ Les cartes partagées par lien court (`/c/<id>`) et les images personnelles envo
 - Les envois sont limités (30 liens / 12 images par 10 min et par IP, en mémoire) : pour une vraie protection, ajoute une règle de rate limit dans le Vercel Firewall.
 - Aperçu WhatsApp : `/c/<id>` expose des balises Open Graph (« Une surprise t'attend, {prénom} ») sans révéler le message.
 - Pense à passer `forceCreationOpen` à `false` dans `src/data/configuration.json` avant la mise en production.
+
+## Rate limit (Vercel Firewall)
+
+En plus de la limite en mémoire, ajoute dans **Vercel → Projet → Firewall → Custom Rules** :
+
+| Règle | Condition | Limite |
+|---|---|---|
+| Envoi d'images | Request Path égal à `/api/uploads` | 10 requêtes / 10 min / IP → Deny 10 min |
+| Liens courts | Request Path égal à `/api/cards` | 25 requêtes / 10 min / IP → Deny 10 min |
+
+Choisis « Rate Limit », clé « IP Address », algorithme « Fixed Window », puis **Review Changes → Publish**.
+
+## Médiathèque
+
+Les images sont dans `public/images/<amour|humour|noel|nouvel-an>/N.ext` (numérotées de 1 à N). Après ajout/suppression d'images, `src/data/media.json` (dossiers + ratios) doit être régénéré. Les vidéos `public/animations/videos/*.mp4` sont des animations de fond (toujours sans son).

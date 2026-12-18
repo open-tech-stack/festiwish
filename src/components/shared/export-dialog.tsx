@@ -39,6 +39,7 @@ export function ExportDialog({
 
     const [short, setShort] = useState<string | null>(null);
     const [creating, setCreating] = useState(false);
+    const [unavailable, setUnavailable] = useState(false);
     const [lastId, setLastId] = useState(creation.id);
     if (lastId !== creation.id) {
         setLastId(creation.id);
@@ -67,10 +68,13 @@ export function ExportDialog({
             setShort(url);
             await log("share-prepared");
             const nav = typeof navigator.share === "function";
-            if (nav) await navigator.share({ title: "Une surprise t'attend", url }).catch(() => { });
+            if (nav) await navigator.share({ title: "Une surprise t'attend", text: `Une surprise t'attend, ${creation.recipient.firstName} !`, url }).catch(() => { });
             else await copyText(url).then(() => toast.success("Lien court copié"));
         } catch (e) {
-            if (e instanceof ShortLinkUnavailable) toast.info("Les liens courts sont indisponibles pour l'instant : utilise le lien long ou l'image.");
+            if (e instanceof ShortLinkUnavailable) {
+                setUnavailable(true);
+                toast.info("Les liens courts sont indisponibles pour l'instant : utilise le lien long ou l'image.");
+            }
             else toast.error(e instanceof Error ? e.message : "Impossible de créer le lien.");
         } finally {
             setCreating(false);
@@ -147,12 +151,12 @@ export function ExportDialog({
                         <Button variant="outline" disabled={busy} onClick={downloadImage} className="justify-start"><ImageDown className="size-5" /> Télécharger l&apos;image (PNG)</Button>
                         <Button variant="outline" disabled={busy} onClick={copyWishes} className="justify-start"><Copy className="size-5" /> Copier le texte des vœux</Button>
                         <Button variant="outline" disabled={busy} onClick={downloadFile} className="justify-start"><FileDown className="size-5" /> Télécharger le fichier carte</Button>
-                        <Button variant="outline" disabled={busy || !link} onClick={copyLink} className="justify-start"><Link2 className="size-5" /> Copier le lien long</Button>
-                        {!link && (
-                            <p className="text-xs text-slate-400">
-                                Le lien n&apos;est pas disponible pour les images personnelles ou les textes très longs : utilise l&apos;image ou le fichier carte.
-                            </p>
+                        {unavailable && link && (
+                            <Button variant="outline" disabled={busy} onClick={copyLink} className="justify-start"><Link2 className="size-5" /> Copier le lien long (secours)</Button>
                         )}
+                        <p className="text-xs text-slate-400">
+                            Le lien court s&apos;affiche dans WhatsApp avec un aperçu « Une surprise t&apos;attend » : le message reste secret jusqu&apos;à l&apos;ouverture.
+                        </p>
                     </div>
                 </div>
             </DialogContent>

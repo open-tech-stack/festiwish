@@ -42,6 +42,7 @@ export function TemplateDetail({ template: t }: { template: Template }) {
                             image={{ kind: "library", ref: t.image }}
                             event={t.event}
                             alt={t.title}
+                            contain
                             className="aspect-4/3 w-full"
                         />
                     )}

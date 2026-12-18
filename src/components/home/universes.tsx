@@ -1,10 +1,8 @@
 "use client";
 import Link from "next/link";
 import { motion } from "motion/react";
-import { Snowflake, PartyPopper, ArrowRight, CalendarClock, TreePine } from "lucide-react";
+import { Snowflake, PartyPopper, ArrowRight, TreePine } from "lucide-react";
 import events from "@/data/events.json";
-import { periodLabel } from "@/features/events/period";
-import type { EventId } from "@/types";
 
 const style = {
     noel: {
@@ -25,51 +23,22 @@ const style = {
 
 export function Universes() {
     return (
-        <section className="mx-auto max-w-5xl px-4 pb-24">
-            <div className="mb-8 text-center">
-                <h2 className="font-display text-4xl text-gold-soft sm:text-5xl">Choisis ton univers</h2>
-                <p className="mt-3 text-lg text-slate-300">Deux ambiances, une même promesse : émerveiller.</p>
-            </div>
-
-            <div className="grid gap-6 sm:grid-cols-2">
+        <section className="mx-auto mt-6 w-full max-w-2xl px-4">
+            <div className="grid grid-cols-2 gap-3 sm:gap-5">
                 {events.map((e, i) => {
                     const s = style[e.id as keyof typeof style];
-                    const Icon = s.icon;
                     return (
-                        <motion.div
-                            key={e.id}
-                            initial={{ opacity: 0, y: 20 }}
-                            whileInView={{ opacity: 1, y: 0 }}
-                            viewport={{ once: true }}
-                            transition={{ delay: i * 0.1, duration: 0.5 }}
-                        >
+                        <motion.div key={e.id} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.6 + i * 0.1, duration: 0.5 }}>
                             <Link
                                 href={`/${e.id}`}
-                                className={`glass group relative block overflow-hidden rounded-2xl bg-linear-to-br ${s.gradient} p-8 transition-all duration-300 hover:-translate-y-1.5 hover:shadow-2xl ${s.ring}`}
+                                className={`glass group relative flex h-full flex-col items-center gap-2 overflow-hidden rounded-2xl bg-linear-to-br ${s.gradient} p-3 text-center transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl sm:p-4 ${s.ring}`}
                             >
-                                <Icon
-                                    className={`absolute -right-6 -top-6 size-48 opacity-[0.07] transition-transform duration-500 group-hover:scale-110 group-hover:rotate-6 ${s.iconColor}`}
-                                    strokeWidth={1.5}
-                                />
-
-                                <div className="relative">
-                                    <div className={`mb-5 inline-flex size-16 items-center justify-center rounded-2xl bg-night-950/50 ${s.iconColor}`}>
-                                        <s.tile aria-hidden className="animate-float size-9" />
-                                    </div>
-
-                                    <h3 className="font-display text-4xl text-gold-soft">{e.label}</h3>
-                                    <p className="mt-2 max-w-xs text-lg text-slate-200">{e.tagline}</p>
-
-                                    <div className="mt-4 flex items-center gap-2 text-sm text-slate-300">
-                                        <CalendarClock className="size-5" />
-                                        Création {periodLabel(e.id as EventId)}
-                                    </div>
-
-                                    <div className="mt-8 flex items-center gap-2 text-lg font-medium text-gold-300 transition-transform duration-300 group-hover:translate-x-1">
-                                        Découvrir
-                                        <ArrowRight className="size-6 transition-transform group-hover:translate-x-1" />
-                                    </div>
-                                </div>
+                                <s.tile aria-hidden className={`animate-float size-8 sm:size-9 ${s.iconColor}`} />
+                                <h2 className="font-display text-2xl text-gold-soft sm:text-3xl">{e.label}</h2>
+                                <p className="hidden text-base text-slate-200 lg:block">{e.tagline}</p>
+                                <span className="mt-1 inline-flex items-center gap-1.5 text-base font-medium text-gold-300 transition-transform group-hover:translate-x-1">
+                                    Découvrir <ArrowRight className="size-5" />
+                                </span>
                             </Link>
                         </motion.div>
                     );
