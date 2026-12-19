@@ -20,7 +20,6 @@ export const metadata: Metadata = {
     template: "%s · FestiWish",
   },
   description: "Crée une surprise, personnalise tes vœux et répands la magie des fêtes.",
-  icons: { icon: "/favicon.ico" },
   openGraph: {
     type: "website",
     siteName: "FestiWish",

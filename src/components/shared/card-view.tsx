@@ -1,7 +1,7 @@
 "use client";
 import { Quote, User } from "lucide-react";
 import { AnimationLayer } from "@/components/animations/animation-layer";
-import { CardImage, useImageRatio } from "@/components/shared/card-image";
+import { CardImage } from "@/components/shared/card-image";
 import { recipientLabel } from "@/lib/utils/format";
 import { cn } from "@/lib/utils";
 import type { CardData } from "@/types";
@@ -23,8 +23,6 @@ export function CardView({
     ref?: React.Ref<HTMLDivElement>;
 }) {
     const recipient = recipientLabel(creation.recipient);
-    const ratio = useImageRatio(creation.image);
-    const portrait = ratio !== null && ratio < 0.95;
 
     return (
         <div className={cn("@container mx-auto w-full", wide ? "max-w-sm md:max-w-3xl" : "max-w-sm")}>
@@ -35,17 +33,13 @@ export function CardView({
                     className,
                 )}
             >
-                {/* Image toujours visible en entier : portrait = bandeau haut limité, large écran = colonne */}
+                {/* Image qui remplit la carte (recadrée) ; sur grand écran, colonne à gauche pour garder la carte basse */}
                 <div className="relative shrink-0 @2xl:w-5/12">
                     <CardImage
                         image={creation.image}
                         event={creation.event}
                         alt=""
-                        contain
-                        className={cn(
-                            "w-full @2xl:h-full @2xl:min-h-80",
-                            portrait ? "h-[min(46dvh,24rem)] @2xl:h-full" : "aspect-16/10 @2xl:aspect-auto",
-                        )}
+                        className="aspect-4/3 w-full @2xl:aspect-auto @2xl:h-full @2xl:min-h-80"
                     />
                     <div className="pointer-events-none absolute inset-x-0 bottom-0 h-12 bg-linear-to-t from-night-900 to-transparent @2xl:hidden" />
                 </div>

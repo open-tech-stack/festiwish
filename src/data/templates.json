@@ -7,7 +7,7 @@
     "description": "Un vœu à envoyer tel quel ou à personnaliser.",
     "image": "/images/amour/1.jpg",
     "message": "Sous le sapin, il y a des cadeaux. Mais le plus beau, c'est toi. Joyeux Noël, mon amour.",
-    "animation": "lights",
+    "animation": "hearts",
     "active": true,
     "style": "elegant",
     "kind": "voeu"
@@ -20,7 +20,7 @@
     "description": "Un vœu à envoyer tel quel ou à personnaliser.",
     "image": "/images/amour/2.jpg",
     "message": "Avec toi, chaque jour a un goût de Noël : de la lumière, de la chaleur et de la tendresse. Joyeux Noël à celui ou celle qui illumine ma vie.",
-    "animation": "sparkles",
+    "animation": "bokeh",
     "active": true,
     "style": "chaleureux",
     "kind": "voeu"
@@ -46,7 +46,7 @@
     "description": "Un vœu à envoyer tel quel ou à personnaliser.",
     "image": "/images/amour/5.jpg",
     "message": "J'ai écrit au Père Noël. Ma liste était courte : te garder près de moi, tout simplement. Joyeux Noël, mon cœur.",
-    "animation": "lights",
+    "animation": "petals",
     "active": true,
     "style": "chaleureux",
     "kind": "voeu"
@@ -59,7 +59,7 @@
     "description": "Un poème à offrir, à personnaliser si tu veux.",
     "image": "/images/amour/7.jpg",
     "message": "Le feu crépite, la nuit s'étire,\nJe suis si bien tout contre toi.\nIl n'est de Noël que ton sourire,\nIl n'est de magie que ta voix.",
-    "animation": "sparkles",
+    "animation": "gold-rain",
     "active": true,
     "style": "elegant",
     "kind": "poeme"
@@ -72,7 +72,7 @@
     "description": "Un vœu à envoyer tel quel ou à personnaliser.",
     "image": "/images/amour/8.jpg",
     "message": "Peu importe la table, le menu ou les décorations : un Noël avec toi est toujours parfait. Je t'aime.",
-    "animation": "snow-fall",
+    "animation": "hearts",
     "active": true,
     "style": "chaleureux",
     "kind": "voeu"
@@ -85,7 +85,7 @@
     "description": "Un vœu à envoyer tel quel ou à personnaliser.",
     "image": "/images/amour/10.jpg",
     "message": "Les guirlandes sont jolies, mais rien ne brille autant que tes yeux quand tu ris. Joyeux Noël, ma douceur.",
-    "animation": "lights",
+    "animation": "bokeh",
     "active": true,
     "style": "elegant",
     "kind": "voeu"
@@ -98,7 +98,7 @@
     "description": "Un poème à offrir, à personnaliser si tu veux.",
     "image": "/images/amour/12.jpg",
     "message": "Un flocon tombe, puis un autre,\nLe monde entier devient tout doux.\nMoi je n'ai qu'un vœu, le nôtre :\nÊtre encore ensemble, partout.",
-    "animation": "sparkles",
+    "animation": "snow-fall",
     "active": true,
     "style": "chaleureux",
     "kind": "poeme"
@@ -111,7 +111,7 @@
     "description": "Un vœu à envoyer tel quel ou à personnaliser.",
     "image": "/images/amour/13.jpg",
     "message": "Merci d'être là, de me comprendre sans un mot et de rendre mes hivers si chauds. Joyeux Noël, je t'aime.",
-    "animation": "snow-fall",
+    "animation": "petals",
     "active": true,
     "style": "elegant",
     "kind": "voeu"
@@ -124,7 +124,7 @@
     "description": "Un vœu à envoyer tel quel ou à personnaliser.",
     "image": "/images/amour/15.jpg",
     "message": "Mon vœu pour Noël ? Que le temps ralentisse pour que je puisse te regarder encore plus longtemps.",
-    "animation": "lights",
+    "animation": "gold-rain",
     "active": true,
     "style": "chaleureux",
     "kind": "voeu"
@@ -137,7 +137,7 @@
     "description": "Un poème à offrir, à personnaliser si tu veux.",
     "image": "/images/amour/16.jpg",
     "message": "Au sommet du sapin, une étoile,\nMais la mienne a ton prénom.\nElle guide mes pas sans voile,\nJoyeux Noël, mon horizon.",
-    "animation": "sparkles",
+    "animation": "hearts",
     "active": true,
     "style": "elegant",
     "kind": "poeme"
@@ -150,7 +150,7 @@
     "description": "Un vœu à envoyer tel quel ou à personnaliser.",
     "image": "/images/amour/18.jpg",
     "message": "Un chocolat chaud, un plaid, et toi à mes côtés : la recette secrète de mon bonheur. Joyeux Noël !",
-    "animation": "snow-fall",
+    "animation": "bokeh",
     "active": true,
     "style": "chaleureux",
     "kind": "voeu"
@@ -163,7 +163,7 @@
     "description": "Un vœu à envoyer tel quel ou à personnaliser.",
     "image": "/images/amour/20.jpg",
     "message": "Les années passent, les Noëls se succèdent, et mon amour pour toi ne cesse de grandir. Joyeux Noël, mon amour.",
-    "animation": "lights",
+    "animation": "snow-fall",
     "active": true,
     "style": "elegant",
     "kind": "voeu"
@@ -176,7 +176,7 @@
     "description": "Un poème à offrir, à personnaliser si tu veux.",
     "image": "/images/amour/21.jpg",
     "message": "Que la neige recouvre la terre,\nQue le vent souffle sur les toits,\nJe n'ai besoin, pour être fier ou fière,\nQue de me trouver près de toi.",
-    "animation": "sparkles",
+    "animation": "petals",
     "active": true,
     "style": "chaleureux",
     "kind": "poeme"
@@ -189,7 +189,7 @@
     "description": "Un vœu à envoyer tel quel ou à personnaliser.",
     "image": "/images/amour/23.jpg",
     "message": "Tu es ma magie de Noël : celle qui fait battre mon cœur plus fort quand tout s'illumine. Je t'aime, tout simplement.",
-    "animation": "snow-fall",
+    "animation": "gold-rain",
     "active": true,
     "style": "elegant",
     "kind": "voeu"
@@ -202,7 +202,7 @@
     "description": "Un vœu à envoyer tel quel ou à personnaliser.",
     "image": "/images/amour/24.jpg",
     "message": "Je te souhaite un Noël rempli de baisers, de câlins et de rires partagés. Que cette fête nous rapproche encore.",
-    "animation": "lights",
+    "animation": "hearts",
     "active": true,
     "style": "chaleureux",
     "kind": "voeu"
@@ -215,7 +215,7 @@
     "description": "Un vœu à envoyer tel quel ou à personnaliser.",
     "image": "/images/amour/26.jpg",
     "message": "Même loin de toi, mon cœur est à tes côtés ce soir. La distance n'est rien face à ce que nous partageons. Joyeux Noël, mon amour.",
-    "animation": "sparkles",
+    "animation": "bokeh",
     "active": true,
     "style": "elegant",
     "kind": "voeu"
@@ -241,7 +241,7 @@
     "description": "Un vœu à envoyer tel quel ou à personnaliser.",
     "image": "/images/amour/29.jpg",
     "message": "Pas de paquet, pas de ruban : mon cadeau, c'est mon cœur, qui t'appartient depuis le premier jour. Joyeux Noël.",
-    "animation": "lights",
+    "animation": "petals",
     "active": true,
     "style": "elegant",
     "kind": "voeu"
@@ -254,7 +254,7 @@
     "description": "Un vœu à envoyer tel quel ou à personnaliser.",
     "image": "/images/amour/31.jpg",
     "message": "Tu es ma maison, mon refuge, ma famille. Que ce Noël te le rappelle : je suis tellement heureux ou heureuse de t'avoir.",
-    "animation": "sparkles",
+    "animation": "gold-rain",
     "active": true,
     "style": "chaleureux",
     "kind": "voeu"
@@ -267,7 +267,7 @@
     "description": "Un vœu à envoyer tel quel ou à personnaliser.",
     "image": "/images/amour/32.jpg",
     "message": "À Noël, je te fais une promesse : te faire sourire chaque jour de l'année qui vient. Je t'aime.",
-    "animation": "snow-fall",
+    "animation": "hearts",
     "active": true,
     "style": "elegant",
     "kind": "voeu"
@@ -280,7 +280,7 @@
     "description": "Un poème à offrir, à personnaliser si tu veux.",
     "image": "/images/amour/34.jpg",
     "message": "La nuit de Noël est enchantée,\nLes étoiles dansent dans tes yeux.\nMon amour, je veux te garder\nPour tous mes Noëls, jusqu'aux cieux.",
-    "animation": "lights",
+    "animation": "bokeh",
     "active": true,
     "style": "chaleureux",
     "kind": "poeme"
@@ -293,7 +293,7 @@
     "description": "Un vœu à envoyer tel quel ou à personnaliser.",
     "image": "/images/amour/35.jpg",
     "message": "Joyeux Noël à la personne qui fait de chaque instant un souvenir précieux. Merci d'être toi.",
-    "animation": "sparkles",
+    "animation": "snow-fall",
     "active": true,
     "style": "elegant",
     "kind": "voeu"
@@ -306,7 +306,7 @@
     "description": "Un vœu à envoyer tel quel ou à personnaliser.",
     "image": "/images/amour/37.jpg",
     "message": "Où que tu sois ce soir, regarde le ciel : nous sommes sous la même étoile. Je pense à toi de tout mon cœur.",
-    "animation": "snow-fall",
+    "animation": "petals",
     "active": true,
     "style": "chaleureux",
     "kind": "voeu"
@@ -358,7 +358,7 @@
     "description": "Un vœu à envoyer tel quel ou à personnaliser.",
     "image": "/images/humour/4.jpg",
     "message": "Que ta dinde soit dorée, ton sapin droit et ta belle-famille patiente. Joyeux Noël !",
-    "animation": "confetti",
+    "animation": "gold-rain",
     "active": true,
     "style": "moderne",
     "kind": "voeu"
@@ -371,7 +371,7 @@
     "description": "Un poème à offrir, à personnaliser si tu veux.",
     "image": "/images/humour/5.jpg",
     "message": "Cher Père Noël, cette année,\nJ'ai été sage (presque toujours).\nAlors je veux un million, un palais,\nEt des vacances aux Maldives, un jour !",
-    "animation": "snow-fall",
+    "animation": "confetti",
     "active": true,
     "style": "festif",
     "kind": "poeme"
@@ -384,7 +384,7 @@
     "description": "Un vœu à envoyer tel quel ou à personnaliser.",
     "image": "/images/humour/7.jpg",
     "message": "Les rennes sont en grève, le traîneau est en panne. Mais mes vœux, eux, arrivent à l'heure : joyeux Noël !",
-    "animation": "sparkles",
+    "animation": "snow-fall",
     "active": true,
     "style": "moderne",
     "kind": "voeu"
@@ -397,7 +397,7 @@
     "description": "Un vœu à envoyer tel quel ou à personnaliser.",
     "image": "/images/humour/8.jpg",
     "message": "On sait que les calories de Noël ne comptent pas. Servez-vous donc deux fois de bûche. Joyeux Noël !",
-    "animation": "confetti",
+    "animation": "sparkles",
     "active": true,
     "style": "festif",
     "kind": "voeu"
@@ -410,7 +410,7 @@
     "description": "Un poème à offrir, à personnaliser si tu veux.",
     "image": "/images/humour/9.jpg",
     "message": "Chaque année, la même histoire :\nLa guirlande est en nœuds partout.\nJ'ai passé ma nuit sans rien voir,\nMais joyeux Noël malgré tout !",
-    "animation": "snow-fall",
+    "animation": "gold-rain",
     "active": true,
     "style": "moderne",
     "kind": "poeme"
@@ -423,7 +423,7 @@
     "description": "Un vœu à envoyer tel quel ou à personnaliser.",
     "image": "/images/humour/10.jpg",
     "message": "J'ai emballé tes cadeaux moi-même. Tu verras, c'est un chef-d'œuvre. Pardon pour le scotch.",
-    "animation": "sparkles",
+    "animation": "confetti",
     "active": true,
     "style": "festif",
     "kind": "voeu"
@@ -436,7 +436,7 @@
     "description": "Un vœu à envoyer tel quel ou à personnaliser.",
     "image": "/images/humour/11.jpg",
     "message": "Notre sapin penche, mais notre bonne humeur reste debout. Joyeux Noël à toi et à tous les tiens !",
-    "animation": "confetti",
+    "animation": "snow-fall",
     "active": true,
     "style": "moderne",
     "kind": "voeu"
@@ -449,7 +449,7 @@
     "description": "Un vœu à envoyer tel quel ou à personnaliser.",
     "image": "/images/humour/13.jpg",
     "message": "Joyeux Noël ! Si tu as été sage : félicitations. Sinon : on ne dira rien au Père Noël.",
-    "animation": "snow-fall",
+    "animation": "sparkles",
     "active": true,
     "style": "festif",
     "kind": "voeu"
@@ -462,7 +462,7 @@
     "description": "Un poème à offrir, à personnaliser si tu veux.",
     "image": "/images/humour/14.jpg",
     "message": "On mange, on rit, on re-mange encore,\nOn ouvre les cadeaux d'un seul coup.\nPuis on s'écroule sur le canapé et on dort :\nC'est ça, Noël, c'est comme chez nous !",
-    "animation": "sparkles",
+    "animation": "gold-rain",
     "active": true,
     "style": "moderne",
     "kind": "poeme"
@@ -514,7 +514,7 @@
     "description": "Un poème à offrir, à personnaliser si tu veux.",
     "image": "/images/humour/19.jpg",
     "message": "Ho ho ho, fait le grand barbu,\nOn ne le voit presque jamais.\nMais ses cadeaux, eux, sont bien reçus,\nJoyeux Noël, on en reprend !",
-    "animation": "confetti",
+    "animation": "gold-rain",
     "active": true,
     "style": "moderne",
     "kind": "poeme"
@@ -527,7 +527,7 @@
     "description": "Un vœu à envoyer tel quel ou à personnaliser.",
     "image": "/images/humour/20.jpg",
     "message": "Mission Noël : acheter les cadeaux la veille, faire croire qu'on y a pensé depuis septembre. Joyeux Noël !",
-    "animation": "snow-fall",
+    "animation": "confetti",
     "active": true,
     "style": "festif",
     "kind": "voeu"
@@ -540,7 +540,7 @@
     "description": "Un vœu à envoyer tel quel ou à personnaliser.",
     "image": "/images/humour/21.jpg",
     "message": "Si le chocolat de l'avent a mystérieusement disparu, je précise que ce n'est pas moi. Joyeux Noël !",
-    "animation": "sparkles",
+    "animation": "snow-fall",
     "active": true,
     "style": "moderne",
     "kind": "voeu"
@@ -553,7 +553,7 @@
     "description": "Un vœu à envoyer tel quel ou à personnaliser.",
     "image": "/images/humour/22.jpg",
     "message": "Joyeux Noël ! Le bonnet du Père Noël te va si bien. Dommage qu'il soit sur ma tête.",
-    "animation": "confetti",
+    "animation": "sparkles",
     "active": true,
     "style": "festif",
     "kind": "voeu"
@@ -566,7 +566,7 @@
     "description": "Un vœu à envoyer tel quel ou à personnaliser.",
     "image": "/images/humour/24.jpg",
     "message": "Je te souhaite un Noël sans dispute pour la dernière part de bûche. Ou alors, avec un arbitre.",
-    "animation": "snow-fall",
+    "animation": "gold-rain",
     "active": true,
     "style": "moderne",
     "kind": "voeu"
@@ -579,7 +579,7 @@
     "description": "Un poème à offrir, à personnaliser si tu veux.",
     "image": "/images/humour/25.jpg",
     "message": "Ho ho ho, quel joli bazar,\nPapier cadeau jusqu'au plafond.\nLe chat dort dans la boîte, hagard,\nIl a tout compris : c'est lui le vrai cadeau.",
-    "animation": "sparkles",
+    "animation": "confetti",
     "active": true,
     "style": "festif",
     "kind": "poeme"
@@ -592,7 +592,7 @@
     "description": "Un vœu à envoyer tel quel ou à personnaliser.",
     "image": "/images/humour/26.jpg",
     "message": "Pour Noël, j'ai tout prévu. Sauf le plus important : les piles. Joyeux Noël !",
-    "animation": "confetti",
+    "animation": "snow-fall",
     "active": true,
     "style": "moderne",
     "kind": "voeu"
@@ -605,7 +605,7 @@
     "description": "Un vœu à envoyer tel quel ou à personnaliser.",
     "image": "/images/humour/27.jpg",
     "message": "Mon cadeau préféré cette année : le mot de passe du wifi de ta belle-famille. Joyeux Noël !",
-    "animation": "snow-fall",
+    "animation": "sparkles",
     "active": true,
     "style": "festif",
     "kind": "voeu"
@@ -644,7 +644,7 @@
     "description": "Un vœu à envoyer tel quel ou à personnaliser.",
     "image": "/images/noel/4.jpg",
     "message": "Que la magie de Noël remplisse ton cœur de bonheur, de paix et de belles surprises. Joyeux Noël !",
-    "animation": "sparkles",
+    "animation": "aurora",
     "active": true,
     "style": "chaleureux",
     "kind": "voeu"
@@ -657,7 +657,7 @@
     "description": "Un poème à offrir, à personnaliser si tu veux.",
     "image": "/images/noel/6.jpg",
     "message": "Autour du sapin qui scintille,\nLes rires s'envolent en famille.\nQue ce Noël, doux et joyeux,\nRéchauffe nos cœurs et nos vœux.",
-    "animation": "snow-fall",
+    "animation": "bokeh",
     "active": true,
     "style": "classique",
     "kind": "poeme"
@@ -670,7 +670,7 @@
     "description": "Un vœu à envoyer tel quel ou à personnaliser.",
     "image": "/images/noel/8.jpg",
     "message": "En cette nuit sainte, que la paix descende sur ta maison et que l'espérance éclaire ton chemin. Joyeux Noël !",
-    "animation": "lights",
+    "animation": "gold-rain",
     "active": true,
     "style": "chaleureux",
     "kind": "voeu"
@@ -683,7 +683,7 @@
     "description": "Un poème à offrir, à personnaliser si tu veux.",
     "image": "/images/noel/10.jpg",
     "message": "Une étoile brille dans la nuit,\nElle guide les cœurs vers la joie.\nQue son éclat t'accompagne aussi,\nEt que Noël te comble de ses émois.",
-    "animation": "sparkles",
+    "animation": "shooting-stars",
     "active": true,
     "style": "classique",
     "kind": "poeme"
@@ -696,7 +696,7 @@
     "description": "Un vœu à envoyer tel quel ou à personnaliser.",
     "image": "/images/noel/12.jpg",
     "message": "Que les yeux des enfants brillent comme les guirlandes ! Joyeux Noël à tous les petits et à ceux qui le sont restés.",
-    "animation": "snow-fall",
+    "animation": "sparkles",
     "active": true,
     "style": "chaleureux",
     "kind": "voeu"
@@ -709,7 +709,7 @@
     "description": "Un poème à offrir, à personnaliser si tu veux.",
     "image": "/images/noel/14.jpg",
     "message": "La neige a couvert la colline,\nLe monde est silencieux et blanc.\nLes cloches de Noël carillonnent,\nUn peu de bonheur pour tous les gens.",
-    "animation": "lights",
+    "animation": "snow-fall",
     "active": true,
     "style": "classique",
     "kind": "poeme"
@@ -722,7 +722,7 @@
     "description": "Un vœu à envoyer tel quel ou à personnaliser.",
     "image": "/images/noel/16.jpg",
     "message": "En cette fête de Noël, je voulais simplement te dire merci. Pour ta présence, ton soutien et ta bienveillance.",
-    "animation": "sparkles",
+    "animation": "lights",
     "active": true,
     "style": "chaleureux",
     "kind": "voeu"
@@ -735,7 +735,7 @@
     "description": "Un vœu à envoyer tel quel ou à personnaliser.",
     "image": "/images/noel/18.jpg",
     "message": "Que Noël t'apporte la santé, la joie et la sérénité. Que chaque jour de l'année ressemble à un jour de fête.",
-    "animation": "snow-fall",
+    "animation": "aurora",
     "active": true,
     "style": "classique",
     "kind": "voeu"
@@ -748,7 +748,7 @@
     "description": "Un vœu à envoyer tel quel ou à personnaliser.",
     "image": "/images/noel/20.jpg",
     "message": "Que ton réveillon soit rempli de lumière, de bons plats et de rires partagés. Joyeux Noël, profite de chaque instant !",
-    "animation": "lights",
+    "animation": "bokeh",
     "active": true,
     "style": "chaleureux",
     "kind": "voeu"
@@ -761,7 +761,7 @@
     "description": "Un vœu à envoyer tel quel ou à personnaliser.",
     "image": "/images/noel/22.jpg",
     "message": "Que l'enfant de la crèche apporte à ta maison la paix, la tendresse et la bénédiction. Joyeux et saint Noël !",
-    "animation": "sparkles",
+    "animation": "gold-rain",
     "active": true,
     "style": "classique",
     "kind": "voeu"
@@ -774,7 +774,7 @@
     "description": "Un poème à offrir, à personnaliser si tu veux.",
     "image": "/images/noel/24.jpg",
     "message": "Les cloches sonnent dans la nuit,\nElles annoncent un jour béni.\nQue ton cœur s'ouvre à la douceur,\nQue Noël t'offre son bonheur.",
-    "animation": "snow-fall",
+    "animation": "shooting-stars",
     "active": true,
     "style": "chaleureux",
     "kind": "poeme"
@@ -787,7 +787,7 @@
     "description": "Un vœu à envoyer tel quel ou à personnaliser.",
     "image": "/images/noel/26.jpg",
     "message": "Je pense à toi en cette période de fêtes. Que Noël soit doux, lumineux et plein de petites joies.",
-    "animation": "lights",
+    "animation": "sparkles",
     "active": true,
     "style": "classique",
     "kind": "voeu"
@@ -800,7 +800,7 @@
     "description": "Un poème à offrir, à personnaliser si tu veux.",
     "image": "/images/noel/28.jpg",
     "message": "Au coin du feu, tout est douceur,\nLes histoires, les rires, la chaleur.\nQue ce Noël, ami, soit pour toi\nUn moment de paix et de joie.",
-    "animation": "sparkles",
+    "animation": "snow-fall",
     "active": true,
     "style": "chaleureux",
     "kind": "poeme"
@@ -813,7 +813,7 @@
     "description": "Un vœu à envoyer tel quel ou à personnaliser.",
     "image": "/images/noel/29.jpg",
     "message": "Joyeux Noël à toute l'équipe ! Merci pour cette belle année de collaboration. Reposez-vous bien, vous l'avez mérité.",
-    "animation": "snow-fall",
+    "animation": "lights",
     "active": true,
     "style": "classique",
     "kind": "voeu"
@@ -826,7 +826,7 @@
     "description": "Un vœu à envoyer tel quel ou à personnaliser.",
     "image": "/images/noel/31.jpg",
     "message": "Joyeux Noël, cher voisin ! Merci pour ta gentillesse tout au long de l'année. Que ces fêtes soient douces pour toi.",
-    "animation": "lights",
+    "animation": "aurora",
     "active": true,
     "style": "chaleureux",
     "kind": "voeu"
@@ -839,7 +839,7 @@
     "description": "Un vœu à envoyer tel quel ou à personnaliser.",
     "image": "/images/noel/33.jpg",
     "message": "Je te souhaite un Noël fait de petits bonheurs : un plat chaud, un rire, une étreinte, une étoile dans le ciel.",
-    "animation": "sparkles",
+    "animation": "bokeh",
     "active": true,
     "style": "classique",
     "kind": "voeu"
@@ -852,7 +852,7 @@
     "description": "Un vœu à envoyer tel quel ou à personnaliser.",
     "image": "/images/noel/35.jpg",
     "message": "Même si nous sommes loin, mon cœur est avec toi ce Noël. Je t'envoie toute ma tendresse et mes meilleurs vœux.",
-    "animation": "snow-fall",
+    "animation": "gold-rain",
     "active": true,
     "style": "chaleureux",
     "kind": "voeu"
@@ -865,7 +865,7 @@
     "description": "Un poème à offrir, à personnaliser si tu veux.",
     "image": "/images/noel/37.jpg",
     "message": "On chante, on rit, on se serre fort,\nDes airs anciens au fond du cœur.\nQue ce Noël, plus beau encore,\nNous remplisse de joie et de bonheur.",
-    "animation": "lights",
+    "animation": "shooting-stars",
     "active": true,
     "style": "classique",
     "kind": "poeme"
@@ -917,7 +917,7 @@
     "description": "Un vœu à envoyer tel quel ou à personnaliser.",
     "image": "/images/noel/45.jpg",
     "message": "À toi, à ta famille, à tous ceux que tu aimes : joyeux Noël et que cette fête soit pleine de lumière !",
-    "animation": "sparkles",
+    "animation": "aurora",
     "active": true,
     "style": "classique",
     "kind": "voeu"
@@ -930,7 +930,7 @@
     "description": "Un vœu à envoyer tel quel ou à personnaliser.",
     "image": "/images/noel/47.jpg",
     "message": "Que Noël soit le début d'un temps de douceur, et que la joie de ce jour dure bien après les décorations.",
-    "animation": "snow-fall",
+    "animation": "bokeh",
     "active": true,
     "style": "chaleureux",
     "kind": "voeu"
@@ -943,7 +943,7 @@
     "description": "Un vœu à envoyer tel quel ou à personnaliser.",
     "image": "/images/noel/49.jpg",
     "message": "À Noël, on s'arrête et on dit merci. Merci pour cette année, pour ces rencontres, pour ces moments. Joyeux Noël !",
-    "animation": "lights",
+    "animation": "gold-rain",
     "active": true,
     "style": "classique",
     "kind": "voeu"
@@ -956,7 +956,7 @@
     "description": "Un vœu à envoyer tel quel ou à personnaliser.",
     "image": "/images/noel/51.jpg",
     "message": "Que Dieu bénisse ta famille, ta maison et tes projets. Joyeux Noël rempli de grâce et de paix.",
-    "animation": "sparkles",
+    "animation": "shooting-stars",
     "active": true,
     "style": "chaleureux",
     "kind": "voeu"
@@ -969,7 +969,7 @@
     "description": "Un poème à offrir, à personnaliser si tu veux.",
     "image": "/images/noel/53.jpg",
     "message": "Un soir de décembre, tout brille,\nLes étoiles sont des diamants.\nQue ta route soit toujours douce,\nJoyeux Noël, mon cher ami.",
-    "animation": "snow-fall",
+    "animation": "sparkles",
     "active": true,
     "style": "classique",
     "kind": "poeme"
@@ -982,7 +982,7 @@
     "description": "Un vœu à envoyer tel quel ou à personnaliser.",
     "image": "/images/amour/38.jpg",
     "message": "Avec toi, chaque année est la plus belle de toutes. Bonne année, mon amour, que cette année nous réserve encore plus de bonheur.",
-    "animation": "sparkles",
+    "animation": "hearts",
     "active": true,
     "style": "elegant",
     "kind": "voeu"
@@ -995,7 +995,7 @@
     "description": "Un vœu à envoyer tel quel ou à personnaliser.",
     "image": "/images/amour/37.jpg",
     "message": "Une nouvelle année, une page blanche à écrire ensemble. Je t'aime et je veux tous mes chapitres avec toi. Bonne année !",
-    "animation": "fireworks",
+    "animation": "petals",
     "active": true,
     "style": "chaleureux",
     "kind": "voeu"
@@ -1008,7 +1008,7 @@
     "description": "Un poème à offrir, à personnaliser si tu veux.",
     "image": "/images/amour/35.jpg",
     "message": "Minuit sonne, le ciel s'éclaire,\nJe t'embrasse tout contre moi.\nQue cette année nous soit légère,\nEt que je t'aime encore plus qu'hier.",
-    "animation": "confetti",
+    "animation": "fireworks",
     "active": true,
     "style": "elegant",
     "kind": "poeme"
@@ -1021,7 +1021,7 @@
     "description": "Un vœu à envoyer tel quel ou à personnaliser.",
     "image": "/images/amour/34.jpg",
     "message": "Mes résolutions pour cette année ? T'aimer mieux, te faire rire plus et te serrer dans mes bras plus souvent.",
-    "animation": "sparkles",
+    "animation": "bokeh",
     "active": true,
     "style": "chaleureux",
     "kind": "voeu"
@@ -1034,7 +1034,7 @@
     "description": "Un vœu à envoyer tel quel ou à personnaliser.",
     "image": "/images/amour/32.jpg",
     "message": "10, 9, 8… à zéro, un seul vœu : t'avoir à mes côtés toute l'année. Bonne année, mon cœur !",
-    "animation": "fireworks",
+    "animation": "shooting-stars",
     "active": true,
     "style": "elegant",
     "kind": "voeu"
@@ -1047,7 +1047,7 @@
     "description": "Un poème à offrir, à personnaliser si tu veux.",
     "image": "/images/amour/31.jpg",
     "message": "Dans le ciel, mille feux d'artifice,\nMais dans mes yeux, il n'y a que toi.\nQue cette année soit sans artifice,\nPleine d'amour, de douceur et de joie.",
-    "animation": "confetti",
+    "animation": "hearts",
     "active": true,
     "style": "chaleureux",
     "kind": "poeme"
@@ -1060,7 +1060,7 @@
     "description": "Un vœu à envoyer tel quel ou à personnaliser.",
     "image": "/images/amour/29.jpg",
     "message": "L'an passé, c'était toi et moi. Cette année aussi. Et l'année d'après encore. Bonne année, mon amour.",
-    "animation": "sparkles",
+    "animation": "petals",
     "active": true,
     "style": "elegant",
     "kind": "voeu"
@@ -1086,7 +1086,7 @@
     "description": "Un vœu à envoyer tel quel ou à personnaliser.",
     "image": "/images/amour/26.jpg",
     "message": "Mon cadeau de nouvelle année : une promesse. Celle de rester près de toi, quoi qu'il arrive.",
-    "animation": "confetti",
+    "animation": "bokeh",
     "active": true,
     "style": "elegant",
     "kind": "voeu"
@@ -1099,7 +1099,7 @@
     "description": "Un vœu à envoyer tel quel ou à personnaliser.",
     "image": "/images/amour/24.jpg",
     "message": "À minuit, la tradition veut qu'on s'embrasse. Alors je t'en envoie mille pour bien commencer l'année !",
-    "animation": "sparkles",
+    "animation": "shooting-stars",
     "active": true,
     "style": "chaleureux",
     "kind": "voeu"
@@ -1112,7 +1112,7 @@
     "description": "Un poème à offrir, à personnaliser si tu veux.",
     "image": "/images/amour/23.jpg",
     "message": "Ma première pensée de l'année,\nC'est pour toi, mon plus beau trésor.\nQue chaque jour soit une fête\nEt notre amour encore plus fort.",
-    "animation": "fireworks",
+    "animation": "hearts",
     "active": true,
     "style": "elegant",
     "kind": "poeme"
@@ -1125,7 +1125,7 @@
     "description": "Un vœu à envoyer tel quel ou à personnaliser.",
     "image": "/images/amour/21.jpg",
     "message": "Mon vœu le plus cher pour cette nouvelle année : qu'elle soit aussi belle que ton sourire.",
-    "animation": "confetti",
+    "animation": "petals",
     "active": true,
     "style": "chaleureux",
     "kind": "voeu"
@@ -1138,7 +1138,7 @@
     "description": "Un vœu à envoyer tel quel ou à personnaliser.",
     "image": "/images/amour/19.jpg",
     "message": "À celui ou celle qui complète ma vie : que cette année t'apporte autant de bonheur que tu m'en donnes. Bonne année !",
-    "animation": "sparkles",
+    "animation": "fireworks",
     "active": true,
     "style": "elegant",
     "kind": "voeu"
@@ -1151,7 +1151,7 @@
     "description": "Un poème à offrir, à personnaliser si tu veux.",
     "image": "/images/amour/18.jpg",
     "message": "Les yeux dans les yeux, minuit,\nLe monde s'illumine soudain.\nJe te le promets, ma vie :\nJe serai là jusqu'à demain.",
-    "animation": "fireworks",
+    "animation": "bokeh",
     "active": true,
     "style": "chaleureux",
     "kind": "poeme"
@@ -1164,7 +1164,7 @@
     "description": "Un vœu à envoyer tel quel ou à personnaliser.",
     "image": "/images/amour/16.jpg",
     "message": "Un an de plus à tes côtés, et je suis encore plus amoureux ou amoureuse. Bonne année, mon cœur.",
-    "animation": "confetti",
+    "animation": "shooting-stars",
     "active": true,
     "style": "elegant",
     "kind": "voeu"
@@ -1177,7 +1177,7 @@
     "description": "Un vœu à envoyer tel quel ou à personnaliser.",
     "image": "/images/amour/15.jpg",
     "message": "Pas besoin de résolutions : je t'aime déjà de tout mon cœur. Je te souhaite simplement une année magique.",
-    "animation": "sparkles",
+    "animation": "hearts",
     "active": true,
     "style": "chaleureux",
     "kind": "voeu"
@@ -1190,7 +1190,7 @@
     "description": "Un vœu à envoyer tel quel ou à personnaliser.",
     "image": "/images/amour/13.jpg",
     "message": "Que cette année nous fasse danser, rire et rêver. Je veux toutes mes soirées de réveillon avec toi.",
-    "animation": "fireworks",
+    "animation": "petals",
     "active": true,
     "style": "elegant",
     "kind": "voeu"
@@ -1203,7 +1203,7 @@
     "description": "Un poème à offrir, à personnaliser si tu veux.",
     "image": "/images/amour/12.jpg",
     "message": "Une nouvelle année s'ouvre à nous,\nUn horizon pour deux cœurs unis.\nJe marche à tes côtés, partout,\nMon amour, bonne et heureuse année.",
-    "animation": "confetti",
+    "animation": "fireworks",
     "active": true,
     "style": "chaleureux",
     "kind": "poeme"
@@ -1216,7 +1216,7 @@
     "description": "Un vœu à envoyer tel quel ou à personnaliser.",
     "image": "/images/amour/10.jpg",
     "message": "Merci pour tous les moments partagés cette année. Je suis impatient ou impatiente de vivre la prochaine avec toi.",
-    "animation": "sparkles",
+    "animation": "bokeh",
     "active": true,
     "style": "elegant",
     "kind": "voeu"
@@ -1229,7 +1229,7 @@
     "description": "Un vœu à envoyer tel quel ou à personnaliser.",
     "image": "/images/amour/8.jpg",
     "message": "Commencer l'année avec toi, c'est commencer l'année par le meilleur. Bonne année, ma vie.",
-    "animation": "fireworks",
+    "animation": "shooting-stars",
     "active": true,
     "style": "chaleureux",
     "kind": "voeu"
@@ -1242,7 +1242,7 @@
     "description": "Un vœu à envoyer tel quel ou à personnaliser.",
     "image": "/images/amour/7.jpg",
     "message": "Chaque année, je t'aime un peu plus. Alors imagine ce que sera celle-ci. Bonne année, mon amour.",
-    "animation": "confetti",
+    "animation": "hearts",
     "active": true,
     "style": "elegant",
     "kind": "voeu"
@@ -1255,7 +1255,7 @@
     "description": "Un poème à offrir, à personnaliser si tu veux.",
     "image": "/images/amour/5.jpg",
     "message": "Les étincelles dans le ciel noir\nSont moins belles que ton sourire.\nBonne année, mon plus bel espoir,\nMon amour, mon avenir.",
-    "animation": "sparkles",
+    "animation": "petals",
     "active": true,
     "style": "chaleureux",
     "kind": "poeme"
@@ -1281,7 +1281,7 @@
     "description": "Un vœu à envoyer tel quel ou à personnaliser.",
     "image": "/images/amour/2.jpg",
     "message": "Que cette année voie naître nos plus beaux projets, nos plus beaux voyages et nos plus beaux souvenirs.",
-    "animation": "confetti",
+    "animation": "bokeh",
     "active": true,
     "style": "chaleureux",
     "kind": "voeu"
@@ -1307,7 +1307,7 @@
     "description": "Un vœu à envoyer tel quel ou à personnaliser.",
     "image": "/images/humour/27.jpg",
     "message": "Bonne année ! Mon abonnement à la salle de sport est prêt. Reste à savoir où elle se trouve.",
-    "animation": "fireworks",
+    "animation": "balloons",
     "active": true,
     "style": "moderne",
     "kind": "voeu"
@@ -1320,7 +1320,7 @@
     "description": "Un vœu à envoyer tel quel ou à personnaliser.",
     "image": "/images/humour/26.jpg",
     "message": "Bonne année ! Le régime commence demain. Enfin, après-demain. Disons lundi. Le prochain.",
-    "animation": "sparkles",
+    "animation": "fireworks",
     "active": true,
     "style": "festif",
     "kind": "voeu"
@@ -1333,7 +1333,7 @@
     "description": "Un poème à offrir, à personnaliser si tu veux.",
     "image": "/images/humour/25.jpg",
     "message": "Minuit sonne, on trinque, on rit,\nOn se jure d'être moins gourmand.\nLe lendemain, on se dit :\nPlus jamais ! (Jusqu'à l'an prochain.)",
-    "animation": "confetti",
+    "animation": "sparkles",
     "active": true,
     "style": "moderne",
     "kind": "poeme"
@@ -1346,7 +1346,7 @@
     "description": "Un vœu à envoyer tel quel ou à personnaliser.",
     "image": "/images/humour/24.jpg",
     "message": "Je voulais te souhaiter la bonne année à minuit pile. J'ai fait 3 minutes de retard. Bonne année quand même !",
-    "animation": "fireworks",
+    "animation": "confetti",
     "active": true,
     "style": "festif",
     "kind": "voeu"
@@ -1359,7 +1359,7 @@
     "description": "Un vœu à envoyer tel quel ou à personnaliser.",
     "image": "/images/humour/22.jpg",
     "message": "Nouvel agenda, nouvelles ambitions. Rendez-vous dans un mois pour voir ce qu'il en reste. Bonne année !",
-    "animation": "sparkles",
+    "animation": "balloons",
     "active": true,
     "style": "moderne",
     "kind": "voeu"
@@ -1372,7 +1372,7 @@
     "description": "Un vœu à envoyer tel quel ou à personnaliser.",
     "image": "/images/humour/21.jpg",
     "message": "Bonne année ! On a mangé, on a bu, on a ri. Il est temps de recommencer.",
-    "animation": "confetti",
+    "animation": "fireworks",
     "active": true,
     "style": "festif",
     "kind": "voeu"
@@ -1385,7 +1385,7 @@
     "description": "Un poème à offrir, à personnaliser si tu veux.",
     "image": "/images/humour/20.jpg",
     "message": "Cette année, je serai plus sage,\nJe ferai du sport et un régime.\nMais d'abord, un dernier gâteau,\nLa sagesse, ça peut attendre un mois.",
-    "animation": "fireworks",
+    "animation": "sparkles",
     "active": true,
     "style": "moderne",
     "kind": "poeme"
@@ -1398,7 +1398,7 @@
     "description": "Un vœu à envoyer tel quel ou à personnaliser.",
     "image": "/images/humour/19.jpg",
     "message": "Mon vœu pour cette année : que mon salaire monte aussi vite que mes factures. On y croit !",
-    "animation": "sparkles",
+    "animation": "confetti",
     "active": true,
     "style": "festif",
     "kind": "voeu"
@@ -1411,7 +1411,7 @@
     "description": "Un vœu à envoyer tel quel ou à personnaliser.",
     "image": "/images/humour/18.jpg",
     "message": "Bilan de l'année : beaucoup de rires, un peu de larmes, trop de séries. Bonne année !",
-    "animation": "confetti",
+    "animation": "balloons",
     "active": true,
     "style": "moderne",
     "kind": "voeu"
@@ -1463,7 +1463,7 @@
     "description": "Un poème à offrir, à personnaliser si tu veux.",
     "image": "/images/humour/13.jpg",
     "message": "Cette année, il faut du concret :\nPlus de sommeil, moins de soucis,\nUn peu plus de gâteau au chocolat,\nEt zéro réunion le lundi.",
-    "animation": "fireworks",
+    "animation": "balloons",
     "active": true,
     "style": "moderne",
     "kind": "poeme"
@@ -1476,7 +1476,7 @@
     "description": "Un vœu à envoyer tel quel ou à personnaliser.",
     "image": "/images/humour/11.jpg",
     "message": "Bonne année ! Que les confettis de la fête nous rappellent que tout est toujours à retrouver sous le canapé.",
-    "animation": "sparkles",
+    "animation": "fireworks",
     "active": true,
     "style": "festif",
     "kind": "voeu"
@@ -1489,7 +1489,7 @@
     "description": "Un vœu à envoyer tel quel ou à personnaliser.",
     "image": "/images/humour/10.jpg",
     "message": "Un an de plus, une ride en plus, mais toujours cette même bonne humeur. Bonne année, belle personne !",
-    "animation": "confetti",
+    "animation": "sparkles",
     "active": true,
     "style": "moderne",
     "kind": "voeu"
@@ -1502,7 +1502,7 @@
     "description": "Un vœu à envoyer tel quel ou à personnaliser.",
     "image": "/images/humour/9.jpg",
     "message": "Alerte : la salle de sport sera pleine jusqu'en février. Je te souhaite une bonne année et de la patience.",
-    "animation": "fireworks",
+    "animation": "confetti",
     "active": true,
     "style": "festif",
     "kind": "voeu"
@@ -1515,7 +1515,7 @@
     "description": "Un vœu à envoyer tel quel ou à personnaliser.",
     "image": "/images/humour/8.jpg",
     "message": "Pas de panique : si ça ne marche pas cette année, il reste toujours la prochaine. Bonne année !",
-    "animation": "sparkles",
+    "animation": "balloons",
     "active": true,
     "style": "moderne",
     "kind": "voeu"
@@ -1528,7 +1528,7 @@
     "description": "Un poème à offrir, à personnaliser si tu veux.",
     "image": "/images/humour/7.jpg",
     "message": "Je rêve d'une année tranquille,\nSans retard, sans embouteillage,\nAvec des vacances faciles\nEt un café qui fait du bruit sage.",
-    "animation": "confetti",
+    "animation": "fireworks",
     "active": true,
     "style": "festif",
     "kind": "poeme"
@@ -1541,7 +1541,7 @@
     "description": "Un vœu à envoyer tel quel ou à personnaliser.",
     "image": "/images/humour/5.jpg",
     "message": "Bonne année ! Que cette année soit bonne, mais pas trop non plus : j'ai déjà du mal à tout assumer.",
-    "animation": "fireworks",
+    "animation": "sparkles",
     "active": true,
     "style": "moderne",
     "kind": "voeu"
@@ -1554,7 +1554,7 @@
     "description": "Un vœu à envoyer tel quel ou à personnaliser.",
     "image": "/images/humour/4.jpg",
     "message": "À minuit pile, mon cœur s'est mis à compter. Mon compte en banque aussi. Bonne année !",
-    "animation": "sparkles",
+    "animation": "confetti",
     "active": true,
     "style": "festif",
     "kind": "voeu"
@@ -1567,7 +1567,7 @@
     "description": "Un vœu à envoyer tel quel ou à personnaliser.",
     "image": "/images/humour/3.jpg",
     "message": "Bonne année ! Le meilleur reste à venir. Et si ce n'est pas le cas, il y aura toujours le gâteau.",
-    "animation": "confetti",
+    "animation": "balloons",
     "active": true,
     "style": "moderne",
     "kind": "voeu"
@@ -1606,7 +1606,7 @@
     "description": "Un vœu à envoyer tel quel ou à personnaliser.",
     "image": "/images/nouvel-an/4.jpg",
     "message": "Une nouvelle année commence : une page blanche à remplir de rêves, de courage et de belles rencontres. Bonne année !",
-    "animation": "confetti",
+    "animation": "gold-rain",
     "active": true,
     "style": "moderne",
     "kind": "voeu"
@@ -1619,7 +1619,7 @@
     "description": "Un vœu à envoyer tel quel ou à personnaliser.",
     "image": "/images/nouvel-an/7.jpg",
     "message": "Mes meilleurs vœux de santé, de bonheur et de réussite pour cette nouvelle année. Que tous tes projets se réalisent.",
-    "animation": "sparkles",
+    "animation": "aurora",
     "active": true,
     "style": "elegant",
     "kind": "voeu"
@@ -1632,7 +1632,7 @@
     "description": "Un poème à offrir, à personnaliser si tu veux.",
     "image": "/images/nouvel-an/11.jpg",
     "message": "Minuit sonne, le ciel s'illumine,\nUne nouvelle année prend son envol.\nQue la joie en soit la voisine,\nEt la paix, la plus douce des écoles.",
-    "animation": "snow-fall",
+    "animation": "confetti",
     "active": true,
     "style": "festif",
     "kind": "poeme"
@@ -1645,7 +1645,7 @@
     "description": "Un vœu à envoyer tel quel ou à personnaliser.",
     "image": "/images/nouvel-an/14.jpg",
     "message": "Cette année, ose. Ose rêver plus grand, ose recommencer, ose croire en toi. Tu es capable de bien plus que tu ne le crois.",
-    "animation": "fireworks",
+    "animation": "shooting-stars",
     "active": true,
     "style": "moderne",
     "kind": "voeu"
@@ -1658,7 +1658,7 @@
     "description": "Un vœu à envoyer tel quel ou à personnaliser.",
     "image": "/images/nouvel-an/18.jpg",
     "message": "Merci pour cette année passée à tes côtés. Que la prochaine soit encore plus belle. Bonne et heureuse année !",
-    "animation": "confetti",
+    "animation": "balloons",
     "active": true,
     "style": "elegant",
     "kind": "voeu"
@@ -1671,7 +1671,7 @@
     "description": "Un vœu à envoyer tel quel ou à personnaliser.",
     "image": "/images/nouvel-an/21.jpg",
     "message": "Fixe ton cap, avance chaque jour d'un petit pas. Les grandes réussites naissent des petites victoires. Bonne année !",
-    "animation": "sparkles",
+    "animation": "bokeh",
     "active": true,
     "style": "festif",
     "kind": "voeu"
@@ -1684,7 +1684,7 @@
     "description": "Un poème à offrir, à personnaliser si tu veux.",
     "image": "/images/nouvel-an/25.jpg",
     "message": "Les étoiles éclatent dans le ciel,\nLe monde fête l'année nouvelle.\nQue chaque jour soit un cadeau du ciel,\nEt chaque instant, une fête belle.",
-    "animation": "snow-fall",
+    "animation": "sparkles",
     "active": true,
     "style": "moderne",
     "kind": "poeme"
@@ -1710,7 +1710,7 @@
     "description": "Un vœu à envoyer tel quel ou à personnaliser.",
     "image": "/images/nouvel-an/32.jpg",
     "message": "Merci pour votre confiance. Toute l'équipe vous souhaite une excellente année, pleine de projets et de belles réussites.",
-    "animation": "confetti",
+    "animation": "gold-rain",
     "active": true,
     "style": "festif",
     "kind": "voeu"
@@ -1723,7 +1723,7 @@
     "description": "Un vœu à envoyer tel quel ou à personnaliser.",
     "image": "/images/nouvel-an/35.jpg",
     "message": "Je souhaite que la paix, la douceur et la sérénité accompagnent chacun de tes jours en cette nouvelle année.",
-    "animation": "sparkles",
+    "animation": "aurora",
     "active": true,
     "style": "moderne",
     "kind": "voeu"
@@ -1736,7 +1736,7 @@
     "description": "Un vœu à envoyer tel quel ou à personnaliser.",
     "image": "/images/nouvel-an/38.jpg",
     "message": "Que cette année éclaire ton chemin, réchauffe ton cœur et illumine tes projets. Bonne et belle année !",
-    "animation": "snow-fall",
+    "animation": "confetti",
     "active": true,
     "style": "elegant",
     "kind": "voeu"
@@ -1749,7 +1749,7 @@
     "description": "Un vœu à envoyer tel quel ou à personnaliser.",
     "image": "/images/nouvel-an/42.jpg",
     "message": "Je te souhaite du courage dans les épreuves, de la persévérance dans les projets et de la joie dans les petits instants.",
-    "animation": "fireworks",
+    "animation": "shooting-stars",
     "active": true,
     "style": "festif",
     "kind": "voeu"
@@ -1762,7 +1762,7 @@
     "description": "Un poème à offrir, à personnaliser si tu veux.",
     "image": "/images/nouvel-an/45.jpg",
     "message": "Le temps s'envole, une année s'éteint,\nUne autre naît, pleine de promesses.\nSème des rêves, récolte demain,\nAvance, et que la chance te caresse.",
-    "animation": "confetti",
+    "animation": "balloons",
     "active": true,
     "style": "moderne",
     "kind": "poeme"
@@ -1775,7 +1775,7 @@
     "description": "Un vœu à envoyer tel quel ou à personnaliser.",
     "image": "/images/nouvel-an/49.jpg",
     "message": "Une nouvelle année s'annonce, et je suis heureux ou heureuse de la traverser avec toi. Bonne année, mon ami !",
-    "animation": "sparkles",
+    "animation": "bokeh",
     "active": true,
     "style": "elegant",
     "kind": "voeu"
@@ -1788,7 +1788,7 @@
     "description": "Un vœu à envoyer tel quel ou à personnaliser.",
     "image": "/images/nouvel-an/52.jpg",
     "message": "Que cette année te garde en pleine santé, en pleine forme et en pleine joie de vivre. Bonne année !",
-    "animation": "snow-fall",
+    "animation": "sparkles",
     "active": true,
     "style": "festif",
     "kind": "voeu"
@@ -1814,7 +1814,7 @@
     "description": "Un vœu à envoyer tel quel ou à personnaliser.",
     "image": "/images/nouvel-an/59.jpg",
     "message": "Cette année, vise haut. Avance avec confiance, entoure-toi de bonnes personnes et crois en ta bonne étoile.",
-    "animation": "confetti",
+    "animation": "gold-rain",
     "active": true,
     "style": "elegant",
     "kind": "voeu"
@@ -1827,7 +1827,7 @@
     "description": "Un vœu à envoyer tel quel ou à personnaliser.",
     "image": "/images/nouvel-an/63.jpg",
     "message": "Au seuil de cette nouvelle année, je tenais à te remercier pour ta présence, ton aide et ton amitié.",
-    "animation": "sparkles",
+    "animation": "aurora",
     "active": true,
     "style": "festif",
     "kind": "voeu"
@@ -1840,7 +1840,7 @@
     "description": "Un vœu à envoyer tel quel ou à personnaliser.",
     "image": "/images/nouvel-an/66.jpg",
     "message": "Que cette année nouvelle soit placée sous la bénédiction et la grâce. Que Dieu veille sur toi et sur les tiens.",
-    "animation": "snow-fall",
+    "animation": "confetti",
     "active": true,
     "style": "moderne",
     "kind": "voeu"
@@ -1853,7 +1853,7 @@
     "description": "Un poème à offrir, à personnaliser si tu veux.",
     "image": "/images/nouvel-an/69.jpg",
     "message": "Une page blanche, un crayon neuf,\nL'année qui vient est à écrire.\nQue chaque mot soit un bel œuf\nDe joie, d'espoir et de sourires.",
-    "animation": "fireworks",
+    "animation": "shooting-stars",
     "active": true,
     "style": "elegant",
     "kind": "poeme"
@@ -1866,7 +1866,7 @@
     "description": "Un vœu à envoyer tel quel ou à personnaliser.",
     "image": "/images/nouvel-an/73.jpg",
     "message": "Que le meilleur de l'an passé soit le pire de cette année : qu'elle soit encore plus belle !",
-    "animation": "confetti",
+    "animation": "balloons",
     "active": true,
     "style": "festif",
     "kind": "voeu"
@@ -1879,7 +1879,7 @@
     "description": "Un vœu à envoyer tel quel ou à personnaliser.",
     "image": "/images/nouvel-an/76.jpg",
     "message": "À tous ceux que j'aime et à tous ceux qui m'aiment : bonne année, bonne santé et que tous vos vœux se réalisent.",
-    "animation": "sparkles",
+    "animation": "bokeh",
     "active": true,
     "style": "moderne",
     "kind": "voeu"
@@ -1892,7 +1892,7 @@
     "description": "Un vœu à envoyer tel quel ou à personnaliser.",
     "image": "/images/nouvel-an/80.jpg",
     "message": "Que cette année soit riche en surprises, en rencontres et en souvenirs. Rendez-vous à la prochaine, en pleine forme !",
-    "animation": "snow-fall",
+    "animation": "sparkles",
     "active": true,
     "style": "elegant",
     "kind": "voeu"
@@ -1918,7 +1918,7 @@
     "description": "Un vœu à envoyer tel quel ou à personnaliser.",
     "image": "/images/nouvel-an/87.jpg",
     "message": "Que cette année soit celle de tes plus belles réussites, de tes plus grands projets et de tes plus beaux succès.",
-    "animation": "confetti",
+    "animation": "gold-rain",
     "active": true,
     "style": "moderne",
     "kind": "voeu"
@@ -1931,7 +1931,7 @@
     "description": "Un vœu à envoyer tel quel ou à personnaliser.",
     "image": "/images/nouvel-an/90.jpg",
     "message": "Que cette année t'apporte l'essentiel : de l'amour, de la santé, de l'amitié et du temps pour en profiter.",
-    "animation": "sparkles",
+    "animation": "aurora",
     "active": true,
     "style": "elegant",
     "kind": "voeu"
@@ -1944,7 +1944,7 @@
     "description": "Un vœu à envoyer tel quel ou à personnaliser.",
     "image": "/images/nouvel-an/94.jpg",
     "message": "Bonne année, mon pote ! Qu'on continue à rire ensemble, à se soutenir et à faire les fous. À cette année !",
-    "animation": "snow-fall",
+    "animation": "confetti",
     "active": true,
     "style": "festif",
     "kind": "voeu"
@@ -1957,7 +1957,7 @@
     "description": "Un vœu à envoyer tel quel ou à personnaliser.",
     "image": "/images/nouvel-an/97.jpg",
     "message": "Je lève mon verre à toi, à nous et à tout ce que cette année nous réserve de beau. Bonne année !",
-    "animation": "fireworks",
+    "animation": "shooting-stars",
     "active": true,
     "style": "moderne",
     "kind": "voeu"

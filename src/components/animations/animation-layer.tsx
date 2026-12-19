@@ -190,7 +190,209 @@ const lights: Effect = (ctx, size) => {
     };
 };
 
-const effects: Record<string, Effect> = { "snow-fall": snow, confetti, fireworks, sparkles, lights };
+
+/** Cœurs qui montent en ondulant, de tailles et profondeurs variées. */
+const hearts: Effect = (ctx, size) => {
+    const items = Array.from({ length: 28 }, () => ({ x: Math.random(), y: Math.random(), s: rnd(8, 26), v: rnd(0.04, 0.1), p: rnd(0, TAU), c: pick(["#ff5d7a", "#ff8fa3", "#ffc2d1", "#f7e3a1", "#e5484d"]) }));
+    const heart = (x: number, y: number, s: number) => {
+        ctx.beginPath();
+        ctx.moveTo(x, y + s * 0.35);
+        ctx.bezierCurveTo(x - s, y - s * 0.4, x - s * 0.5, y - s * 1.1, x, y - s * 0.45);
+        ctx.bezierCurveTo(x + s * 0.5, y - s * 1.1, x + s, y - s * 0.4, x, y + s * 0.35);
+        ctx.fill();
+    };
+    return (dt) => {
+        const { w, h } = size();
+        ctx.clearRect(0, 0, w, h);
+        for (const it of items) {
+            it.y -= (it.v * dt) / 1000;
+            it.p += dt / 900;
+            if (it.y < -0.1) { it.y = 1.08; it.x = Math.random(); }
+            ctx.globalAlpha = Math.min(1, it.y * 2.4) * 0.85;
+            ctx.shadowColor = it.c;
+            ctx.shadowBlur = 12;
+            ctx.fillStyle = it.c;
+            heart(it.x * w + Math.sin(it.p) * 14, it.y * h, it.s);
+        }
+        ctx.globalAlpha = 1;
+        ctx.shadowBlur = 0;
+    };
+};
+
+/** Pétales de rose qui tournoient en tombant. */
+const petals: Effect = (ctx, size) => {
+    const items = Array.from({ length: 34 }, () => ({ x: Math.random(), y: Math.random(), s: rnd(7, 15), v: rnd(0.05, 0.11), p: rnd(0, TAU), r: rnd(0, TAU), c: pick(["#e11d48", "#fb7185", "#fda4af", "#fecdd3", "#be123c"]) }));
+    return (dt) => {
+        const { w, h } = size();
+        ctx.clearRect(0, 0, w, h);
+        for (const it of items) {
+            it.y += (it.v * dt) / 1000;
+            it.p += dt / 1100;
+            it.r += dt / 700;
+            it.x += (Math.sin(it.p) * dt) / 14000;
+            if (it.y > 1.05) { it.y = -0.05; it.x = Math.random(); }
+            ctx.save();
+            ctx.translate(it.x * w, it.y * h);
+            ctx.rotate(it.r);
+            ctx.scale(1, 0.55 + 0.45 * Math.abs(Math.cos(it.p)));
+            ctx.fillStyle = it.c;
+            ctx.globalAlpha = 0.9;
+            ctx.beginPath();
+            ctx.ellipse(0, 0, it.s, it.s * 0.62, 0, 0, TAU);
+            ctx.fill();
+            ctx.restore();
+        }
+        ctx.globalAlpha = 1;
+    };
+};
+
+/** Bokeh : grosses bulles de lumière douces qui dérivent lentement (effet cinéma). */
+const bokeh: Effect = (ctx, size) => {
+    const items = Array.from({ length: 22 }, () => ({ x: Math.random(), y: Math.random(), r: rnd(18, 60), vx: rnd(-0.01, 0.01), vy: rnd(-0.03, -0.008), p: rnd(0, TAU), c: pick(["247,227,161", "230,180,34", "255,255,255", "110,168,255", "255,143,163"]) }));
+    return (dt) => {
+        const { w, h } = size();
+        ctx.clearRect(0, 0, w, h);
+        ctx.globalCompositeOperation = "lighter";
+        for (const it of items) {
+            it.x += (it.vx * dt) / 1000;
+            it.y += (it.vy * dt) / 1000;
+            it.p += dt / 1800;
+            if (it.y < -0.15) { it.y = 1.15; it.x = Math.random(); }
+            const a = 0.1 + 0.08 * Math.sin(it.p);
+            const g = ctx.createRadialGradient(it.x * w, it.y * h, 0, it.x * w, it.y * h, it.r);
+            g.addColorStop(0, `rgba(${it.c},${a * 1.6})`);
+            g.addColorStop(0.7, `rgba(${it.c},${a})`);
+            g.addColorStop(1, `rgba(${it.c},0)`);
+            ctx.fillStyle = g;
+            ctx.beginPath();
+            ctx.arc(it.x * w, it.y * h, it.r, 0, TAU);
+            ctx.fill();
+        }
+        ctx.globalCompositeOperation = "source-over";
+    };
+};
+
+/** Aurore : rubans lumineux ondulants vert / bleu / or. */
+const aurora: Effect = (ctx, size) => {
+    let t = 0;
+    const bands = [
+        { c: "63,178,127", y: 0.22, a: 70, f: 1.3 },
+        { c: "110,168,255", y: 0.32, a: 55, f: 0.9 },
+        { c: "230,180,34", y: 0.4, a: 40, f: 1.6 },
+    ];
+    return (dt) => {
+        const { w, h } = size();
+        t += dt / 1000;
+        ctx.clearRect(0, 0, w, h);
+        ctx.globalCompositeOperation = "lighter";
+        for (const b of bands) {
+            const g = ctx.createLinearGradient(0, h * (b.y - 0.2), 0, h * (b.y + 0.28));
+            g.addColorStop(0, `rgba(${b.c},0)`);
+            g.addColorStop(0.5, `rgba(${b.c},0.28)`);
+            g.addColorStop(1, `rgba(${b.c},0)`);
+            ctx.fillStyle = g;
+            ctx.beginPath();
+            ctx.moveTo(0, h);
+            for (let x = 0; x <= w; x += 12) {
+                const y = h * b.y + Math.sin(x / (w / 3) * b.f + t * b.f * 0.7) * b.a + Math.sin(x / 90 + t) * 10;
+                ctx.lineTo(x, y);
+            }
+            ctx.lineTo(w, h);
+            ctx.closePath();
+            ctx.fill();
+        }
+        ctx.globalCompositeOperation = "source-over";
+    };
+};
+
+/** Pluie d'or : paillettes dorées qui scintillent en tombant. */
+const goldRain: Effect = (ctx, size) => {
+    const items = Array.from({ length: 90 }, () => ({ x: Math.random(), y: Math.random(), s: rnd(1.2, 3.4), v: rnd(0.08, 0.2), p: rnd(0, TAU) }));
+    return (dt) => {
+        const { w, h } = size();
+        ctx.clearRect(0, 0, w, h);
+        ctx.globalCompositeOperation = "lighter";
+        for (const it of items) {
+            it.y += (it.v * dt) / 1000;
+            it.p += dt / 160;
+            if (it.y > 1.03) { it.y = -0.03; it.x = Math.random(); }
+            const a = 0.45 + 0.55 * Math.abs(Math.sin(it.p));
+            ctx.fillStyle = `rgba(247,${200 + Math.round(a * 27)},${100 + Math.round(a * 60)},${a})`;
+            ctx.shadowColor = "#e6b422";
+            ctx.shadowBlur = 8;
+            ctx.fillRect(it.x * w, it.y * h, it.s, it.s * 2.6);
+        }
+        ctx.shadowBlur = 0;
+        ctx.globalCompositeOperation = "source-over";
+    };
+};
+
+/** Étoiles filantes régulières avec longue traîne. */
+const shooting: Effect = (ctx, size) => {
+    type Star = { x: number; y: number; vx: number; vy: number; life: number };
+    let stars: Star[] = [];
+    let timer = 400;
+    return (dt) => {
+        const { w, h } = size();
+        ctx.clearRect(0, 0, w, h);
+        timer -= dt;
+        if (timer < 0) {
+            timer = rnd(500, 1300);
+            stars.push({ x: rnd(0.2, 1) * w, y: rnd(-0.05, 0.35) * h, vx: -rnd(0.5, 0.8) * w, vy: rnd(0.3, 0.5) * w, life: 1 });
+        }
+        stars = stars.filter((s) => s.life > 0);
+        for (const s of stars) {
+            s.x += (s.vx * dt) / 1000;
+            s.y += (s.vy * dt) / 1000;
+            s.life -= dt / 1200;
+            const len = 0.16;
+            const g = ctx.createLinearGradient(s.x, s.y, s.x - s.vx * len, s.y - s.vy * len);
+            g.addColorStop(0, `rgba(255,255,255,${Math.max(s.life, 0)})`);
+            g.addColorStop(1, "rgba(247,227,161,0)");
+            ctx.strokeStyle = g;
+            ctx.lineWidth = 2.4;
+            ctx.lineCap = "round";
+            ctx.beginPath();
+            ctx.moveTo(s.x, s.y);
+            ctx.lineTo(s.x - s.vx * len, s.y - s.vy * len);
+            ctx.stroke();
+        }
+    };
+};
+
+/** Ballons festifs qui s'élèvent en se balançant. */
+const balloons: Effect = (ctx, size) => {
+    const items = Array.from({ length: 14 }, () => ({ x: Math.random(), y: rnd(0.2, 1.2), r: rnd(16, 30), v: rnd(0.05, 0.11), p: rnd(0, TAU), c: pick(FESTIVE.slice(0, 5)) }));
+    return (dt) => {
+        const { w, h } = size();
+        ctx.clearRect(0, 0, w, h);
+        for (const b of items) {
+            b.y -= (b.v * dt) / 1000;
+            b.p += dt / 1000;
+            if (b.y < -0.2) { b.y = 1.2; b.x = Math.random(); }
+            const x = b.x * w + Math.sin(b.p) * 14;
+            const y = b.y * h;
+            ctx.strokeStyle = "rgba(255,255,255,0.35)";
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.moveTo(x, y + b.r * 1.25);
+            ctx.quadraticCurveTo(x + Math.sin(b.p * 1.4) * 8, y + b.r * 2.4, x, y + b.r * 3.4);
+            ctx.stroke();
+            ctx.fillStyle = b.c;
+            ctx.globalAlpha = 0.92;
+            ctx.beginPath();
+            ctx.ellipse(x, y, b.r * 0.82, b.r, 0, 0, TAU);
+            ctx.fill();
+            ctx.fillStyle = "rgba(255,255,255,0.45)";
+            ctx.beginPath();
+            ctx.ellipse(x - b.r * 0.3, y - b.r * 0.35, b.r * 0.16, b.r * 0.3, -0.5, 0, TAU);
+            ctx.fill();
+            ctx.globalAlpha = 1;
+        }
+    };
+};
+
+const effects: Record<string, Effect> = { "snow-fall": snow, confetti, fireworks, sparkles, lights, hearts, petals, bokeh, aurora, "gold-rain": goldRain, "shooting-stars": shooting, balloons };
 
 function CanvasEffect({ id, className }: { id: string; className?: string }) {
     const ref = useRef<HTMLCanvasElement>(null);

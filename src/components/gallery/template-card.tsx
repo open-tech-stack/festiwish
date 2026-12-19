@@ -18,7 +18,6 @@ export function TemplateCard({ template: t }: { template: Template }) {
                         image={{ kind: "library", ref: t.image }}
                         event={t.event}
                         alt={t.title}
-                        contain
                         className="aspect-4/3 w-full transition-transform duration-500 group-hover:scale-105"
                     />
                     {/* Overlay dégradé subtil au hover */}

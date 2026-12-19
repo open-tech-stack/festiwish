@@ -61,7 +61,7 @@ export function StepImage() {
                 <p className="text-sm text-slate-400">Garde l&apos;original, choisis dans la bibliothèque ou importe une photo de ton appareil.</p>
             </header>
 
-            <CardImage image={d.image} event={d.event} alt="Image sélectionnée" contain className="aspect-[4/3] w-full max-w-md rounded-2xl border border-gold-400/30" />
+            <CardImage image={d.image} event={d.event} alt="Image sélectionnée" className="aspect-[4/3] w-full max-w-md rounded-2xl border border-gold-400/30" />
 
             <Tabs defaultValue={d.image?.kind === "upload" ? "upload" : original ? "original" : "library"}>
                 <TabsList className="bg-night-900/70">

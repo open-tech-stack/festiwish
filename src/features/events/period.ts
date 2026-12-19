@@ -24,9 +24,21 @@ export function isEventActive(id: EventId): boolean {
     }
     return false;
 }
+const ymd = (y: number, m: number, d: number) => `${y}-${String(m).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
+
+/** Fenêtre d'ouverture exceptionnelle (du … inclus au … exclu), valable pour les deux événements. */
+export function isInOpenWindow(): boolean {
+    const w = (config as { openWindow?: { from: string; until: string } }).openWindow;
+    if (!w) return false;
+    const { y, m, d } = nowInTz();
+    const today = ymd(y, m, d);
+    return today >= w.from && today < w.until;
+}
+
 export function isCreationOpen(id: EventId): boolean {
     return (
         config.forceCreationOpen ||
+        isInOpenWindow() ||
         process.env.NEXT_PUBLIC_FORCE_CREATION_OPEN === "true" ||
         isEventActive(id)
     );
@@ -35,6 +47,12 @@ export function isCreationOpen(id: EventId): boolean {
 const MONTHS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"];
 
 export function periodLabel(id: EventId): string {
+    const w = (config as { openWindow?: { from: string; until: string } }).openWindow;
+    // Libellé statique (aucune date courante : compatible prérendu) tant que la fenêtre est configurée
+    if (w) {
+        const last = new Date(Date.parse(w.until) - 86_400_000);
+        return `jusqu'au ${last.getUTCDate()} ${MONTHS[last.getUTCMonth()]} inclus`;
+    }
     const ev = events.find((e) => e.id === id)!;
     return `du ${ev.start.day} ${MONTHS[ev.start.month - 1]} (00:00) au ${ev.end.day} ${MONTHS[ev.end.month - 1]} (00:00)`;
 }

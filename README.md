@@ -64,4 +64,8 @@ Choisis « Rate Limit », clé « IP Address », algorithme « Fixed Window », 
 
 ## Médiathèque
 
-Les images sont dans `public/images/<amour|humour|noel|nouvel-an>/N.ext` (numérotées de 1 à N). Après ajout/suppression d'images, `src/data/media.json` (dossiers + ratios) doit être régénéré. Les vidéos `public/animations/videos/*.mp4` sont des animations de fond (toujours sans son).
+Les images sont dans `public/images/<amour|humour|noel|nouvel-an>/N.ext` (numérotées de 1 à N). Après ajout/suppression d'images, `src/data/media.json` (dossiers + ratios) doit être régénéré. Aucun son, jamais.
+
+## Ouverture de la création
+
+`src/data/configuration.json` : `openWindow` ouvre la création pour **les deux fêtes** du `from` (inclus) au `until` (exclu), fuseau `Africa/Ouagadougou`. Actuellement du 19/12/2026 au 05/01/2027 inclus. Une fois la période passée, retire `openWindow` : seules les périodes normales (25 décembre ; 31 décembre → 2 janvier) ouvrent la création. `forceCreationOpen` doit rester à `false` en production.

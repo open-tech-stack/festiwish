@@ -6,8 +6,6 @@ import { imagesRepo } from "@/lib/storage/repositories/images.repo";
 import { cn } from "@/lib/utils";
 import type { CardImageRef, EventId } from "@/types";
 
-const isVideo = (u: string) => /\.(mp4|webm)(\?|$)/i.test(u);
-
 export function useImageUrl(image: CardImageRef | null): string | null {
     const kind = image?.kind;
     const ref = image?.ref;
@@ -38,7 +36,7 @@ export function useImageRatio(image: CardImageRef | null): number | null {
     const known = image?.kind === "library" ? imageRatio(image.ref) : null;
     const [measured, setMeasured] = useState<{ url: string; r: number } | null>(null);
     useEffect(() => {
-        if (!url || known !== null || isVideo(url)) return;
+        if (!url || known !== null) return;
         let alive = true;
         const im = new Image();
         im.onload = () => alive && im.naturalHeight && setMeasured({ url, r: im.naturalWidth / im.naturalHeight });
@@ -47,7 +45,6 @@ export function useImageRatio(image: CardImageRef | null): number | null {
             alive = false;
         };
     }, [url, known]);
-    if (url && isVideo(url)) return 0.75;
     return known ?? (measured && measured.url === url ? measured.r : null);
 }
 
@@ -68,7 +65,6 @@ export function CardImage({
     const url = useImageUrl(image);
     const [failedUrl, setFailedUrl] = useState<string | null>(null);
     const broken = !url || failedUrl === url;
-    const video = !!url && isVideo(url);
     const fit = contain ? "object-contain" : "object-cover";
 
     return (
@@ -94,9 +90,7 @@ export function CardImage({
                         </span>
                     </div>
                 </div>
-            ) : video ? (
-                <video src={url} autoPlay muted loop playsInline aria-hidden onError={() => setFailedUrl(url)} className={cn("absolute inset-0 size-full", fit)} />
-            ) : (
+                        ) : (
                 <>
                     {contain && (
                         // eslint-disable-next-line @next/next/no-img-element

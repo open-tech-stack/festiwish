@@ -58,24 +58,71 @@
     ]
   },
   {
-    "id": "video-1",
-    "label": "Vidéo : fleurs et romance",
-    "description": "Une vidéo douce en fond de carte (sans son).",
-    "kind": "video",
-    "src": "/animations/videos/1.mp4",
+    "id": "hearts",
+    "label": "Cœurs flottants",
+    "description": "Des cœurs lumineux montent doucement.",
+    "kind": "canvas",
     "events": [
       "noel",
       "nouvel-an"
     ]
   },
   {
-    "id": "video-2",
-    "label": "Vidéo : ambiance 2",
-    "description": "Une seconde vidéo en fond de carte (sans son).",
-    "kind": "video",
-    "src": "/animations/videos/2.mp4",
+    "id": "petals",
+    "label": "Pétales de rose",
+    "description": "Des pétales tourbillonnent en tombant.",
+    "kind": "canvas",
     "events": [
       "noel",
+      "nouvel-an"
+    ]
+  },
+  {
+    "id": "bokeh",
+    "label": "Lumières bokeh",
+    "description": "Des halos dorés dérivent comme au cinéma.",
+    "kind": "canvas",
+    "events": [
+      "noel",
+      "nouvel-an"
+    ]
+  },
+  {
+    "id": "aurora",
+    "label": "Aurore boréale",
+    "description": "Des rubans de lumière ondulent dans la nuit.",
+    "kind": "canvas",
+    "events": [
+      "noel",
+      "nouvel-an"
+    ]
+  },
+  {
+    "id": "gold-rain",
+    "label": "Pluie d'or",
+    "description": "Des paillettes dorées scintillent en tombant.",
+    "kind": "canvas",
+    "events": [
+      "noel",
+      "nouvel-an"
+    ]
+  },
+  {
+    "id": "shooting-stars",
+    "label": "Étoiles filantes",
+    "description": "Des étoiles traversent le ciel.",
+    "kind": "canvas",
+    "events": [
+      "noel",
+      "nouvel-an"
+    ]
+  },
+  {
+    "id": "balloons",
+    "label": "Ballons de fête",
+    "description": "Des ballons colorés s'élèvent en se balançant.",
+    "kind": "canvas",
+    "events": [
       "nouvel-an"
     ]
   }
