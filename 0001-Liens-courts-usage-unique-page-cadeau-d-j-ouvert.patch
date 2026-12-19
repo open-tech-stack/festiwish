@@ -1,0 +1,300 @@
+From 509bd02eac8edb590b8f12bdc63c8c6c289f9c7b Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Sat, 19 Dec 2026 01:07:45 +0000
+Subject: [PATCH] =?UTF-8?q?Liens=20courts=20=C3=A0=20usage=20unique=20:=20?=
+ =?UTF-8?q?page=20=C2=AB=20cadeau=20d=C3=A9j=C3=A0=20ouvert=20=C2=BB?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+- Option « Lien à usage unique » (activée par défaut) dans le partage
+- POST /api/cards/[id]/open marque le cadeau ouvert (marqueur dans Vercel Blob)
+- Autres appareils : page « Ce cadeau a déjà été ouvert » ; l'appareil qui l'a ouvert peut le revoir
+- Les robots d'aperçu (WhatsApp) ne consomment pas le lien : seule l'ouverture du cadeau compte
+
+Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XNbFQMxCrhpPfcsFbyaDcz
+---
+ src/app/(gift)/c/[id]/page.tsx                |  5 +-
+ src/app/api/cards/[id]/open/route.ts          | 15 ++++
+ src/components/reception/reception-player.tsx |  6 +-
+ src/components/reception/reception-screen.tsx | 68 ++++++++++++++++++-
+ src/components/shared/export-dialog.tsx       | 10 ++-
+ src/features/sharing/short-link.ts            |  3 +-
+ src/lib/server/blob-store.ts                  | 32 +++++++++
+ src/lib/share/payload.ts                      |  2 +
+ 8 files changed, 132 insertions(+), 9 deletions(-)
+ create mode 100644 src/app/api/cards/[id]/open/route.ts
+
+diff --git a/src/app/(gift)/c/[id]/page.tsx b/src/app/(gift)/c/[id]/page.tsx
+index 1ce67bd..92c140a 100644
+--- a/src/app/(gift)/c/[id]/page.tsx
++++ b/src/app/(gift)/c/[id]/page.tsx
+@@ -2,7 +2,7 @@ import type { Metadata } from "next";
+ import { Suspense } from "react";
+ import { notFound } from "next/navigation";
+ import { ReceptionScreen } from "@/components/reception/reception-screen";
+-import { ID_RE, readCard } from "@/lib/server/blob-store";
++import { ID_RE, isOpened, readCard } from "@/lib/server/blob-store";
+ 
+ type Params = Promise<{ id: string }>;
+ 
+@@ -26,7 +26,8 @@ async function Shared({ params }: { params: Params }) {
+     const { id } = await params;
+     const card = ID_RE.test(id) ? await readCard(id) : null;
+     if (!card) notFound();
+-    return <ReceptionScreen shared={card} />;
++    const opened = card.u ? await isOpened(id) : false;
++    return <ReceptionScreen shared={card} shareId={card.u ? id : undefined} opened={opened} />;
+ }
+ 
+ export default function SharedCardPage({ params }: { params: Params }) {
+diff --git a/src/app/api/cards/[id]/open/route.ts b/src/app/api/cards/[id]/open/route.ts
+new file mode 100644
+index 0000000..26af4d3
+--- /dev/null
++++ b/src/app/api/cards/[id]/open/route.ts
+@@ -0,0 +1,15 @@
++import { NextResponse } from "next/server";
++import { claimCard, ID_RE, readCard } from "@/lib/server/blob-store";
++import { clientIp, rateLimited } from "@/lib/server/rate-limit";
++
++/** Appelé quand le destinataire touche le cadeau. 200 = tu peux l'ouvrir, 409 = déjà ouvert ailleurs. */
++export async function POST(req: Request, ctx: { params: Promise<{ id: string }> }) {
++  const { id } = await ctx.params;
++  if (!ID_RE.test(id)) return NextResponse.json({ error: "invalid_id" }, { status: 400 });
++  if (rateLimited(`open:${clientIp(req)}`, 60, 10 * 60_000)) return NextResponse.json({ error: "rate_limited" }, { status: 429 });
++  const card = await readCard(id);
++  if (!card) return NextResponse.json({ error: "not_found" }, { status: 404 });
++  if (!card.u) return NextResponse.json({ ok: true });
++  const first = await claimCard(id);
++  return first ? NextResponse.json({ ok: true }) : NextResponse.json({ opened: true }, { status: 409 });
++}
+diff --git a/src/components/reception/reception-player.tsx b/src/components/reception/reception-player.tsx
+index a86a1b7..2dce2ab 100644
+--- a/src/components/reception/reception-player.tsx
++++ b/src/components/reception/reception-player.tsx
+@@ -35,8 +35,8 @@ function Words({ text }: { text: string }) {
+ }
+ 
+ export function ReceptionPlayer({
+-    card, canKeep, kept, onKeep, record, inApp,
+-}: { card: Creation; canKeep: boolean; kept: boolean; onKeep: () => void; record: boolean; inApp: boolean }) {
++    card, canKeep, kept, onKeep, record, inApp, claim,
++}: { card: Creation; canKeep: boolean; kept: boolean; onKeep: () => void; record: boolean; inApp: boolean; claim?: () => Promise<boolean> }) {
+     const router = useRouter();
+     const [phase, setPhase] = useState<Phase>("gift");
+     const [wish, setWish] = useState(0);
+@@ -94,7 +94,7 @@ export function ReceptionPlayer({
+                                         Un cadeau de la part de <span className="block pt-1 font-display text-2xl normal-case tracking-normal text-gold-200">{sender}</span>
+                                     </p>
+                                 )}
+-                                <GiftBox event={card.event} opening={phase === "opening"} onOpen={() => setPhase("opening")} />
++                                <GiftBox event={card.event} opening={phase === "opening"} onOpen={async () => { if (claim && !(await claim())) return; setPhase("opening"); }} />
+                                 <motion.p
+                                     animate={{ opacity: phase === "gift" ? [0.6, 1, 0.6] : 0 }}
+                                     transition={{ duration: 2.4, repeat: Infinity }}
+diff --git a/src/components/reception/reception-screen.tsx b/src/components/reception/reception-screen.tsx
+index 060f8f8..356f4ee 100644
+--- a/src/components/reception/reception-screen.tsx
++++ b/src/components/reception/reception-screen.tsx
+@@ -1,6 +1,10 @@
+ "use client";
+-import { useEffect, useState } from "react";
++import { useEffect, useState, useSyncExternalStore } from "react";
+ import Link from "next/link";
++import { PackageOpen, Sparkles } from "lucide-react";
++import { buttonVariants } from "@/components/ui/button";
++import { GOLD_BTN } from "@/lib/constants/ui";
++import { cn } from "@/lib/utils";
+ import { toast } from "sonner";
+ import { ImportPanel } from "@/components/reception/import-panel";
+ import { ReceptionPlayer } from "@/components/reception/reception-player";
+@@ -16,7 +20,66 @@ import type { Creation } from "@/types";
+ type Origin = "creation" | "received" | "imported";
+ type View = "loading" | "import" | "missing" | "card";
+ 
+-export function ReceptionScreen({ creationId, receivedId, shared }: { creationId?: string; receivedId?: string; shared?: Payload }) {
++const openedKey = (id: string) => `festiwish:opened:${id}`;
++const hasOpenedHere = (id: string) => {
++    try {
++        return localStorage.getItem(openedKey(id)) === "1";
++    } catch {
++        return false;
++    }
++};
++
++function UsedGift() {
++    return (
++        <div className="relative z-10 mx-auto flex min-h-dvh max-w-md flex-col items-center justify-center gap-6 px-6 text-center">
++            <PackageOpen aria-hidden className="size-28 text-gold-300/80 drop-shadow-[0_0_30px_rgba(242,207,102,0.35)]" />
++            <h1 className="font-display text-3xl text-gold sm:text-4xl">Ce cadeau a déjà été ouvert</h1>
++            <p className="text-lg text-slate-300">Cette surprise ne pouvait être découverte qu&apos;une seule fois, et quelqu&apos;un l&apos;a déjà ouverte. Si c&apos;était toi, retrouve-la dans « Mes reçus » sur l&apos;appareil où tu l&apos;as gardée.</p>
++            <div className="flex flex-col gap-3 sm:flex-row">
++                <Link href="/explorer" className={cn(buttonVariants({ size: "lg" }), GOLD_BTN)}>
++                    <Sparkles className="size-5" /> Créer ma propre carte
++                </Link>
++                <Link href="/" className={cn(buttonVariants({ size: "lg", variant: "outline" }))}>Accueil</Link>
++            </div>
++        </div>
++    );
++}
++
++export function ReceptionScreen({ creationId, receivedId, shared, shareId, opened = false }: { creationId?: string; receivedId?: string; shared?: Payload; shareId?: string; opened?: boolean }) {
++    const [used, setUsed] = useState(false);
++    // Lu côté client uniquement ("?" pendant l'hydratation) pour éviter tout décalage serveur/client.
++    const here = useSyncExternalStore(
++        () => () => {},
++        () => (shareId && hasOpenedHere(shareId) ? "1" : "0"),
++        () => "?",
++    );
++    if (opened && here === "?") return <p className="py-20 text-center text-slate-400">Chargement…</p>;
++    const usedView = used || (opened && here === "0");
++    const claim = shareId
++        ? async () => {
++              if (hasOpenedHere(shareId)) return true; // même appareil : on peut revoir son cadeau
++              try {
++                  const r = await fetch(`/api/cards/${shareId}/open`, { method: "POST" });
++                  if (r.status === 409) {
++                      setUsed(true);
++                      return false;
++                  }
++              } catch {
++                  /* réseau indisponible : on ne bloque pas le destinataire */
++              }
++              try {
++                  localStorage.setItem(openedKey(shareId), "1");
++              } catch {
++                  /* ignore */
++              }
++              return true;
++          }
++        : undefined;
++    const inner = <ReceptionInner creationId={creationId} receivedId={receivedId} shared={shared} claim={claim} />;
++    return usedView ? <UsedGift /> : inner;
++}
++
++function ReceptionInner({ creationId, receivedId, shared, claim }: { creationId?: string; receivedId?: string; shared?: Payload; claim?: () => Promise<boolean> }) {
+     const [card, setCard] = useState<Creation | null>(null);
+     const [origin, setOrigin] = useState<Origin>("imported");
+     const [view, setView] = useState<View>("loading");
+@@ -81,6 +144,7 @@ export function ReceptionScreen({ creationId, receivedId, shared }: { creationId
+                 onKeep={keep}
+                 record={origin === "creation"}
+                 inApp={origin !== "imported"}
++                claim={claim}
+             />
+         );
+ 
+diff --git a/src/components/shared/export-dialog.tsx b/src/components/shared/export-dialog.tsx
+index aad5928..6175d22 100644
+--- a/src/components/shared/export-dialog.tsx
++++ b/src/components/shared/export-dialog.tsx
+@@ -40,6 +40,7 @@ export function ExportDialog({
+     const [short, setShort] = useState<string | null>(null);
+     const [creating, setCreating] = useState(false);
+     const [unavailable, setUnavailable] = useState(false);
++    const [singleUse, setSingleUse] = useState(true);
+     const [lastId, setLastId] = useState(creation.id);
+     if (lastId !== creation.id) {
+         setLastId(creation.id);
+@@ -64,7 +65,7 @@ export function ExportDialog({
+     const makeShort = async () => {
+         setCreating(true);
+         try {
+-            const url = await createShortLink(creation);
++            const url = await createShortLink(creation, singleUse);
+             setShort(url);
+             await log("share-prepared");
+             const nav = typeof navigator.share === "function";
+@@ -136,6 +137,13 @@ export function ExportDialog({
+                         {nativeShare && (
+                             <Button disabled={busy} onClick={share} className="justify-start"><Share2 className="size-5" /> Partager l&apos;image</Button>
+                         )}
++                        <label className="flex cursor-pointer items-start gap-3 rounded-xl border border-white/10 p-3 text-base text-slate-200">
++                            <input type="checkbox" checked={singleUse} onChange={(e) => setSingleUse(e.target.checked)} className="mt-1 size-5 accent-[#e6b422]" />
++                            <span>
++                                Lien à usage unique
++                                <span className="block text-sm text-slate-400">Une fois le cadeau ouvert, le lien affiche « cadeau déjà ouvert » aux autres personnes.</span>
++                            </span>
++                        </label>
+                         <Button disabled={busy || creating} onClick={makeShort} className={`${GOLD_BTN} justify-start`}>
+                             {creating ? <Loader2 className="size-5 animate-spin" /> : <Zap className="size-5" />} Créer un lien court
+                         </Button>
+diff --git a/src/features/sharing/short-link.ts b/src/features/sharing/short-link.ts
+index dfd825b..9d76779 100644
+--- a/src/features/sharing/short-link.ts
++++ b/src/features/sharing/short-link.ts
+@@ -7,7 +7,7 @@ export class ShortLinkUnavailable extends Error {}
+ const EXT: Record<string, string> = { "image/jpeg": "jpg", "image/png": "png", "image/webp": "webp", "image/gif": "gif" };
+ 
+ /** Envoie l'image personnelle (si besoin) puis enregistre la carte : renvoie un lien court /c/<id>. */
+-export async function createShortLink(c: Creation): Promise<string> {
++export async function createShortLink(c: Creation, singleUse = false): Promise<string> {
+   let card = c;
+   if (c.image.kind !== "library") {
+     const blob = await imageToBlob(c.image);
+@@ -24,6 +24,7 @@ export async function createShortLink(c: Creation): Promise<string> {
+   }
+   const payload = creationToPayload(card);
+   if (!payload) throw new Error("Carte non partageable");
++  if (singleUse) payload.u = true;
+   const res = await fetch("/api/cards", {
+     method: "POST",
+     headers: { "content-type": "application/json" },
+diff --git a/src/lib/server/blob-store.ts b/src/lib/server/blob-store.ts
+index cb5028c..fb95f4c 100644
+--- a/src/lib/server/blob-store.ts
++++ b/src/lib/server/blob-store.ts
+@@ -90,3 +90,35 @@ export async function cleanupIfNeeded(force = false): Promise<{ total: number; d
+   for (let i = 0; i < victims.length; i += 100) await del(victims.slice(i, i + 100));
+   return { total, deleted: victims.length };
+ }
++
++/** Marqueur « cadeau ouvert » : `opened/<id>.json`. Le premier appel crée le marqueur et renvoie true. */
++export async function claimCard(id: string): Promise<boolean> {
++  if (!ID_RE.test(id) || !blobConfigured()) return true;
++  if (await isOpened(id)) return false;
++  try {
++    await put(`opened/${id}.json`, JSON.stringify({ at: Date.now() }), {
++      access: "public",
++      addRandomSuffix: false,
++      allowOverwrite: false,
++      contentType: "application/json",
++    });
++    return true;
++  } catch (e) {
++    // Course entre deux ouvertures simultanées : le perdant voit que le marqueur existe déjà.
++    if (await isOpened(id)) return false;
++    console.error("[blob] claimCard", e);
++    return true; // en cas d'erreur de stockage on ne bloque pas le destinataire
++  }
++}
++
++export async function isOpened(id: string): Promise<boolean> {
++  if (!ID_RE.test(id) || !blobConfigured()) return false;
++  try {
++    await head(`opened/${id}.json`);
++    return true;
++  } catch (e) {
++    if (e instanceof BlobNotFoundError) return false;
++    console.error("[blob] isOpened", e);
++    return false;
++  }
++}
+diff --git a/src/lib/share/payload.ts b/src/lib/share/payload.ts
+index 32fc67b..3a8afee 100644
+--- a/src/lib/share/payload.ts
++++ b/src/lib/share/payload.ts
+@@ -16,6 +16,8 @@ export const payloadSchema = z.object({
+   m: z.string().min(1).max(textLimits.main),
+   p: z.string().max(textLimits.personal),
+   a: z.string().max(40),
++  /** true : lien à usage unique (/c/<id> ne s'ouvre qu'une fois, sauf sur l'appareil qui l'a ouvert). */
++  u: z.boolean().optional(),
+ });
+ 
+ export type Payload = z.infer<typeof payloadSchema>;
+-- 
+2.43.0
+
