@@ -160,7 +160,7 @@ export function CreationWizard({ init }: { init: WizardInit }) {
                 </AnimatePresence>
             </div>
 
-            <div className="mt-6 flex items-center justify-between gap-3">
+            <div className="sticky bottom-0 z-20 -mx-4 mt-6 flex items-center justify-between gap-3 border-t border-white/10 bg-night-950/90 px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur-xl">
                 <Button variant="ghost" disabled={d.step === 0} onClick={() => d.setStep(d.step - 1)}>Retour</Button>
                 <div className="flex flex-col items-end gap-1">
                     {d.step < 8 ? (
