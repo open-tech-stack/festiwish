@@ -1,6 +1,10 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
+import { PackageOpen, Sparkles } from "lucide-react";
+import { buttonVariants } from "@/components/ui/button";
+import { GOLD_BTN } from "@/lib/constants/ui";
+import { cn } from "@/lib/utils";
 import { toast } from "sonner";
 import { ImportPanel } from "@/components/reception/import-panel";
 import { ReceptionPlayer } from "@/components/reception/reception-player";
@@ -16,7 +20,66 @@ import type { Creation } from "@/types";
 type Origin = "creation" | "received" | "imported";
 type View = "loading" | "import" | "missing" | "card";
 
-export function ReceptionScreen({ creationId, receivedId, shared }: { creationId?: string; receivedId?: string; shared?: Payload }) {
+const openedKey = (id: string) => `festiwish:opened:${id}`;
+const hasOpenedHere = (id: string) => {
+    try {
+        return localStorage.getItem(openedKey(id)) === "1";
+    } catch {
+        return false;
+    }
+};
+
+function UsedGift() {
+    return (
+        <div className="relative z-10 mx-auto flex min-h-dvh max-w-md flex-col items-center justify-center gap-6 px-6 text-center">
+            <PackageOpen aria-hidden className="size-28 text-gold-300/80 drop-shadow-[0_0_30px_rgba(242,207,102,0.35)]" />
+            <h1 className="font-display text-3xl text-gold sm:text-4xl">Ce cadeau a déjà été ouvert</h1>
+            <p className="text-lg text-slate-300">Cette surprise ne pouvait être découverte qu&apos;une seule fois, et quelqu&apos;un l&apos;a déjà ouverte. Si c&apos;était toi, retrouve-la dans « Mes reçus » sur l&apos;appareil où tu l&apos;as gardée.</p>
+            <div className="flex flex-col gap-3 sm:flex-row">
+                <Link href="/explorer" className={cn(buttonVariants({ size: "lg" }), GOLD_BTN)}>
+                    <Sparkles className="size-5" /> Créer ma propre carte
+                </Link>
+                <Link href="/" className={cn(buttonVariants({ size: "lg", variant: "outline" }))}>Accueil</Link>
+            </div>
+        </div>
+    );
+}
+
+export function ReceptionScreen({ creationId, receivedId, shared, shareId, opened = false }: { creationId?: string; receivedId?: string; shared?: Payload; shareId?: string; opened?: boolean }) {
+    const [used, setUsed] = useState(false);
+    // Lu côté client uniquement ("?" pendant l'hydratation) pour éviter tout décalage serveur/client.
+    const here = useSyncExternalStore(
+        () => () => {},
+        () => (shareId && hasOpenedHere(shareId) ? "1" : "0"),
+        () => "?",
+    );
+    if (opened && here === "?") return <p className="py-20 text-center text-slate-400">Chargement…</p>;
+    const usedView = used || (opened && here === "0");
+    const claim = shareId
+        ? async () => {
+              if (hasOpenedHere(shareId)) return true; // même appareil : on peut revoir son cadeau
+              try {
+                  const r = await fetch(`/api/cards/${shareId}/open`, { method: "POST" });
+                  if (r.status === 409) {
+                      setUsed(true);
+                      return false;
+                  }
+              } catch {
+                  /* réseau indisponible : on ne bloque pas le destinataire */
+              }
+              try {
+                  localStorage.setItem(openedKey(shareId), "1");
+              } catch {
+                  /* ignore */
+              }
+              return true;
+          }
+        : undefined;
+    const inner = <ReceptionInner creationId={creationId} receivedId={receivedId} shared={shared} claim={claim} />;
+    return usedView ? <UsedGift /> : inner;
+}
+
+function ReceptionInner({ creationId, receivedId, shared, claim }: { creationId?: string; receivedId?: string; shared?: Payload; claim?: () => Promise<boolean> }) {
     const [card, setCard] = useState<Creation | null>(null);
     const [origin, setOrigin] = useState<Origin>("imported");
     const [view, setView] = useState<View>("loading");
@@ -81,6 +144,7 @@ export function ReceptionScreen({ creationId, receivedId, shared }: { creationId
                 onKeep={keep}
                 record={origin === "creation"}
                 inApp={origin !== "imported"}
+                claim={claim}
             />
         );
 

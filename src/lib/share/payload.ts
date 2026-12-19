@@ -16,6 +16,8 @@ export const payloadSchema = z.object({
   m: z.string().min(1).max(textLimits.main),
   p: z.string().max(textLimits.personal),
   a: z.string().max(40),
+  /** true : lien à usage unique (/c/<id> ne s'ouvre qu'une fois, sauf sur l'appareil qui l'a ouvert). */
+  u: z.boolean().optional(),
 });
 
 export type Payload = z.infer<typeof payloadSchema>;

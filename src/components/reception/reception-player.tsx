@@ -35,8 +35,8 @@ function Words({ text }: { text: string }) {
 }
 
 export function ReceptionPlayer({
-    card, canKeep, kept, onKeep, record, inApp,
-}: { card: Creation; canKeep: boolean; kept: boolean; onKeep: () => void; record: boolean; inApp: boolean }) {
+    card, canKeep, kept, onKeep, record, inApp, claim,
+}: { card: Creation; canKeep: boolean; kept: boolean; onKeep: () => void; record: boolean; inApp: boolean; claim?: () => Promise<boolean> }) {
     const router = useRouter();
     const [phase, setPhase] = useState<Phase>("gift");
     const [wish, setWish] = useState(0);
@@ -94,7 +94,7 @@ export function ReceptionPlayer({
                                         Un cadeau de la part de <span className="block pt-1 font-display text-2xl normal-case tracking-normal text-gold-200">{sender}</span>
                                     </p>
                                 )}
-                                <GiftBox event={card.event} opening={phase === "opening"} onOpen={() => setPhase("opening")} />
+                                <GiftBox event={card.event} opening={phase === "opening"} onOpen={async () => { if (claim && !(await claim())) return; setPhase("opening"); }} />
                                 <motion.p
                                     animate={{ opacity: phase === "gift" ? [0.6, 1, 0.6] : 0 }}
                                     transition={{ duration: 2.4, repeat: Infinity }}

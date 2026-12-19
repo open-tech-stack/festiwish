@@ -40,6 +40,7 @@ export function ExportDialog({
     const [short, setShort] = useState<string | null>(null);
     const [creating, setCreating] = useState(false);
     const [unavailable, setUnavailable] = useState(false);
+    const [singleUse, setSingleUse] = useState(true);
     const [lastId, setLastId] = useState(creation.id);
     if (lastId !== creation.id) {
         setLastId(creation.id);
@@ -64,7 +65,7 @@ export function ExportDialog({
     const makeShort = async () => {
         setCreating(true);
         try {
-            const url = await createShortLink(creation);
+            const url = await createShortLink(creation, singleUse);
             setShort(url);
             await log("share-prepared");
             const nav = typeof navigator.share === "function";
@@ -136,6 +137,13 @@ export function ExportDialog({
                         {nativeShare && (
                             <Button disabled={busy} onClick={share} className="justify-start"><Share2 className="size-5" /> Partager l&apos;image</Button>
                         )}
+                        <label className="flex cursor-pointer items-start gap-3 rounded-xl border border-white/10 p-3 text-base text-slate-200">
+                            <input type="checkbox" checked={singleUse} onChange={(e) => setSingleUse(e.target.checked)} className="mt-1 size-5 accent-[#e6b422]" />
+                            <span>
+                                Lien à usage unique
+                                <span className="block text-sm text-slate-400">Une fois le cadeau ouvert, le lien affiche « cadeau déjà ouvert » aux autres personnes.</span>
+                            </span>
+                        </label>
                         <Button disabled={busy || creating} onClick={makeShort} className={`${GOLD_BTN} justify-start`}>
                             {creating ? <Loader2 className="size-5 animate-spin" /> : <Zap className="size-5" />} Créer un lien court
                         </Button>

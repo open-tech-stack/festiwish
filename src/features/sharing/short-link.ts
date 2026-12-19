@@ -7,7 +7,7 @@ export class ShortLinkUnavailable extends Error {}
 const EXT: Record<string, string> = { "image/jpeg": "jpg", "image/png": "png", "image/webp": "webp", "image/gif": "gif" };
 
 /** Envoie l'image personnelle (si besoin) puis enregistre la carte : renvoie un lien court /c/<id>. */
-export async function createShortLink(c: Creation): Promise<string> {
+export async function createShortLink(c: Creation, singleUse = false): Promise<string> {
   let card = c;
   if (c.image.kind !== "library") {
     const blob = await imageToBlob(c.image);
@@ -24,6 +24,7 @@ export async function createShortLink(c: Creation): Promise<string> {
   }
   const payload = creationToPayload(card);
   if (!payload) throw new Error("Carte non partageable");
+  if (singleUse) payload.u = true;
   const res = await fetch("/api/cards", {
     method: "POST",
     headers: { "content-type": "application/json" },

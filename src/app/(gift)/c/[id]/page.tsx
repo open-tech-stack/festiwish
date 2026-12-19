@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { ReceptionScreen } from "@/components/reception/reception-screen";
-import { ID_RE, readCard } from "@/lib/server/blob-store";
+import { ID_RE, isOpened, readCard } from "@/lib/server/blob-store";
 
 type Params = Promise<{ id: string }>;
 
@@ -26,7 +26,8 @@ async function Shared({ params }: { params: Params }) {
     const { id } = await params;
     const card = ID_RE.test(id) ? await readCard(id) : null;
     if (!card) notFound();
-    return <ReceptionScreen shared={card} />;
+    const opened = card.u ? await isOpened(id) : false;
+    return <ReceptionScreen shared={card} shareId={card.u ? id : undefined} opened={opened} />;
 }
 
 export default function SharedCardPage({ params }: { params: Params }) {

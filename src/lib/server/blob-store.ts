@@ -90,3 +90,35 @@ export async function cleanupIfNeeded(force = false): Promise<{ total: number; d
   for (let i = 0; i < victims.length; i += 100) await del(victims.slice(i, i + 100));
   return { total, deleted: victims.length };
 }
+
+/** Marqueur « cadeau ouvert » : `opened/<id>.json`. Le premier appel crée le marqueur et renvoie true. */
+export async function claimCard(id: string): Promise<boolean> {
+  if (!ID_RE.test(id) || !blobConfigured()) return true;
+  if (await isOpened(id)) return false;
+  try {
+    await put(`opened/${id}.json`, JSON.stringify({ at: Date.now() }), {
+      access: "public",
+      addRandomSuffix: false,
+      allowOverwrite: false,
+      contentType: "application/json",
+    });
+    return true;
+  } catch (e) {
+    // Course entre deux ouvertures simultanées : le perdant voit que le marqueur existe déjà.
+    if (await isOpened(id)) return false;
+    console.error("[blob] claimCard", e);
+    return true; // en cas d'erreur de stockage on ne bloque pas le destinataire
+  }
+}
+
+export async function isOpened(id: string): Promise<boolean> {
+  if (!ID_RE.test(id) || !blobConfigured()) return false;
+  try {
+    await head(`opened/${id}.json`);
+    return true;
+  } catch (e) {
+    if (e instanceof BlobNotFoundError) return false;
+    console.error("[blob] isOpened", e);
+    return false;
+  }
+}
